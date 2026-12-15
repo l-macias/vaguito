@@ -645,3 +645,78 @@ resolver antes de habilitar inferencia externa.
 
 TD-044 y TD-045:
 permanecen abiertos.
+
+## Seguimiento del incremento 02.2A
+
+TD-036: implementada inspeccion administrativa
+del ledger y recuperacion de reservas.
+
+Pendientes correlacion persistente de solicitudes
+e idempotencia de ejecucion externa.
+
+TD-042: incorporado mecanismo administrativo
+de recuperacion duradera.
+
+Pendiente recuperacion automatica coordinada
+con el ciclo de vida de los ejecutores.
+
+TD-043: permanece abierto.
+
+Resolver en el incremento 02.2B antes de habilitar
+adaptadores externos reales.
+
+TD-033: reutilizada infraestructura economica
+mediante herencia de repositorios.
+
+Pendiente extraer coordinador transaccional comun.
+
+## TD-046: Identidad y ciclo de vida de ejecutores
+
+Prioridad: alta antes del funcionamiento continuo.
+
+La recuperacion requiere confirmacion administrativa
+de que los procesos de inferencia estan detenidos.
+
+Implementar identificadores de ejecutores,
+deteccion de actividad y recuperacion segura
+de operaciones realmente abandonadas.
+
+No inferir abandono solamente a partir de la edad.
+
+## TD-047: Reconciliacion de consumo desconocido
+
+Prioridad: alta.
+
+Permitir incorporar posteriormente evidencias
+fiables de consumo informado por el proveedor.
+
+Preservar la trazabilidad del resultado original.
+
+No liberar automaticamente grupos bloqueados
+sin revisar la causa y las restricciones externas.
+
+## TD-048: Consultas operativas del usage ledger
+
+Prioridad: media.
+
+La CLI inicial permite filtrado por estado
+y consultas acotadas.
+
+Pendientes paginacion mediante cursor,
+filtros temporales, consultas de incidentes
+y politicas de retencion.
+
+Evaluar indices mediante mediciones reales
+antes de optimizar.
+
+## Cierre del incremento 02.2A
+
+TD-036: recuperacion administrativa validada.
+Pendiente identidad persistente de solicitudes.
+
+TD-042: recuperacion duradera administrativa validada.
+Pendiente recuperacion automatica coordinada.
+
+TD-043: prioridad inmediata para 02.2B.
+
+TD-033 y TD-046 a TD-048 permanecen abiertos.

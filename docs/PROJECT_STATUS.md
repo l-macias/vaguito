@@ -469,3 +469,48 @@ Pendiente validacion integral mediante CI.
 
 Proximo incremento:
 02.2 - Reservation Recovery.
+
+## Incremento 02.2A: Reservation Recovery
+
+Estado: en validacion.
+
+Punto de partida:
+292 pruebas automatizadas recolectadas.
+
+### Implementado
+
+- Contratos de recuperacion de reservas.
+- Inspeccion del usage ledger.
+- Consultas por proveedor y UUID.
+- Filtrado por estado.
+- Resultados acotados.
+- Antiguedad minima de recuperacion.
+- Confirmacion administrativa offline.
+- Cancelacion de reservas abandonadas.
+- Conciliacion conservadora de operaciones despachadas.
+- Bloqueo de grupos ante consumo desconocido.
+- Preservacion de estados terminales.
+- Idempotencia de recuperacion.
+- Auditoria transaccional.
+- Coordinacion de recuperaciones concurrentes.
+- ReservationRecoveryService.
+- Contratos Pydantic de salida.
+- CLI administrativa de recuperacion.
+- Pruebas unitarias y de integracion.
+
+### Pendiente
+
+- Validacion local.
+- Autorizacion integral atomica de despacho.
+- Correlacion persistente de solicitudes.
+- Idempotencia de ejecucion externa.
+- Coordinacion del ciclo de vida de ejecutores.
+- Recuperacion automatica al iniciar.
+- Estimacion conservadora de tokens.
+
+No se requieren migraciones.
+
+No se habilitaron adaptadores externos.
+
+Proximo incremento:
+02.2B - Atomic Dispatch Authorization.

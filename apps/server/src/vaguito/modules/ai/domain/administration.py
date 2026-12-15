@@ -24,6 +24,8 @@ class AuditAction(StrEnum):
     ECONOMIC_POLICY_CONFIGURED = "economic_policy_configured"
     QUOTA_GROUP_BLOCKED = "quota_group_blocked"
 
+    RESERVATION_RECOVERED = "reservation_recovered"
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AuditEvent:
