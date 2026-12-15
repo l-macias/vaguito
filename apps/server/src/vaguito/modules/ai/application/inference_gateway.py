@@ -5,8 +5,13 @@ from uuid import UUID
 from vaguito.modules.ai.application.execution_registry import (
     ExecutionRegistry,
 )
+from vaguito.modules.ai.domain.authorized_execution import (
+    AuthorizedExecution,
+    AuthorizedExecutionRepository,
+)
 from vaguito.modules.ai.domain.capabilities import CapabilityStatus
 from vaguito.modules.ai.domain.economics import (
+    EconomicError,
     ExecutionMode,
     ReservationStatus,
     UsageReservation,
@@ -22,7 +27,6 @@ from vaguito.modules.ai.domain.execution_errors import (
 )
 from vaguito.modules.ai.domain.inference import (
     CapabilityReader,
-    EconomicExecutionPort,
     ExecutionTarget,
     ExecutionTargetRepository,
     TextExecutionCommand,
@@ -50,7 +54,7 @@ class InferenceGateway:
         *,
         targets: ExecutionTargetRepository,
         capabilities: CapabilityReader,
-        economics: EconomicExecutionPort,
+        execution_repository: AuthorizedExecutionRepository,
         registry: ExecutionRegistry,
         estimator: TokenEstimator,
         timeout_seconds: float,
@@ -60,7 +64,7 @@ class InferenceGateway:
 
         self._targets = targets
         self._capabilities = capabilities
-        self._economics = economics
+        self._execution_repository = execution_repository
         self._registry = registry
         self._estimator = estimator
         self._timeout_seconds = timeout_seconds
@@ -138,22 +142,16 @@ class InferenceGateway:
     def _validate_reservation(
         self,
         reservation: UsageReservation,
-        target: ExecutionTarget,
-        estimate: TokenEstimate,
-        mode: ExecutionMode,
+        execution: AuthorizedExecution,
         status: ReservationStatus,
     ) -> None:
-        expected = build_usage_request(
-            estimate,
-            mode,
-        )
-
         if (
-            reservation.model_id != target.model.id
-            or reservation.mode != mode
-            or reservation.operation != expected.operation
+            reservation.id != execution.request_id
+            or reservation.model_id != execution.target.model.id
+            or reservation.mode != execution.usage.mode
+            or reservation.operation != execution.usage.operation
             or reservation.status != status
-            or reservation.reserved_tokens < expected.estimated_tokens
+            or reservation.reserved_tokens != execution.usage.estimated_tokens
         ):
             raise ExecutionReconciliationError("Economic reservation does not match the execution.")
 
@@ -162,9 +160,10 @@ class InferenceGateway:
         reservation_id: UUID,
     ) -> None:
         try:
-            reservation = await self._economics.cancel(
+            reservation = await self._execution_repository.cancel(
                 reservation_id,
             )
+
         except Exception:
             raise ExecutionReconciliationError(
                 f"Could not cancel reservation {reservation_id}."
@@ -179,10 +178,11 @@ class InferenceGateway:
         actual_tokens: int | None,
     ) -> UsageReservation:
         try:
-            reservation = await self._economics.finalize(
+            reservation = await self._execution_repository.finalize(
                 reservation_id,
                 actual_tokens,
             )
+
         except Exception:
             raise ExecutionReconciliationError(
                 f"Could not finalize reservation {reservation_id}."
@@ -227,60 +227,52 @@ class InferenceGateway:
             estimate,
         )
 
-        reservation = await self._economics.reserve(
-            provider_slug=command.provider_slug,
-            external_id=command.external_id,
-            request=build_usage_request(
+        execution = AuthorizedExecution(
+            request_id=command.request_id,
+            target=target,
+            usage=build_usage_request(
                 estimate,
                 mode,
             ),
         )
 
-        # All failures before dispatch can safely release
-        # the reservation because no adapter has been invoked.
+        # Do not cancel an existing reservation when
+        # reserve_authorized rejects a duplicate request.
+        reservation = await self._execution_repository.reserve_authorized(
+            execution,
+        )
+
+        self._validate_reservation(
+            reservation,
+            execution,
+            ReservationStatus.RESERVED,
+        )
+
         try:
-            self._validate_reservation(
-                reservation,
-                target,
-                estimate,
-                mode,
-                ReservationStatus.RESERVED,
+            dispatched = await self._execution_repository.dispatch_authorized(
+                execution,
             )
 
-            current = await self._targets.resolve(
-                command.provider_slug,
-                command.external_id,
-            )
-
-            if current != target:
-                raise ExecutionAuthorizationError("Execution target changed after reservation.")
-
-            await self._authorize(
-                current,
-                mode,
-            )
-
-        except BaseException:
+        except (
+            EconomicError,
+            ExecutionAuthorizationError,
+            ExecutionConfigurationError,
+        ):
+            # A rejected authorization is not an external call.
+            # Cancellation is accepted only for RESERVED records.
+            # If the state is uncertain, recovery remains manual.
             await self._cancel_reservation(
-                reservation.id,
+                execution.request_id,
             )
 
             raise
 
-        # If dispatch itself fails, its commit outcome may
-        # be uncertain. Leave recovery to the usage ledger.
-        dispatched = await self._economics.dispatch(
-            reservation.id,
-        )
-
-        if dispatched.id != reservation.id:
-            raise ExecutionReconciliationError("Dispatch returned an unexpected reservation.")
+        # Unknown database errors and interrupted commits
+        # must not be treated as confirmed dispatch rejection.
 
         self._validate_reservation(
             dispatched,
-            target,
-            estimate,
-            mode,
+            execution,
             ReservationStatus.DISPATCHED,
         )
 
@@ -299,7 +291,7 @@ class InferenceGateway:
 
         except TimeoutError:
             await self._finalize_reservation(
-                reservation.id,
+                execution.request_id,
                 None,
             )
 
@@ -307,7 +299,7 @@ class InferenceGateway:
 
         except asyncio.CancelledError:
             await self._finalize_reservation(
-                reservation.id,
+                execution.request_id,
                 None,
             )
 
@@ -315,7 +307,7 @@ class InferenceGateway:
 
         except ExecutionResponseError:
             await self._finalize_reservation(
-                reservation.id,
+                execution.request_id,
                 None,
             )
 
@@ -323,7 +315,7 @@ class InferenceGateway:
 
         except Exception:
             await self._finalize_reservation(
-                reservation.id,
+                execution.request_id,
                 None,
             )
 
@@ -331,7 +323,7 @@ class InferenceGateway:
 
         except BaseException:
             await self._finalize_reservation(
-                reservation.id,
+                execution.request_id,
                 None,
             )
 
@@ -340,7 +332,7 @@ class InferenceGateway:
         actual_tokens = response.usage.total_tokens if response.usage is not None else None
 
         finalized = await self._finalize_reservation(
-            reservation.id,
+            execution.request_id,
             actual_tokens,
         )
 
@@ -348,7 +340,7 @@ class InferenceGateway:
             raise ExecutionResponseError("Provider did not report token usage.")
 
         return TextExecutionResult(
-            reservation_id=reservation.id,
+            reservation_id=execution.request_id,
             model_id=target.model.id,
             provider_slug=target.provider.slug,
             external_id=target.model.external_id,

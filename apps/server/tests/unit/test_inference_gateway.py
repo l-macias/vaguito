@@ -10,6 +10,10 @@ from vaguito.modules.ai.application.execution_registry import (
 from vaguito.modules.ai.application.inference_gateway import (
     InferenceGateway,
 )
+from vaguito.modules.ai.domain.authorized_execution import (
+    AuthorizedExecution,
+    DuplicateExecutionError,
+)
 from vaguito.modules.ai.domain.capabilities import (
     CapabilityAssessment,
     CapabilityReport,
@@ -19,8 +23,8 @@ from vaguito.modules.ai.domain.economics import (
     EconomicPolicyDenied,
     ExecutionMode,
     QuotaExceeded,
+    ReservationConflict,
     ReservationStatus,
-    UsageRequest,
     UsageReservation,
 )
 from vaguito.modules.ai.domain.entities import Model, Provider
@@ -63,8 +67,6 @@ class FakeTargets:
     ) -> None:
         self.target = target
         self.events = events
-        self.calls = 0
-        self.change_after_first_read = False
 
     async def resolve(
         self,
@@ -72,13 +74,6 @@ class FakeTargets:
         external_id: str,
     ) -> ExecutionTarget:
         self.events.append("resolve")
-        self.calls += 1
-
-        if self.change_after_first_read and self.calls > 1:
-            return replace(
-                self.target,
-                catalog_revision=(self.target.catalog_revision + 1),
-            )
 
         return self.target
 
@@ -92,8 +87,6 @@ class FakeCapabilities:
         self.model_id = model_id
         self.events = events
         self.status = CapabilityStatus.VERIFIED
-        self.revoke_after_first_read = False
-        self.calls = 0
 
     async def report(
         self,
@@ -101,12 +94,6 @@ class FakeCapabilities:
         external_id: str,
     ) -> CapabilityReport:
         self.events.append("authorize")
-        self.calls += 1
-
-        status = self.status
-
-        if self.revoke_after_first_read and self.calls > 1:
-            status = CapabilityStatus.REVOKED
 
         return CapabilityReport(
             model_id=self.model_id,
@@ -117,7 +104,7 @@ class FakeCapabilities:
             capabilities=(
                 CapabilityAssessment(
                     capability=ModelCapability.TEXT,
-                    status=status,
+                    status=self.status,
                 ),
             ),
         )
@@ -145,46 +132,53 @@ class FakeEstimator:
         return self.result
 
 
-class FakeEconomics:
+class FakeAuthorizedExecutionRepository:
     def __init__(
         self,
-        model_id: UUID,
         events: list[str],
     ) -> None:
-        self.model_id = model_id
         self.events = events
 
-        self.reservation: UsageReservation | None = None
+        self.reservations: dict[
+            UUID,
+            UsageReservation,
+        ] = {}
+
+        self.executions: dict[
+            UUID,
+            AuthorizedExecution,
+        ] = {}
+
         self.reserve_error: Exception | None = None
         self.dispatch_error: Exception | None = None
         self.finalize_error: Exception | None = None
+        self.cancel_error: Exception | None = None
 
     def _current(
         self,
         reservation_id: UUID,
     ) -> UsageReservation:
-        reservation = self.reservation
+        return self.reservations[reservation_id]
 
-        if reservation is None or reservation.id != reservation_id:
-            raise AssertionError("Unexpected reservation.")
-
-        return reservation
-
-    async def reserve(
+    async def reserve_authorized(
         self,
-        *,
-        provider_slug: str,
-        external_id: str,
-        request: UsageRequest,
+        execution: AuthorizedExecution,
     ) -> UsageReservation:
-        self.events.append("reserve")
+        self.events.append("reserve_authorized")
 
         if self.reserve_error is not None:
             raise self.reserve_error
 
+        request_id = execution.request_id
+
+        if request_id in self.reservations:
+            raise DuplicateExecutionError("Execution identifier has already been used.")
+
+        request = execution.usage
+
         reservation = UsageReservation(
-            id=uuid4(),
-            model_id=self.model_id,
+            id=request_id,
+            model_id=execution.target.model.id,
             group_id=uuid4(),
             policy_id=uuid4(),
             policy_revision=1,
@@ -201,26 +195,39 @@ class FakeEconomics:
             finalized_at=None,
         )
 
-        self.reservation = reservation
+        self.reservations[request_id] = reservation
+        self.executions[request_id] = execution
 
         return reservation
 
-    async def dispatch(
+    async def dispatch_authorized(
         self,
-        reservation_id: UUID,
+        execution: AuthorizedExecution,
     ) -> UsageReservation:
-        self.events.append("dispatch")
+        self.events.append("dispatch_authorized")
 
         if self.dispatch_error is not None:
             raise self.dispatch_error
 
+        request_id = execution.request_id
+
+        if self.executions[request_id] != execution:
+            raise ReservationConflict("Execution changed.")
+
+        current = self._current(
+            request_id,
+        )
+
+        if current.status != ReservationStatus.RESERVED:
+            raise ReservationConflict("Invalid dispatch state.")
+
         reservation = replace(
-            self._current(reservation_id),
+            current,
             status=ReservationStatus.DISPATCHED,
             dispatched_at=NOW,
         )
 
-        self.reservation = reservation
+        self.reservations[request_id] = reservation
 
         return reservation
 
@@ -240,6 +247,9 @@ class FakeEconomics:
             reservation_id,
         )
 
+        if current.status != ReservationStatus.DISPATCHED:
+            raise ReservationConflict("Invalid finalization state.")
+
         reservation = replace(
             current,
             status=ReservationStatus.FINALIZED,
@@ -251,7 +261,7 @@ class FakeEconomics:
             finalized_at=NOW,
         )
 
-        self.reservation = reservation
+        self.reservations[reservation_id] = reservation
 
         return reservation
 
@@ -261,13 +271,23 @@ class FakeEconomics:
     ) -> UsageReservation:
         self.events.append("cancel")
 
+        if self.cancel_error is not None:
+            raise self.cancel_error
+
+        current = self._current(
+            reservation_id,
+        )
+
+        if current.status != ReservationStatus.RESERVED:
+            raise ReservationConflict("Invalid cancellation state.")
+
         reservation = replace(
-            self._current(reservation_id),
+            current,
             status=ReservationStatus.CANCELLED,
             finalized_at=NOW,
         )
 
-        self.reservation = reservation
+        self.reservations[reservation_id] = reservation
 
         return reservation
 
@@ -301,6 +321,7 @@ class FakeAdapter:
         request: TextGenerationRequest,
     ) -> TextGenerationResponse:
         self.events.append("generate")
+
         self.entered.set()
 
         if self.wait_for_cancellation:
@@ -318,7 +339,7 @@ class GatewayContext:
     command: TextExecutionCommand
     targets: FakeTargets
     capabilities: FakeCapabilities
-    economics: FakeEconomics
+    repository: FakeAuthorizedExecutionRepository
     estimator: FakeEstimator
     adapter: FakeAdapter
     registry: ExecutionRegistry
@@ -363,8 +384,7 @@ def build_context(
         events,
     )
 
-    economics = FakeEconomics(
-        model.id,
+    repository = FakeAuthorizedExecutionRepository(
         events,
     )
 
@@ -377,13 +397,14 @@ def build_context(
     gateway = InferenceGateway(
         targets=targets,
         capabilities=capabilities,
-        economics=economics,
+        execution_repository=repository,
         registry=registry,
         estimator=estimator,
         timeout_seconds=timeout_seconds,
     )
 
     command = TextExecutionCommand(
+        request_id=uuid4(),
         provider_slug=provider.slug,
         external_id=model.external_id,
         request=TextGenerationRequest(
@@ -402,7 +423,7 @@ def build_context(
         command=command,
         targets=targets,
         capabilities=capabilities,
-        economics=economics,
+        repository=repository,
         estimator=estimator,
         adapter=adapter,
         registry=registry,
@@ -421,10 +442,8 @@ async def test_successful_execution_order() -> None:
         "resolve",
         "authorize",
         "estimate",
-        "reserve",
-        "resolve",
-        "authorize",
-        "dispatch",
+        "reserve_authorized",
+        "dispatch_authorized",
         "generate",
         "finalize:50",
     ]
@@ -435,8 +454,8 @@ async def test_successful_execution_order() -> None:
 
     assert result.reservation.actual_tokens == 50
     assert result.reservation.reserved_tokens == 150
-
     assert result.reservation_id == result.reservation.id
+    assert result.request_id == context.command.request_id
 
 
 @pytest.mark.parametrize(
@@ -484,7 +503,7 @@ async def test_disabled_target_blocks_inference(
             context.command,
         )
 
-    assert "reserve" not in context.events
+    assert "reserve_authorized" not in context.events
     assert "generate" not in context.events
 
 
@@ -509,7 +528,7 @@ async def test_unverified_capability_blocks_inference(
             context.command,
         )
 
-    assert "reserve" not in context.events
+    assert "reserve_authorized" not in context.events
     assert "generate" not in context.events
 
 
@@ -540,14 +559,14 @@ async def test_probe_uses_independent_economic_mode() -> None:
     assert result.reservation.mode == ExecutionMode.PROBE
 
     assert "authorize" not in context.events
-    assert "reserve" in context.events
+    assert "reserve_authorized" in context.events
     assert "generate" in context.events
 
 
 async def test_economic_denial_blocks_probe() -> None:
     context = build_context()
 
-    context.economics.reserve_error = EconomicPolicyDenied(
+    context.repository.reserve_error = EconomicPolicyDenied(
         "Probe is not authorized.",
     )
 
@@ -557,6 +576,7 @@ async def test_economic_denial_blocks_probe() -> None:
         )
 
     assert "generate" not in context.events
+    assert "cancel" not in context.events
 
 
 async def test_missing_adapter_prevents_reservation() -> None:
@@ -579,7 +599,7 @@ async def test_missing_adapter_prevents_reservation() -> None:
             context.command,
         )
 
-    assert "reserve" not in context.events
+    assert "reserve_authorized" not in context.events
 
 
 async def test_estimate_must_cover_output_budget() -> None:
@@ -597,7 +617,7 @@ async def test_estimate_must_cover_output_budget() -> None:
             context.command,
         )
 
-    assert "reserve" not in context.events
+    assert "reserve_authorized" not in context.events
 
 
 async def test_input_limit_is_enforced() -> None:
@@ -613,7 +633,7 @@ async def test_input_limit_is_enforced() -> None:
             context.command,
         )
 
-    assert "reserve" not in context.events
+    assert "reserve_authorized" not in context.events
 
 
 async def test_output_limit_is_enforced() -> None:
@@ -634,13 +654,13 @@ async def test_output_limit_is_enforced() -> None:
             context.command,
         )
 
-    assert "reserve" not in context.events
+    assert "reserve_authorized" not in context.events
 
 
 async def test_quota_exhaustion_blocks_execution() -> None:
     context = build_context()
 
-    context.economics.reserve_error = QuotaExceeded(
+    context.repository.reserve_error = QuotaExceeded(
         "Quota exhausted.",
     )
 
@@ -650,28 +670,22 @@ async def test_quota_exhaustion_blocks_execution() -> None:
         )
 
     assert "generate" not in context.events
-    assert "dispatch" not in context.events
+    assert "dispatch_authorized" not in context.events
 
 
-async def test_changed_target_cancels_reservation() -> None:
+@pytest.mark.parametrize(
+    "reason",
+    [
+        "Catalog revision changed.",
+        "Text capability is no longer verified.",
+    ],
+)
+async def test_atomic_authorization_rejection_cancels(
+    reason: str,
+) -> None:
     context = build_context()
 
-    context.targets.change_after_first_read = True
-
-    with pytest.raises(ExecutionAuthorizationError):
-        await context.gateway.generate_text(
-            context.command,
-        )
-
-    assert context.events[-1] == "cancel"
-    assert "dispatch" not in context.events
-    assert "generate" not in context.events
-
-
-async def test_revoked_capability_cancels_reservation() -> None:
-    context = build_context()
-
-    context.capabilities.revoke_after_first_read = True
+    context.repository.dispatch_error = ExecutionAuthorizationError(reason)
 
     with pytest.raises(ExecutionAuthorizationError):
         await context.gateway.generate_text(
@@ -681,11 +695,15 @@ async def test_revoked_capability_cancels_reservation() -> None:
     assert context.events[-1] == "cancel"
     assert "generate" not in context.events
 
+    reservation = context.repository.reservations[context.command.request_id]
 
-async def test_dispatch_failure_prevents_provider_call() -> None:
+    assert reservation.status == ReservationStatus.CANCELLED
+
+
+async def test_economic_dispatch_rejection_cancels() -> None:
     context = build_context()
 
-    context.economics.dispatch_error = EconomicPolicyDenied(
+    context.repository.dispatch_error = EconomicPolicyDenied(
         "Dispatch rejected.",
     )
 
@@ -695,7 +713,103 @@ async def test_dispatch_failure_prevents_provider_call() -> None:
         )
 
     assert "generate" not in context.events
+    assert context.events[-1] == "cancel"
+
+
+async def test_uncertain_dispatch_failure_is_not_cancelled() -> None:
+    context = build_context()
+
+    context.repository.dispatch_error = RuntimeError(
+        "Unknown commit outcome.",
+    )
+
+    with pytest.raises(RuntimeError):
+        await context.gateway.generate_text(
+            context.command,
+        )
+
+    assert "generate" not in context.events
     assert "cancel" not in context.events
+    assert context.events[-1] == "dispatch_authorized"
+
+
+async def test_cancellation_failure_prevents_execution() -> None:
+    context = build_context()
+
+    context.repository.dispatch_error = ExecutionAuthorizationError(
+        "Authorization revoked.",
+    )
+
+    context.repository.cancel_error = RuntimeError(
+        "Private database error.",
+    )
+
+    with pytest.raises(
+        ExecutionReconciliationError,
+    ) as exc:
+        await context.gateway.generate_text(
+            context.command,
+        )
+
+    assert "generate" not in context.events
+    assert "Private database error" not in str(exc.value)
+
+
+async def test_duplicate_request_does_not_execute_again() -> None:
+    context = build_context()
+
+    original = await context.gateway.generate_text(
+        context.command,
+    )
+
+    with pytest.raises(DuplicateExecutionError):
+        await context.gateway.generate_text(
+            context.command,
+        )
+
+    assert context.events.count("generate") == 1
+    assert context.events.count("finalize:50") == 1
+    assert "cancel" not in context.events
+
+    assert context.repository.reservations[context.command.request_id] == original.reservation
+
+
+async def test_duplicate_does_not_cancel_inflight_execution() -> None:
+    context = build_context()
+
+    context.adapter.wait_for_cancellation = True
+
+    task = asyncio.create_task(
+        context.gateway.generate_text(
+            context.command,
+        )
+    )
+
+    try:
+        await asyncio.wait_for(
+            context.adapter.entered.wait(),
+            timeout=1.0,
+        )
+
+        with pytest.raises(DuplicateExecutionError):
+            await context.gateway.generate_text(
+                context.command,
+            )
+
+        assert "cancel" not in context.events
+        assert context.events.count("generate") == 1
+
+        reservation = context.repository.reservations[context.command.request_id]
+
+        assert reservation.status == ReservationStatus.DISPATCHED
+
+    finally:
+        task.cancel()
+
+        with pytest.raises(asyncio.CancelledError):
+            await task
+
+    assert context.events[-1] == "finalize:None"
 
 
 async def test_provider_failure_is_reconciled() -> None:
@@ -713,7 +827,6 @@ async def test_provider_failure_is_reconciled() -> None:
         )
 
     assert context.events[-1] == "finalize:None"
-
     assert "private-provider-error" not in str(exc.value)
 
 
@@ -743,15 +856,17 @@ async def test_cancelled_execution_is_reconciled() -> None:
         )
     )
 
-    await asyncio.wait_for(
-        context.adapter.entered.wait(),
-        timeout=1.0,
-    )
+    try:
+        await asyncio.wait_for(
+            context.adapter.entered.wait(),
+            timeout=1.0,
+        )
 
-    task.cancel()
+    finally:
+        task.cancel()
 
-    with pytest.raises(asyncio.CancelledError):
-        await task
+        with pytest.raises(asyncio.CancelledError):
+            await task
 
     assert context.events[-1] == "finalize:None"
 
@@ -775,7 +890,7 @@ async def test_missing_usage_is_not_assumed_zero() -> None:
 async def test_reconciliation_failure_blocks_result() -> None:
     context = build_context()
 
-    context.economics.finalize_error = RuntimeError(
+    context.repository.finalize_error = RuntimeError(
         "private-database-error",
     )
 
@@ -787,7 +902,6 @@ async def test_reconciliation_failure_blocks_result() -> None:
         )
 
     assert "private-database-error" not in str(exc.value)
-
     assert context.events[-1] == "finalize:50"
 
 

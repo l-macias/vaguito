@@ -1,5 +1,5 @@
 from dataclasses import replace
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from vaguito.modules.ai.domain.economics import (
@@ -12,6 +12,7 @@ from vaguito.modules.ai.domain.inference import (
     ExecutionTarget,
     FinishReason,
     MessageRole,
+    TextExecutionCommand,
     TextGenerationRequest,
     TextGenerationResponse,
     TextMessage,
@@ -108,7 +109,6 @@ def test_token_estimate_includes_input_and_output() -> None:
 
     assert request.estimated_tokens == 150
     assert request.mode == ExecutionMode.PROBE
-
     assert request.operation == EconomicOperation.GENERATE_CONTENT
 
 
@@ -183,4 +183,27 @@ def test_target_rejects_unrelated_model() -> None:
             provider=provider,
             model=model,
             catalog_revision=1,
+        )
+
+
+def test_execution_command_preserves_request_identifier() -> None:
+    request_id = uuid4()
+
+    command = TextExecutionCommand(
+        request_id=request_id,
+        provider_slug="example",
+        external_id="models/example",
+        request=example_request(),
+    )
+
+    assert command.request_id == request_id
+
+
+def test_execution_command_rejects_nil_uuid() -> None:
+    with pytest.raises(DomainValidationError):
+        TextExecutionCommand(
+            request_id=UUID(int=0),
+            provider_slug="example",
+            external_id="models/example",
+            request=example_request(),
         )

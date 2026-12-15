@@ -162,11 +162,15 @@ class ExecutionTarget:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class TextExecutionCommand:
+    request_id: UUID
     provider_slug: str
     external_id: str
     request: TextGenerationRequest
 
     def __post_init__(self) -> None:
+        if self.request_id.int == 0:
+            raise DomainValidationError("Execution identifier cannot be empty.")
+
         validate_text(
             self.provider_slug,
             "provider_slug",
@@ -188,6 +192,10 @@ class TextExecutionResult:
     external_id: str
     response: TextGenerationResponse
     reservation: UsageReservation
+
+    @property
+    def request_id(self) -> UUID:
+        return self.reservation_id
 
 
 class ExecutionTargetRepository(Protocol):
@@ -223,32 +231,6 @@ class CapabilityReader(Protocol):
         provider_slug: str,
         external_id: str,
     ) -> CapabilityReport: ...
-
-
-class EconomicExecutionPort(Protocol):
-    async def reserve(
-        self,
-        *,
-        provider_slug: str,
-        external_id: str,
-        request: UsageRequest,
-    ) -> UsageReservation: ...
-
-    async def dispatch(
-        self,
-        reservation_id: UUID,
-    ) -> UsageReservation: ...
-
-    async def finalize(
-        self,
-        reservation_id: UUID,
-        actual_tokens: int | None,
-    ) -> UsageReservation: ...
-
-    async def cancel(
-        self,
-        reservation_id: UUID,
-    ) -> UsageReservation: ...
 
 
 def build_usage_request(

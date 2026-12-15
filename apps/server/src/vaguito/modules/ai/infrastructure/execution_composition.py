@@ -8,7 +8,9 @@ from vaguito.modules.ai.application.inference_gateway import (
 from vaguito.modules.ai.domain.inference import TokenEstimator
 from vaguito.modules.ai.infrastructure.composition import (
     build_capability_governance,
-    build_economic_governance,
+)
+from vaguito.modules.ai.infrastructure.repositories.authorized_execution import (
+    SQLAlchemyAuthorizedExecutionRepository,
 )
 from vaguito.modules.ai.infrastructure.repositories.execution_targets import (
     SQLAlchemyExecutionTargetRepository,
@@ -29,8 +31,10 @@ def build_inference_gateway(
         capabilities=build_capability_governance(
             database,
         ),
-        economics=build_economic_governance(
-            database,
+        execution_repository=(
+            SQLAlchemyAuthorizedExecutionRepository(
+                database,
+            )
         ),
         registry=registry,
         estimator=estimator,

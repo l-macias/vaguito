@@ -720,3 +720,138 @@ Pendiente recuperacion automatica coordinada.
 TD-043: prioridad inmediata para 02.2B.
 
 TD-033 y TD-046 a TD-048 permanecen abiertos.
+
+## Seguimiento del incremento 02.2B
+
+TD-032: incorporada autorizacion transaccional
+en el repositorio de ejecucion autorizado.
+
+Pendiente integracion obligatoria con el gateway.
+
+TD-036: identidad persistente mediante UUID de reserva.
+
+Pendiente propagacion desde las solicitudes
+del motor de ejecucion.
+
+TD-043: implementada comprobacion atomica
+de revision, evidencias y economia.
+
+Pendiente validacion e integracion.
+
+TD-010: la autorizacion transaccional inicial
+se restringe explicitamente a SQLite.
+
+TD-033: existe logica compartida y parcialmente
+duplicada entre repositorios economicos.
+
+Extraer primitivas transaccionales comunes
+antes de ampliar las modalidades de ejecucion.
+
+## TD-049: Identidad semantica de solicitudes
+
+Prioridad: alta.
+
+El UUID permite rechazar nuevas reservas
+con identificadores previamente utilizados.
+
+Pendiente persistir un fingerprint del contenido
+y el contexto original de autorizacion.
+
+No reconstruir ni reanudar automaticamente
+operaciones previamente reservadas.
+
+## TD-050: Uso obligatorio de despacho autorizado
+
+Prioridad: critica antes de inferencia real.
+
+El repositorio economico anterior conserva
+operaciones de bajo nivel.
+
+InferenceGateway debe depender del contrato
+AuthorizedExecutionRepository.
+
+No exponer rutas alternativas capaces de
+invocar adaptadores externos sin autorizacion.
+
+## Integracion final del incremento 02.2B
+
+TD-032: integrado despacho transaccional
+en InferenceGateway.
+
+Pendiente validacion local.
+
+TD-036: incorporada identidad persistente
+de solicitudes mediante UUID.
+
+Pendiente persistencia de resultados
+y correlacion con futuras sesiones.
+
+TD-043: integrada autorizacion atomica
+de despacho para SQLite.
+
+Pendiente validacion local.
+
+TD-050: sustituido el puerto economico
+convencional del gateway por el contrato
+AuthorizedExecutionRepository.
+
+Pendiente garantizar que los futuros
+adaptadores externos solo sean utilizados
+mediante el Composition Root autorizado.
+
+TD-049: permanece abierto.
+
+TD-044: siguiente prioridad de implementacion.
+
+TD-045: resolver durante la implementacion
+del adaptador externo.
+
+## TD-051: Retencion de identificadores
+
+Prioridad: alta antes de implementar
+politicas de eliminacion del usage ledger.
+
+La identidad de solicitud utiliza la clave
+primaria de la reserva economica.
+
+Eliminar reservas permite reutilizar
+sus identificadores anteriores.
+
+Definir retencion de claves de idempotencia
+independiente de la retencion de consumo.
+
+## TD-052: Tratamiento de fallos de persistencia
+
+Prioridad: alta.
+
+El gateway conserva las reservas cuyo
+resultado de despacho es incierto.
+
+Pendiente clasificacion y sanitizacion
+de errores inesperados de persistencia,
+correlacion de incidentes y recuperacion
+automatica coordinada.
+
+## Cierre del incremento 02.2B
+
+TD-032: despacho transaccional integrado
+y validado localmente.
+
+TD-043: resuelto para el motor SQLite.
+
+TD-050: integracion obligatoria del repositorio
+autorizado en el gateway completada.
+
+Pendiente verificar el uso exclusivo del gateway
+al incorporar adaptadores externos reales.
+
+TD-036: identidad persistente de solicitudes
+implementada y validada.
+
+Pendientes correlacion con sesiones y persistencia
+de resultados conversacionales.
+
+TD-044: siguiente prioridad.
+
+TD-045, TD-046, TD-047, TD-048, TD-049,
+TD-051 y TD-052 permanecen abiertos.

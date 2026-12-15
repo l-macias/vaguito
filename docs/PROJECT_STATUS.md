@@ -514,3 +514,125 @@ No se habilitaron adaptadores externos.
 
 Proximo incremento:
 02.2B - Atomic Dispatch Authorization.
+
+## Incremento 02.2B: Atomic Dispatch Authorization
+
+Estado: nucleo transaccional en validacion.
+
+### Implementado
+
+- AuthorizedExecution.
+- Identidad persistente de solicitudes.
+- DuplicateExecutionError.
+- AuthorizedExecutionRepository.
+- Resolucion transaccional de destinos.
+- Validacion de revision del catalogo.
+- Validacion de configuracion persistida.
+- Evaluacion transaccional de evidencias.
+- Control de vencimiento de capacidades.
+- Revalidacion economica.
+- Correspondencia entre reserva y solicitud.
+- Prevencion de reservas duplicadas.
+- Prevencion de despachos duplicados.
+- Pruebas de concurrencia.
+- Pruebas de revocacion y vencimiento.
+
+### Pendiente
+
+- Validacion local.
+- Integracion obligatoria con InferenceGateway.
+- Propagacion del identificador de solicitud.
+- Actualizacion de pruebas del gateway.
+- Pruebas integrales de ejecucion autorizada.
+- Persistencia de identidad semantica de solicitudes.
+- Portabilidad transaccional hacia PostgreSQL.
+
+No se realizaron migraciones.
+No se habilito inferencia externa.
+
+## Validacion del nucleo transaccional 02.2B
+
+Estado: validado localmente.
+
+- Ruff y Pyright aprobados.
+- Pruebas de autorizacion atomica aprobadas.
+- Identidad persistente de solicitudes validada.
+- Prevencion de reservas duplicadas validada.
+- Prevencion de despachos duplicados validada.
+- Concurrencia transaccional validada.
+- Revocacion de capacidades validada.
+- Vencimiento de evidencias validado.
+- Regresiones economicas aprobadas.
+
+Pendiente integracion obligatoria con InferenceGateway.
+
+No se habilito inferencia externa.
+No se realizaron migraciones.
+
+## Integracion final del incremento 02.2B
+
+Estado: en validacion.
+
+### Implementado
+
+- UUID obligatorio en TextExecutionCommand.
+- Propagacion de identidad de solicitud.
+- Integracion de AuthorizedExecutionRepository.
+- Reserva autorizada desde el gateway.
+- Despacho atomico desde el gateway.
+- Eliminacion del puerto economico anterior.
+- Composition Root actualizado.
+- Cancelacion ante rechazos conocidos.
+- Preservacion de resultados inciertos.
+- Proteccion contra solicitudes duplicadas.
+- Pruebas de duplicados concurrentes.
+- Pruebas de cambios administrativos
+  entre reserva y despacho.
+- Actualizacion de pruebas de contratos.
+- Actualizacion de pruebas unitarias.
+- Actualizacion de pruebas de integracion.
+
+### Pendiente
+
+- Validacion local.
+- Validacion integral mediante CI.
+- Estimacion conservadora de tokens.
+- Limites configurables de solicitudes.
+- Adaptador real de Gemini.
+- Confirmacion economica del proveedor.
+- Verificacion tecnica real de capacidades.
+
+No se realizaron nuevas migraciones.
+
+No se habilito inferencia externa.
+
+Proximo incremento:
+02.3 - Token Estimation and Request Limits.
+
+## Cierre del incremento 02.2B
+
+Estado: validado localmente.
+
+- 357 pruebas automatizadas recolectadas.
+- Pruebas seleccionadas aprobadas.
+- Autorizacion atomica integrada con InferenceGateway.
+- UUID obligatorio para solicitudes de ejecucion.
+- Identidad persistente de reservas.
+- Prevencion de reservas y despachos duplicados.
+- Proteccion contra duplicados concurrentes.
+- Revalidacion transaccional de capacidades.
+- Revalidacion transaccional de politicas economicas.
+- Cancelacion ante rechazos conocidos.
+- Preservacion de estados inciertos.
+- Composition Root actualizado.
+- Eliminacion de EconomicExecutionPort.
+- Recuperacion administrativa disponible.
+
+No se realizaron migraciones.
+No se habilito inferencia externa.
+No se consumieron tokens reales.
+
+Pendiente validacion integral mediante CI.
+
+Proximo incremento:
+02.3 - Token Estimation and Request Limits.
