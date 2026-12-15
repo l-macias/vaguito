@@ -3,8 +3,12 @@ from vaguito.modules.ai.infrastructure.models import (
     AIProvider,
     AIRoute,
 )
+from vaguito.modules.ai.infrastructure.models.audit import (
+    AICatalogAudit,
+)
 
 __all__ = [
+    "AICatalogAudit",
     "AIModel",
     "AIProvider",
     "AIRoute",

@@ -319,3 +319,17 @@ referencias, la configuracion especifica por adaptador
 y la integracion definitiva con el lifespan.
 
 TD-024 y TD-025 permanecen abiertos.
+
+## Cierre del incremento 01.9B
+
+TD-016: resuelto para el alcance actual.
+Registro manual y preservacion tras sincronizacion
+validados con Gemini 4 Live.
+
+TD-018: resuelto para las operaciones administrativas
+implementadas. Extender a futuras operaciones.
+
+TD-021: esquemas de salida implementados y validados.
+Pendiente versionado HTTP.
+
+TD-026, TD-027, TD-028 y TD-029 permanecen abiertos.

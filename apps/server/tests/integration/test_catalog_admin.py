@@ -22,6 +22,9 @@ from vaguito.modules.ai.domain.exceptions import (
 from vaguito.modules.ai.domain.provider_errors import (
     ProviderNotRegisteredError,
 )
+from vaguito.modules.ai.infrastructure.repositories.administration import (
+    SQLAlchemyCatalogAdministrationRepository,
+)
 from vaguito.modules.ai.infrastructure.repositories.catalog import (
     SQLAlchemyCatalogSyncRepository,
 )
@@ -70,6 +73,9 @@ async def admin(
                 database,
             ),
             registry=registry,
+        ),
+        administration=SQLAlchemyCatalogAdministrationRepository(
+            database,
         ),
     )
 

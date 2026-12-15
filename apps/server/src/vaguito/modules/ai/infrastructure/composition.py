@@ -17,6 +17,9 @@ from vaguito.modules.ai.application.provider_registry import (
 from vaguito.modules.ai.infrastructure.providers.gemini.adapter import (
     GeminiDiscoveryAdapter,
 )
+from vaguito.modules.ai.infrastructure.repositories.administration import (
+    SQLAlchemyCatalogAdministrationRepository,
+)
 from vaguito.modules.ai.infrastructure.repositories.catalog import (
     SQLAlchemyCatalogSyncRepository,
 )
@@ -54,6 +57,10 @@ def build_catalog_admin(
         database,
     )
 
+    administration = SQLAlchemyCatalogAdministrationRepository(
+        database,
+    )
+
     synchronizer = CatalogSyncService(
         repository=repository,
         registry=registry,
@@ -66,4 +73,5 @@ def build_catalog_admin(
         ),
         registry=registry,
         synchronizer=synchronizer,
+        administration=administration,
     )

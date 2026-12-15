@@ -7,15 +7,23 @@ from vaguito.modules.ai.application.catalog_sync import (
 from vaguito.modules.ai.application.provider_registry import (
     ProviderRegistry,
 )
+from vaguito.modules.ai.domain.administration import (
+    AuditEvent,
+    CatalogAdministrationRepository,
+)
 from vaguito.modules.ai.domain.catalog import CatalogSyncResult
+from vaguito.modules.ai.domain.credential_reference import (
+    validate_credential_reference,
+)
 from vaguito.modules.ai.domain.entities import Model, Provider
 from vaguito.modules.ai.domain.exceptions import (
-    CatalogIntegrityError,
     CatalogNotFoundError,
+    DomainValidationError,
 )
 from vaguito.modules.ai.domain.unit_of_work import (
     CatalogUnitOfWork,
 )
+from vaguito.modules.ai.domain.validation import validate_text
 
 type UnitOfWorkFactory = Callable[
     [],
@@ -29,10 +37,12 @@ class CatalogAdminService:
         unit_of_work_factory: UnitOfWorkFactory,
         registry: ProviderRegistry,
         synchronizer: CatalogSyncService,
+        administration: CatalogAdministrationRepository,
     ) -> None:
         self._unit_of_work_factory = unit_of_work_factory
         self._registry = registry
         self._synchronizer = synchronizer
+        self._administration = administration
 
     async def register_provider(
         self,
@@ -44,6 +54,10 @@ class CatalogAdminService:
     ) -> Provider:
         self._registry.get(adapter)
 
+        validate_credential_reference(
+            credential_ref,
+        )
+
         provider = Provider(
             slug=slug,
             display_name=display_name,
@@ -52,17 +66,9 @@ class CatalogAdminService:
             enabled=False,
         )
 
-        async with self._unit_of_work_factory() as uow:
-            existing = await uow.providers.get_by_slug(slug)
-
-            if existing is not None:
-                raise CatalogIntegrityError(f"Provider '{slug}' already exists.")
-
-            created = await uow.providers.add(provider)
-
-            await uow.commit()
-
-            return created
+        return await self._administration.register_provider(
+            provider,
+        )
 
     async def list_providers(self) -> list[Provider]:
         async with self._unit_of_work_factory() as uow:
@@ -100,4 +106,89 @@ class CatalogAdminService:
 
         return await self._synchronizer.synchronize(
             provider_id,
+        )
+
+    async def set_provider_enabled(
+        self,
+        provider_slug: str,
+        enabled: bool,
+    ) -> Provider:
+        validate_text(
+            provider_slug,
+            "provider_slug",
+            64,
+        )
+
+        return await self._administration.set_provider_enabled(
+            provider_slug,
+            enabled,
+        )
+
+    async def register_model(
+        self,
+        *,
+        provider_slug: str,
+        external_id: str,
+        display_name: str,
+    ) -> Model:
+        validate_text(provider_slug, "provider_slug", 64)
+        validate_text(external_id, "external_id", 255)
+        validate_text(display_name, "display_name", 255)
+
+        return await self._administration.register_model(
+            provider_slug,
+            external_id,
+            display_name,
+        )
+
+    async def update_model_name(
+        self,
+        *,
+        provider_slug: str,
+        external_id: str,
+        display_name: str,
+    ) -> Model:
+        validate_text(provider_slug, "provider_slug", 64)
+        validate_text(external_id, "external_id", 255)
+        validate_text(display_name, "display_name", 255)
+
+        return await self._administration.update_model_name(
+            provider_slug,
+            external_id,
+            display_name,
+        )
+
+    async def set_model_enabled(
+        self,
+        *,
+        provider_slug: str,
+        external_id: str,
+        enabled: bool,
+    ) -> Model:
+        validate_text(provider_slug, "provider_slug", 64)
+        validate_text(external_id, "external_id", 255)
+
+        return await self._administration.set_model_enabled(
+            provider_slug,
+            external_id,
+            enabled,
+        )
+
+    async def list_audit_events(
+        self,
+        provider_slug: str,
+        limit: int,
+    ) -> list[AuditEvent]:
+        validate_text(
+            provider_slug,
+            "provider_slug",
+            64,
+        )
+
+        if not 1 <= limit <= 1000:
+            raise DomainValidationError("Audit limit must be between 1 and 1000.")
+
+        return await self._administration.list_audit_events(
+            provider_slug,
+            limit,
         )

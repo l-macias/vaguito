@@ -1,20 +1,18 @@
 import os
-import re
 from pathlib import Path
 
 from dotenv import dotenv_values
 
+from vaguito.modules.ai.domain.credential_reference import (
+    CREDENTIAL_PATTERN as CREDENTIAL_PATTERN,
+)
+from vaguito.modules.ai.domain.credential_reference import (
+    validate_credential_reference as validate_credential_reference,
+)
 from vaguito.modules.ai.domain.provider_errors import (
     CredentialNotFoundError,
     ProviderConfigurationError,
 )
-
-CREDENTIAL_PATTERN = re.compile(r"^VAGUITO_SECRET_[A-Z0-9_]+$")
-
-
-def validate_credential_reference(reference: str) -> None:
-    if CREDENTIAL_PATTERN.fullmatch(reference) is None:
-        raise ProviderConfigurationError("Invalid credential reference.")
 
 
 class EnvironmentCredentialResolver:
@@ -55,9 +53,7 @@ class EnvironmentCredentialResolver:
         value = os.environ.get(reference)
 
         if value is None:
-            value = self._read_file_credential(
-                reference,
-            )
+            value = self._read_file_credential(reference)
 
         if value is None or not value.strip():
             raise CredentialNotFoundError(f"Credential '{reference}' is not available.")
