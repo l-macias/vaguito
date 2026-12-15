@@ -391,3 +391,81 @@ Estado: validado localmente.
 Pendiente validacion integral mediante CI.
 
 Proxima fase: 02 - AI Execution Engine.
+
+## Fase 02: AI Execution Engine
+
+Estado: en desarrollo.
+
+## Incremento 02.1: Inference Gateway
+
+Estado: en validacion.
+
+### Implementado
+
+- Contratos tipados de generacion de texto.
+- Roles de mensajes.
+- Instrucciones del sistema.
+- Estimaciones y consumo de tokens.
+- Contratos de adaptadores de ejecucion.
+- ExecutionRegistry.
+- Resolucion persistente de destinos.
+- InferenceGateway.
+- Autorizacion administrativa y de capacidades.
+- Integracion con EconomicGovernanceService.
+- Reservas previas a la ejecucion.
+- Revalidacion de destinos.
+- Despacho economico.
+- Conciliacion de resultados.
+- Manejo de errores, timeouts y cancelaciones.
+- Sanitizacion de errores externos.
+- Composition Root de ejecucion.
+- Pruebas unitarias con adaptadores simulados.
+- Pruebas de integracion con economia persistente.
+
+### Pendiente
+
+- Validacion local.
+- Recuperacion administrativa de reservas.
+- Autorizacion tecnica y economica atomica.
+- Estimador conservador de tokens.
+- Adaptador real de generacion Gemini.
+- Confirmacion economica actual del proveedor.
+- Integracion con lifespan.
+- Verificadores tecnicos reales.
+
+No se habilitaron llamadas externas de inferencia.
+
+No se modifico el esquema de datos.
+
+Proximo incremento:
+02.2 - Reservation Recovery.
+
+## Cierre del incremento 02.1: Inference Gateway
+
+Estado: validado localmente.
+
+- 292 pruebas automatizadas recolectadas.
+- Pruebas unitarias e integracion seleccionadas aprobadas.
+- Contratos de inferencia validados.
+- Tipado estricto y validacion defensiva compatibles.
+- ExecutionRegistry operativo.
+- Resolucion persistente de destinos validada.
+- Autorizacion tecnica validada.
+- Separacion entre inferencia y pruebas tecnicas.
+- Integracion economica validada.
+- Orden de ejecucion del gateway validado.
+- Reserva previa al despacho validada.
+- Conciliacion persistente validada.
+- Manejo de errores y timeouts validado.
+- Cancelacion asincronica validada.
+- Bloqueo ante consumo desconocido validado.
+- Composition Root de ejecucion operativo.
+
+No se realizaron nuevas migraciones.
+No se habilitaron adaptadores externos de inferencia.
+No se consumieron tokens reales.
+
+Pendiente validacion integral mediante CI.
+
+Proximo incremento:
+02.2 - Reservation Recovery.

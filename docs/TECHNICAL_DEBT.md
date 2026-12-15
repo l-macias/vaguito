@@ -549,3 +549,99 @@ TD-035 a TD-041 permanecen abiertos.
 
 Priorizar TD-036 y TD-039 antes de habilitar
 las primeras operaciones reales de inferencia.
+
+## Seguimiento del incremento 02.1
+
+TD-001: conectado el gobierno economico
+al nuevo gateway de inferencia.
+
+Pendiente comprobar que todos los futuros puntos
+de entrada utilizan exclusivamente el gateway.
+
+TD-032: incorporada revalidacion de destinos,
+capacidades y autorizaciones administrativas.
+
+Pendiente autorizacion tecnica y economica
+atomica previa al despacho.
+
+TD-036: permanece abierto.
+
+Priorizar recuperacion de reservas pendientes
+antes de conectar adaptadores externos reales.
+
+TD-039: implementado gateway inicial de ejecucion.
+
+Pendiente estimacion conservadora, recuperacion
+persistente, adaptadores reales y restricciones
+sobre reintentos internos del proveedor.
+
+## TD-042: Cancelacion y recuperacion duradera
+
+Prioridad: critica antes de habilitar inferencia real.
+
+Una cancelacion repetida, cierre abrupto del proceso
+o fallo de persistencia puede interrumpir
+la conciliacion de reservas.
+
+Implementar recuperacion duradera e identificadores
+de correlacion.
+
+No asumir consumo cero ante un resultado desconocido.
+
+## TD-043: Autorizacion integral de despacho
+
+Prioridad: critica antes de habilitar inferencia real.
+
+Existe una ventana entre la revalidacion tecnica
+y el despacho economico.
+
+Integrar revision esperada del catalogo y vigencia
+de evidencias con la transaccion de despacho.
+
+Definir semantica de revocacion para operaciones
+ya autorizadas y operaciones en curso.
+
+## TD-044: Limites de solicitudes
+
+Prioridad: alta antes de exponer una API publica.
+
+Los contratos iniciales validan mensajes y
+presupuestos de tokens.
+
+Pendiente incorporar limites configurables de
+cantidad de mensajes, tamano de entradas,
+contexto acumulado y recursos de procesamiento.
+
+## TD-045: Validacion semantica de respuestas
+
+Prioridad: alta antes del adaptador real.
+
+El contrato de texto representa respuestas,
+motivos de finalizacion y consumo.
+
+Los adaptadores deben validar estrictamente
+las respuestas externas, incluyendo metadatos,
+categorias adicionales de tokens y resultados
+bloqueados por politicas del proveedor.
+
+## Cierre del incremento 02.1
+
+TD-001: integracion economica del gateway validada.
+Pendiente garantizar su uso obligatorio desde
+todos los futuros puntos de entrada.
+
+TD-032: revalidacion tecnica y administrativa
+validada mediante pruebas seleccionadas.
+
+TD-039: gateway inicial validado.
+Pendientes adaptadores reales, estimacion
+conservadora y recuperacion persistente.
+
+TD-036 y TD-042:
+prioridad inmediata para el incremento 02.2.
+
+TD-043:
+resolver antes de habilitar inferencia externa.
+
+TD-044 y TD-045:
+permanecen abiertos.
