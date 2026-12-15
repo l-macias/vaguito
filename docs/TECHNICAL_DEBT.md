@@ -855,3 +855,85 @@ TD-044: siguiente prioridad.
 
 TD-045, TD-046, TD-047, TD-048, TD-049,
 TD-051 y TD-052 permanecen abiertos.
+
+## Seguimiento del incremento 02.3
+
+TD-044: implementados limites de solicitudes
+a nivel de dominio y aplicacion.
+
+Pendientes limites HTTP y proteccion previa
+a la construccion de contratos de dominio.
+
+TD-039: incorporado estimador local configurable.
+
+Pendientes adaptadores externos reales
+y calibracion de perfiles.
+
+TD-045: resolver durante la implementacion
+del adaptador real de Gemini.
+
+## TD-053: Calibracion de estimaciones
+
+Prioridad: alta.
+
+La heuristica basada en bytes UTF-8 no garantiza
+un limite superior para todos los modelos.
+
+Comparar estimaciones y consumo real.
+
+Evaluar categorias adicionales de tokens.
+
+Calibrar perfiles por proveedor y modelo.
+
+Mantener bloqueos preventivos ante excesos
+o consumos desconocidos.
+
+## TD-054: Control del presupuesto de razonamiento
+
+Prioridad: critica antes de inferencia real.
+
+La reserva adicional contempla posibles tokens
+de razonamiento, pero no limita su generacion.
+
+Verificar las restricciones disponibles
+para cada modelo y adaptador.
+
+No habilitar operaciones sin una politica
+conservadora de presupuesto y ejecucion.
+
+## TD-055: Administracion de perfiles de estimacion
+
+Prioridad: media.
+
+Los perfiles se configuran localmente
+mediante variables de entorno.
+
+Pendientes persistencia, versionado,
+auditoria y administracion desde el dashboard.
+
+## TD-056: Limites de transporte
+
+Prioridad: alta antes de exponer inferencia
+mediante FastAPI o WebSocket.
+
+Aplicar limites de tamano antes de deserializar.
+
+Controlar concurrencia y recursos de procesamiento.
+
+Los limites de dominio no sustituyen
+la proteccion de transporte.
+
+## Cierre del incremento 02.3
+
+TD-044: limites de solicitudes implementados
+y validados a nivel de aplicacion.
+
+TD-039: estimador configurable integrado
+y validado.
+
+TD-045 y TD-054:
+prioridad inmediata para el incremento 02.4.
+
+TD-053: pendiente calibracion real.
+
+TD-055 y TD-056 permanecen abiertos.

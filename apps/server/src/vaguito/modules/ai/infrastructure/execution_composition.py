@@ -15,6 +15,10 @@ from vaguito.modules.ai.infrastructure.repositories.authorized_execution import 
 from vaguito.modules.ai.infrastructure.repositories.execution_targets import (
     SQLAlchemyExecutionTargetRepository,
 )
+from vaguito.modules.ai.infrastructure.token_estimation_settings import (
+    TokenEstimationSettings,
+    build_token_estimator,
+)
 
 
 def build_inference_gateway(
@@ -38,5 +42,22 @@ def build_inference_gateway(
         ),
         registry=registry,
         estimator=estimator,
+        timeout_seconds=timeout_seconds,
+    )
+
+
+def build_configured_inference_gateway(
+    database: Database,
+    *,
+    registry: ExecutionRegistry,
+    token_settings: TokenEstimationSettings,
+    timeout_seconds: float,
+) -> InferenceGateway:
+    return build_inference_gateway(
+        database,
+        registry=registry,
+        estimator=build_token_estimator(
+            token_settings,
+        ),
         timeout_seconds=timeout_seconds,
     )

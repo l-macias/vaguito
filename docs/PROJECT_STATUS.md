@@ -636,3 +636,78 @@ Pendiente validacion integral mediante CI.
 
 Proximo incremento:
 02.3 - Token Estimation and Request Limits.
+
+## Incremento 02.3: Token Estimation and Request Limits
+
+Estado: en validacion.
+
+Punto de partida:
+357 pruebas automatizadas recolectadas.
+
+### Implementado
+
+- RequestLimits.
+- RequestValidator.
+- Validacion de contenido UTF-8.
+- Proteccion contra solicitudes excesivas.
+- Limites individuales y acumulados.
+- Limites de presupuesto solicitado.
+- EstimationProfile.
+- EstimationProfileRegistry.
+- Seleccion de perfiles especificos.
+- Perfiles generales explicitamente configurados.
+- ConservativeTokenEstimator.
+- TokenEstimationBreakdown.
+- Estimacion de overhead.
+- Margen de seguridad configurable.
+- Presupuesto adicional de salida.
+- Validacion de overflow.
+- Configuracion mediante variables de entorno.
+- Composition Root con estimador configurado.
+- Pruebas unitarias.
+- Pruebas de configuracion.
+- Pruebas de integracion economica.
+
+### Pendiente
+
+- Validacion local.
+- Calibracion mediante consumos reales.
+- Restricciones de razonamiento del proveedor.
+- Adaptador real de Gemini.
+- Confirmacion economica vigente.
+- Verificacion tecnica real de capacidades.
+
+No se realizaron migraciones.
+
+No se habilito inferencia externa.
+
+Proximo incremento:
+02.4 - Gemini Text Adapter.
+
+## Cierre del incremento 02.3
+
+Estado: validado localmente.
+
+- 402 pruebas automatizadas recolectadas.
+- 45 nuevas pruebas automatizadas.
+- Controles estaticos aprobados.
+- Pruebas unitarias y de integracion aprobadas.
+- Limites de solicitudes validados.
+- Validacion UTF-8 aprobada.
+- Estimacion conservadora validada.
+- Seleccion de perfiles validada.
+- Configuracion mediante variables de entorno validada.
+- Presupuesto adicional de salida validado.
+- Proteccion contra overflow validada.
+- Integracion con InferenceGateway validada.
+- Integracion economica persistente validada.
+- Rechazo de solicitudes sin perfil validado.
+
+No se incorporaron dependencias.
+No se realizaron migraciones.
+No se habilito inferencia externa.
+
+Pendiente validacion integral mediante CI.
+
+Proximo incremento:
+02.4 - Gemini Text Adapter.
