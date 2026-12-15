@@ -4,7 +4,7 @@
 
 0.1.0 - Foundation
 
-## Validado
+## Validado previamente
 
 - Workspace Python administrado por uv.
 - Python 3.12.
@@ -12,7 +12,7 @@
 - Configuracion centralizada.
 - Logging estructurado.
 - SQLAlchemy asincrono.
-- Gestion de sesiones y transacciones.
+- Gestion de sesiones.
 - Health y readiness.
 - Ruff y Pyright estricto.
 - Repositorio GitHub.
@@ -30,21 +30,34 @@
 ## En validacion
 
 - Automatizacion del formato de migraciones.
+- Entidades y validaciones de dominio IA.
+- Contratos de repositorios mediante Protocol.
+- Mappers entre ORM y dominio.
+- Repositorios SQLAlchemy.
+- Unit of Work y transacciones explicitas.
+- Normalizacion de fechas UTC.
+- Pruebas unitarias del dominio.
+- Pruebas de integracion de repositorios.
+- Pruebas de atomicidad y rollback.
 - Integracion continua del catalogo IA.
 
 ## Pendiente
 
 ### Foundation
 
-- Contratos de dominio.
-- Repositorios del catalogo IA.
-- Adaptadores de proveedores.
+- Contratos de comunicacion con proveedores IA.
+- Registro de adaptadores.
+- Adaptador Gemini.
 - Descubrimiento dinamico de modelos.
+- Sincronizacion eficiente de catalogos por lotes.
+- Reordenamiento atomico de rutas.
 - Gestion de credenciales por referencia.
 - Politica efectiva de costos y cuotas.
 - Router multiproveedor.
+- API de administracion del catalogo.
 - Gestion centralizada de errores.
-- Validacion del estado de las migraciones en readiness.
+- Autenticacion de endpoints administrativos.
+- Validacion del estado de migraciones en readiness.
 - Documentacion tecnica general.
 
 ### Funcionalidades posteriores
@@ -52,7 +65,7 @@
 - Motor conversacional.
 - Memoria persistente.
 - Streaming bidireccional de audio.
-- Autenticacion y permisos.
+- Autenticacion y permisos de dispositivos.
 - Agentes Windows.
 - Integracion Android TV y Flow.
 - Cliente Android compatible con API 23.
