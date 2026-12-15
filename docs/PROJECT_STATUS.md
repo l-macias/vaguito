@@ -1,0 +1,638 @@
+# Estado del proyecto
+
+## Version objetivo
+
+0.1.0 - Foundation
+
+## Validado
+
+- Workspace Python administrado por uv.
+- Python 3.12.
+- FastAPI y Application Factory.
+- Configuracion centralizada.
+- Logging estructurado.
+- SQLAlchemy asincrono.
+- Gestion de sesiones y transacciones.
+- Health y readiness.
+- Ruff y Pyright estricto.
+- Repositorio GitHub.
+- GitHub Actions sobre Linux.
+- Migraciones Alembic.
+- Catalogo ORM de proveedores y modelos.
+- Integridad referencial y restricciones.
+- Entidades y validaciones de dominio.
+- Contratos de repositorios.
+- Mappers entre ORM y dominio.
+- Repositorios SQLAlchemy.
+- Unit of Work.
+- Normalizacion de fechas UTC.
+- 63 pruebas automatizadas locales.
+- Acceso experimental a Gemini Flash Lite.
+- Generacion experimental de audio Gemini Live.
+
+## En validacion
+
+- Automatizacion del formato de migraciones.
+- Contratos de descubrimiento de modelos.
+- Registro de adaptadores.
+- Resolucion de credenciales por referencia.
+- Adaptador Gemini asincrono.
+- Descubrimiento paginado de modelos.
+- Normalizacion de metadatos.
+- Clasificacion de errores externos.
+- Gestion de timeouts y recursos.
+- Pruebas de adaptadores mediante mocks.
+- Diagnostico real de descubrimiento.
+- Integracion continua del catalogo IA.
+
+## Pendiente
+
+### Foundation
+
+- Integracion de secretos con el arranque.
+- Persistencia de metadatos adicionales de modelos.
+- Sincronizacion eficiente de catalogos por lotes.
+- Preservacion de autorizaciones durante sincronizacion.
+- Reordenamiento atomico de rutas.
+- Contratos de generacion, voz y embeddings.
+- Politica efectiva de costos y cuotas.
+- Router multiproveedor.
+- API de administracion del catalogo.
+- Gestion centralizada de errores.
+- Autenticacion administrativa.
+- Validacion de migraciones en readiness.
+- Documentacion tecnica general.
+
+### Funcionalidades posteriores
+
+- Motor conversacional.
+- Memoria persistente.
+- Streaming bidireccional de audio.
+- Autenticacion y permisos de dispositivos.
+- Agentes Windows.
+- Integracion Android TV y Flow.
+- Cliente Android compatible con API 23.
+- Dashboard administrativo.
+- Activacion local por voz.
+- Vision y sensores.
+- Automatizaciones domesticas.
+- Observabilidad y mediciones de rendimiento.
+
+## Restricciones permanentes
+
+- Sin costos adicionales no autorizados.
+- Sin modelos hardcodeados.
+- Sin credenciales en el repositorio.
+- Sin reduccion silenciosa del alcance.
+- Sin considerar validada una funcion sin pruebas.
+- Sin acceso remoto antes de implementar autenticacion.
+
+## Actualizacion 2026-12-15
+
+### Validaciones completadas
+
+- 92 pruebas automatizadas aprobadas.
+- Ruff y Pyright aprobados.
+- Migracion correctiva 8e21c407bd62 aplicada.
+- Correspondencia entre esquema ORM y SQLite validada.
+- Provider Registry validado.
+- Resolucion de credenciales validada.
+- Adaptador Gemini asincrono validado.
+- Descubrimiento real de 29 modelos mediante Gemini.
+- Recuperacion de operaciones y limites de tokens.
+- Deduplicacion y ordenamiento del catalogo.
+
+### Hallazgos del descubrimiento real
+
+- El catalogo contiene 27 modelos con generateContent.
+- El catalogo contiene 2 modelos con embedContent.
+- Gemini Live no aparece en el listado obtenido.
+- Las operaciones declaradas no permiten inferir
+  todas las capacidades de un modelo.
+- La presencia en el catalogo no demuestra gratuidad.
+
+### Siguiente incremento
+
+- Persistencia completa de metadatos descubiertos.
+- Registro automatico y manual de modelos.
+- Trazabilidad temporal del catalogo.
+- Sincronizacion transaccional por lotes.
+- Preservacion de autorizaciones y rutas.
+- Deteccion de cambios y modelos ausentes.
+- Pruebas de idempotencia y concurrencia.
+
+## Incremento 01.7: Sincronizacion del catalogo
+
+Estado: en validacion.
+
+### Implementado
+
+- Revision numerica del catalogo por proveedor.
+- Metadatos adicionales de modelos.
+- Origen manual y automatico.
+- Trazabilidad temporal.
+- Contrato de sincronizacion.
+- Repositorio especializado.
+- Caso de uso CatalogSyncService.
+- Comparacion de catalogos mediante diccionarios.
+- Escrituras agrupadas y transaccionales.
+- Preservacion de autorizaciones e identidades.
+- Proteccion contra revisiones obsoletas.
+- Deteccion de modelos ausentes y reapariciones.
+- Pruebas unitarias y de integracion.
+- Migracion 4bd827a63f19.
+
+### Pendiente de validacion
+
+- 107 pruebas automatizadas previstas.
+- Reversibilidad de la nueva migracion.
+- Correspondencia entre ORM y SQLite.
+- Sincronizacion real de Gemini.
+- Registro administrativo de proveedores.
+
+## Incremento 01.8: Administracion del catalogo
+
+### Validaciones anteriores
+
+- Correccion de mappers de persistencia.
+- Cuatro pruebas previamente fallidas aprobadas.
+- 28 pruebas relacionadas aprobadas.
+- Estrategia de testing selectivo incorporada.
+
+### Implementado
+
+- CatalogAdminService.
+- Composition Root del modulo IA.
+- Timeout de descubrimiento configurable.
+- CLI administrativa local.
+- Registro y listado de proveedores.
+- Sincronizacion persistente de modelos.
+- Consulta de modelos almacenados.
+- Validacion de argumentos.
+- Respuestas JSON.
+
+### Pendiente de validacion
+
+- 26 pruebas seleccionadas.
+- Aplicacion de la migracion 4bd827a63f19.
+- Registro real de Google Gemini.
+- Primera sincronizacion persistente.
+- Segunda sincronizacion e idempotencia.
+
+## Cierre del incremento 01.8
+
+Estado: validado localmente.
+
+- 26 pruebas seleccionadas aprobadas.
+- Migracion 4bd827a63f19 aplicada.
+- Correspondencia del esquema ORM validada.
+- CLI administrativa operativa.
+- Proveedor Google Gemini registrado.
+- 29 modelos almacenados en SQLite.
+- Primera sincronizacion real exitosa.
+- Segunda sincronizacion sin duplicados.
+- Idempotencia verificada.
+- Metadatos recuperables sin conexion externa.
+- Proveedor y modelos deshabilitados para inferencia.
+- Credenciales fuera de la base de datos.
+
+Total acumulado: 126 pruebas automatizadas.
+
+Pendiente ejecutar la suite completa mediante CI
+antes del merge.
+
+## Incremento 01.9A: Credential Management
+
+Estado: en validacion.
+
+- Archivo privado de secretos.
+- Ubicacion configurable.
+- Resolucion automatica de credenciales.
+- Precedencia de variables de entorno.
+- Interpolacion deshabilitada.
+- Validacion centralizada de referencias.
+- Integracion con Composition Root.
+- Integracion con CLI y diagnosticos.
+- Soporte de rotacion de credenciales.
+- 15 pruebas nuevas de seguridad y composicion.
+- 51 pruebas seleccionadas previstas.
+
+Pendiente:
+
+- Validacion local.
+- Sincronizacion real sin introducir API key.
+- Registro manual de modelos.
+- Evidencias de capacidades.
+- Autorizacion economica.
+- Integracion del motor IA con lifespan.
+
+## Cierre del incremento 01.9A
+
+Estado: validado localmente.
+
+- 51 pruebas seleccionadas aprobadas.
+- 141 pruebas automatizadas acumuladas.
+- Ruff y Pyright aprobados.
+- Archivo privado de secretos protegido por gitignore.
+- Resolucion automatica de credenciales validada.
+- Sincronizacion real de Gemini exitosa.
+- No se requiere introducir manualmente la API key.
+- No se realizaron cambios en el esquema de datos.
+
+Pendiente validacion integral mediante CI antes del merge.
+
+## Cierre del incremento 01.9B
+
+Estado: validado localmente.
+
+- 66 pruebas seleccionadas aprobadas.
+- 167 pruebas automatizadas acumuladas.
+- Ruff y Pyright aprobados.
+- Migracion 72c9e81b4a06 aplicada.
+- Correspondencia entre ORM y SQLite validada.
+- Administracion transaccional operativa.
+- Control compartido de revisiones validado.
+- Auditoria administrativa validada.
+- Gemini 4 Live registrado manualmente.
+- Preservacion de modelos manuales tras sincronizacion.
+- 30 modelos registrados.
+- 29 modelos descubiertos automaticamente.
+- 1 modelo registrado manualmente.
+- 0 modelos habilitados para inferencia.
+- Esquemas de salida reutilizables implementados.
+
+Pendiente validacion integral mediante CI antes del merge.
+
+## Incremento 01.9C: Capability Governance
+
+Estado: en validacion.
+
+### Implementado
+
+- Dominio independiente de evidencias.
+- Capacidad bidirectional_audio.
+- Distincion entre indicios y evidencias.
+- Observaciones administrativas.
+- Soporte persistente de evidencias tecnicas.
+- Revocacion de capacidades.
+- Evaluacion de vigencia.
+- Prevencion de reactivacion de permisos obsoletos.
+- Historial de evidencias.
+- Auditoria transaccional.
+- Coordinacion mediante revisiones de proveedor.
+- Indices y restricciones SQL.
+- CapabilityGovernanceService.
+- Esquemas Pydantic reutilizables.
+- Modulo independiente de comandos de capacidades.
+- Cuatro nuevos comandos administrativos.
+- Migracion 93f8a12ce640.
+- 33 nuevas pruebas automatizadas previstas.
+
+### Pendiente de validacion
+
+- 58 pruebas seleccionadas.
+- Migracion local y correspondencia ORM.
+- Consulta real de capacidades de Gemini Live.
+- Separacion efectiva de catalog_hints y evidencias.
+
+### Proximos incrementos
+
+- Politica economica y autorizaciones.
+- Cuotas y presupuestos de consumo.
+- Contratos de ejecucion IA.
+- Verificadores tecnicos autorizados.
+- Evaluacion de disponibilidad.
+- Seleccion dinamica de modelos elegibles.
+
+## Cierre del incremento 01.9C
+
+Estado: validado localmente.
+
+- 58 pruebas seleccionadas aprobadas.
+- 200 pruebas automatizadas acumuladas.
+- Ruff y Pyright aprobados.
+- Migracion 93f8a12ce640 aplicada.
+- Correspondencia entre ORM y SQLite validada.
+- Persistencia de evidencias validada.
+- Evaluacion temporal de capacidades validada.
+- Revocacion y preservacion de historial validadas.
+- Auditoria transaccional validada.
+- Coordinacion de revisiones validada.
+- CLI de capacidades operativa.
+- Reportes reales de Gemini validados.
+- Separacion entre catalog_hints y evidencias efectiva.
+
+No se habilitaron operaciones de inferencia.
+
+Pendiente validacion integral mediante CI antes del merge.
+
+## Incremento 01.9D: Economic Governance
+
+Estado: en validacion.
+
+### Implementado
+
+- Politicas economicas por modelo y operacion.
+- Clasificacion gratuita, desconocida, paga y revocada.
+- Autorizaciones independientes de pruebas e inferencia.
+- Grupos de cuotas configurables.
+- Ventanas moviles locales RPM, TPM y RPD.
+- Reservas persistentes de consumo.
+- Revalidacion previa al despacho.
+- Conciliacion de consumo.
+- Cancelacion previa al envio.
+- Bloqueo preventivo de grupos.
+- Coordinacion transaccional.
+- Deteccion de retrocesos del reloj.
+- Auditoria administrativa economica.
+- EconomicGovernanceService.
+- CLI economica independiente.
+- Migracion b64e9f1a207c.
+- 35 nuevas pruebas previstas.
+- 43 pruebas seleccionadas previstas.
+
+### Pendiente
+
+- Validacion local.
+- Aplicacion de la migracion.
+- Configuracion economica real.
+- Confirmacion actual del free tier.
+- Recuperacion administrativa de reservas.
+- Integracion obligatoria con el ejecutor IA.
+- Contabilizacion continua de sesiones Live.
+- Seleccion dinamica de modelos elegibles.
+
+## Cierre del incremento 01.9D
+
+Estado: validado localmente.
+
+- Pruebas unitarias y de integracion seleccionadas aprobadas.
+- 235 pruebas automatizadas acumuladas previstas.
+- Ruff y Pyright aprobados.
+- Migracion b64e9f1a207c aplicada.
+- Correspondencia entre ORM y SQLite validada.
+- Politicas economicas persistentes.
+- Reservas y conciliacion de consumo validadas.
+- Control concurrente de reservas validado.
+- Bloqueos preventivos validados.
+- CLI economica operativa.
+- Grupo flash-lite-primary configurado.
+- Politica inicial de Gemini 3.5 Flash Lite registrada.
+- Auditoria economica validada.
+- Inferencia externa aun no habilitada.
+
+## Cierre de la fase 01.9: Model Governance
+
+- Credential Management: validado.
+- Model Administration: validado.
+- Capability Governance: validado.
+- Economic Governance: validado.
+
+Pendiente validacion integral mediante CI.
+
+Proxima fase: 02 - AI Execution Engine.
+
+## Fase 02: AI Execution Engine
+
+Estado: en desarrollo.
+
+## Incremento 02.1: Inference Gateway
+
+Estado: en validacion.
+
+### Implementado
+
+- Contratos tipados de generacion de texto.
+- Roles de mensajes.
+- Instrucciones del sistema.
+- Estimaciones y consumo de tokens.
+- Contratos de adaptadores de ejecucion.
+- ExecutionRegistry.
+- Resolucion persistente de destinos.
+- InferenceGateway.
+- Autorizacion administrativa y de capacidades.
+- Integracion con EconomicGovernanceService.
+- Reservas previas a la ejecucion.
+- Revalidacion de destinos.
+- Despacho economico.
+- Conciliacion de resultados.
+- Manejo de errores, timeouts y cancelaciones.
+- Sanitizacion de errores externos.
+- Composition Root de ejecucion.
+- Pruebas unitarias con adaptadores simulados.
+- Pruebas de integracion con economia persistente.
+
+### Pendiente
+
+- Validacion local.
+- Recuperacion administrativa de reservas.
+- Autorizacion tecnica y economica atomica.
+- Estimador conservador de tokens.
+- Adaptador real de generacion Gemini.
+- Confirmacion economica actual del proveedor.
+- Integracion con lifespan.
+- Verificadores tecnicos reales.
+
+No se habilitaron llamadas externas de inferencia.
+
+No se modifico el esquema de datos.
+
+Proximo incremento:
+02.2 - Reservation Recovery.
+
+## Cierre del incremento 02.1: Inference Gateway
+
+Estado: validado localmente.
+
+- 292 pruebas automatizadas recolectadas.
+- Pruebas unitarias e integracion seleccionadas aprobadas.
+- Contratos de inferencia validados.
+- Tipado estricto y validacion defensiva compatibles.
+- ExecutionRegistry operativo.
+- Resolucion persistente de destinos validada.
+- Autorizacion tecnica validada.
+- Separacion entre inferencia y pruebas tecnicas.
+- Integracion economica validada.
+- Orden de ejecucion del gateway validado.
+- Reserva previa al despacho validada.
+- Conciliacion persistente validada.
+- Manejo de errores y timeouts validado.
+- Cancelacion asincronica validada.
+- Bloqueo ante consumo desconocido validado.
+- Composition Root de ejecucion operativo.
+
+No se realizaron nuevas migraciones.
+No se habilitaron adaptadores externos de inferencia.
+No se consumieron tokens reales.
+
+Pendiente validacion integral mediante CI.
+
+Proximo incremento:
+02.2 - Reservation Recovery.
+
+## Incremento 02.2A: Reservation Recovery
+
+Estado: en validacion.
+
+Punto de partida:
+292 pruebas automatizadas recolectadas.
+
+### Implementado
+
+- Contratos de recuperacion de reservas.
+- Inspeccion del usage ledger.
+- Consultas por proveedor y UUID.
+- Filtrado por estado.
+- Resultados acotados.
+- Antiguedad minima de recuperacion.
+- Confirmacion administrativa offline.
+- Cancelacion de reservas abandonadas.
+- Conciliacion conservadora de operaciones despachadas.
+- Bloqueo de grupos ante consumo desconocido.
+- Preservacion de estados terminales.
+- Idempotencia de recuperacion.
+- Auditoria transaccional.
+- Coordinacion de recuperaciones concurrentes.
+- ReservationRecoveryService.
+- Contratos Pydantic de salida.
+- CLI administrativa de recuperacion.
+- Pruebas unitarias y de integracion.
+
+### Pendiente
+
+- Validacion local.
+- Autorizacion integral atomica de despacho.
+- Correlacion persistente de solicitudes.
+- Idempotencia de ejecucion externa.
+- Coordinacion del ciclo de vida de ejecutores.
+- Recuperacion automatica al iniciar.
+- Estimacion conservadora de tokens.
+
+No se requieren migraciones.
+
+No se habilitaron adaptadores externos.
+
+Proximo incremento:
+02.2B - Atomic Dispatch Authorization.
+
+## Incremento 02.2B: Atomic Dispatch Authorization
+
+Estado: nucleo transaccional en validacion.
+
+### Implementado
+
+- AuthorizedExecution.
+- Identidad persistente de solicitudes.
+- DuplicateExecutionError.
+- AuthorizedExecutionRepository.
+- Resolucion transaccional de destinos.
+- Validacion de revision del catalogo.
+- Validacion de configuracion persistida.
+- Evaluacion transaccional de evidencias.
+- Control de vencimiento de capacidades.
+- Revalidacion economica.
+- Correspondencia entre reserva y solicitud.
+- Prevencion de reservas duplicadas.
+- Prevencion de despachos duplicados.
+- Pruebas de concurrencia.
+- Pruebas de revocacion y vencimiento.
+
+### Pendiente
+
+- Validacion local.
+- Integracion obligatoria con InferenceGateway.
+- Propagacion del identificador de solicitud.
+- Actualizacion de pruebas del gateway.
+- Pruebas integrales de ejecucion autorizada.
+- Persistencia de identidad semantica de solicitudes.
+- Portabilidad transaccional hacia PostgreSQL.
+
+No se realizaron migraciones.
+No se habilito inferencia externa.
+
+## Validacion del nucleo transaccional 02.2B
+
+Estado: validado localmente.
+
+- Ruff y Pyright aprobados.
+- Pruebas de autorizacion atomica aprobadas.
+- Identidad persistente de solicitudes validada.
+- Prevencion de reservas duplicadas validada.
+- Prevencion de despachos duplicados validada.
+- Concurrencia transaccional validada.
+- Revocacion de capacidades validada.
+- Vencimiento de evidencias validado.
+- Regresiones economicas aprobadas.
+
+Pendiente integracion obligatoria con InferenceGateway.
+
+No se habilito inferencia externa.
+No se realizaron migraciones.
+
+## Integracion final del incremento 02.2B
+
+Estado: en validacion.
+
+### Implementado
+
+- UUID obligatorio en TextExecutionCommand.
+- Propagacion de identidad de solicitud.
+- Integracion de AuthorizedExecutionRepository.
+- Reserva autorizada desde el gateway.
+- Despacho atomico desde el gateway.
+- Eliminacion del puerto economico anterior.
+- Composition Root actualizado.
+- Cancelacion ante rechazos conocidos.
+- Preservacion de resultados inciertos.
+- Proteccion contra solicitudes duplicadas.
+- Pruebas de duplicados concurrentes.
+- Pruebas de cambios administrativos
+  entre reserva y despacho.
+- Actualizacion de pruebas de contratos.
+- Actualizacion de pruebas unitarias.
+- Actualizacion de pruebas de integracion.
+
+### Pendiente
+
+- Validacion local.
+- Validacion integral mediante CI.
+- Estimacion conservadora de tokens.
+- Limites configurables de solicitudes.
+- Adaptador real de Gemini.
+- Confirmacion economica del proveedor.
+- Verificacion tecnica real de capacidades.
+
+No se realizaron nuevas migraciones.
+
+No se habilito inferencia externa.
+
+Proximo incremento:
+02.3 - Token Estimation and Request Limits.
+
+## Cierre del incremento 02.2B
+
+Estado: validado localmente.
+
+- 357 pruebas automatizadas recolectadas.
+- Pruebas seleccionadas aprobadas.
+- Autorizacion atomica integrada con InferenceGateway.
+- UUID obligatorio para solicitudes de ejecucion.
+- Identidad persistente de reservas.
+- Prevencion de reservas y despachos duplicados.
+- Proteccion contra duplicados concurrentes.
+- Revalidacion transaccional de capacidades.
+- Revalidacion transaccional de politicas economicas.
+- Cancelacion ante rechazos conocidos.
+- Preservacion de estados inciertos.
+- Composition Root actualizado.
+- Eliminacion de EconomicExecutionPort.
+- Recuperacion administrativa disponible.
+
+No se realizaron migraciones.
+No se habilito inferencia externa.
+No se consumieron tokens reales.
+
+Pendiente validacion integral mediante CI.
+
+Proximo incremento:
+02.3 - Token Estimation and Request Limits.

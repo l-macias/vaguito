@@ -1,0 +1,857 @@
+# Deuda tecnica y riesgos abiertos
+
+## TD-001: Politica de costos de inteligencia artificial
+
+Prioridad: critica.
+
+AI_FREE_ONLY existe como configuracion, pero todavia
+no tiene un mecanismo efectivo de cumplimiento.
+
+No habilitar generacion de contenido hasta implementar
+la autorizacion economica correspondiente.
+
+## TD-002: Seguridad de acceso remoto
+
+Prioridad: critica.
+
+El servidor todavia no implementa autenticacion
+ni autorizacion.
+
+Mantener escucha exclusiva en localhost.
+
+## TD-003: Readiness del esquema
+
+Prioridad: alta.
+
+El readiness comprueba conectividad, pero no verifica
+que todas las migraciones esten aplicadas.
+
+## TD-004: Configuracion dinamica
+
+Prioridad: alta.
+
+El catalogo dispone de persistencia y contratos.
+
+Falta implementar sus casos de uso, administracion,
+seleccion y sincronizacion con proveedores.
+
+## TD-005: Fechas y portabilidad
+
+Prioridad: media.
+
+Los mappers normalizan las fechas a UTC.
+
+Validar tipos, precisiones y zonas horarias al
+incorporar otros motores de persistencia.
+
+## TD-006: Rendimiento de las pruebas
+
+Prioridad: media.
+
+Las pruebas aplican migraciones sobre bases aisladas.
+
+Medir tiempos conforme aumente el conjunto de pruebas.
+
+## TD-007: Documentacion general
+
+Prioridad: media.
+
+Completar README, arquitectura, roadmap, seguridad
+y changelog.
+
+## TD-008: Sincronizacion eficiente de catalogos
+
+Prioridad: alta.
+
+Implementar operaciones por lotes antes de habilitar
+la sincronizacion completa de catalogos.
+
+Preservar modelos existentes, autorizaciones y rutas.
+
+## TD-009: Reordenamiento de rutas
+
+Prioridad: alta.
+
+Implementar una operacion atomica de reordenamiento
+que evite conflictos temporales de unicidad.
+
+## TD-010: Portabilidad de restricciones SQL
+
+Prioridad: media.
+
+Revisar nombres repetidos de restricciones unicas
+compuestas antes de certificar PostgreSQL.
+
+## TD-011: Gestion segura de configuraciones
+
+Prioridad: alta.
+
+Existe un resolvedor de credenciales por referencia.
+
+Falta integrarlo con el ciclo de vida del servidor,
+definir esquemas por adaptador y limitar tamano
+y contenido de las configuraciones.
+
+No almacenar claves API dentro del catalogo.
+
+## TD-012: Concurrencia y consultas administrativas
+
+Prioridad: media.
+
+Evaluar actualizaciones concurrentes, paginacion
+y limites de resultados.
+
+## TD-013: Metadatos de modelos descubiertos
+
+Prioridad: alta.
+
+El contrato de descubrimiento representa operaciones
+soportadas y limites de tokens del modelo.
+
+El esquema persistente actual no almacena todos
+estos metadatos.
+
+Incorporarlos mediante migracion versionada antes
+de implementar la sincronizacion persistente.
+
+## TD-014: Capacidades de modelos
+
+Prioridad: alta.
+
+No inferir capacidades a partir de nombres.
+
+Completar su verificacion mediante metadatos,
+documentacion y pruebas expresamente autorizadas.
+
+## TD-015: Resiliencia de proveedores
+
+Prioridad: alta.
+
+Completar pruebas de traduccion de errores HTTP,
+fallos de transporte y cancelacion real.
+
+Definir reintentos acotados y reutilizacion de
+clientes para operaciones frecuentes.
+
+No reintentar indiscriminadamente solicitudes
+que puedan consumir cuotas.
+
+## Politica
+
+Ningun pendiente debe eliminarse del registro
+sin implementacion y validacion verificables.
+
+## Resolucion parcial TD-010
+
+Fecha: 2026-12-15.
+
+Corregida la colision de nombres entre restricciones
+unicas compuestas de ai_routes.
+
+Migracion correctiva: 8e21c407bd62.
+
+Se incorporaron pruebas de preservacion de datos,
+integridad referencial y reversibilidad.
+
+Validacion local aprobada.
+
+Permanece pendiente la certificacion de compatibilidad
+con PostgreSQL.
+
+## TD-016: Cobertura del descubrimiento externo
+
+Prioridad: alta.
+
+El listado real de Gemini no incluye Gemini Live,
+aunque se realizaron pruebas experimentales de audio.
+
+El catalogo debera distinguir registros manuales
+y automaticos.
+
+La ausencia de un modelo registrado manualmente
+en un listado automatico no debera provocar
+su desactivacion.
+
+## TD-017: Trazabilidad del catalogo
+
+Prioridad: alta.
+
+Incorporar fechas de descubrimiento, ultima deteccion,
+ultima verificacion y procedencia de los metadatos.
+
+Distinguir disponibilidad tecnica, autorizacion
+y condiciones economicas.
+
+## Seguimiento del incremento 01.7
+
+TD-008: implementada sincronizacion agrupada.
+Pendiente validar rendimiento con catalogos grandes.
+
+TD-013: implementada persistencia de operaciones
+y limites de tokens. Pendiente validacion.
+
+TD-016: implementada diferenciacion entre registros
+manuales y descubiertos. Pendiente administracion
+segura de registros manuales.
+
+TD-017: implementada trazabilidad temporal.
+Pendiente flujo de verificacion efectiva.
+
+## TD-018: Coordinacion de escrituras administrativas
+
+Prioridad: alta.
+
+La revision del catalogo protege sincronizaciones
+concurrentes.
+
+Las futuras operaciones administrativas sobre modelos
+deberan participar en un mecanismo compatible de
+control de concurrencia.
+
+Incorporar pruebas con multiples procesos y carga.
+
+## TD-019: Procedencia de capacidades
+
+Prioridad: alta.
+
+Actualmente se conserva la union de capacidades
+existentes y descubiertas.
+
+Separar evidencia declarada, verificada y obsoleta
+antes de habilitar inferencia automatica.
+
+La presencia de una capacidad historica no implica
+que continue disponible.
+
+## TD-020: Restricciones de nuevos metadatos
+
+Prioridad: media.
+
+Los limites de tokens, origen y fechas se validan
+en el dominio.
+
+Evaluar restricciones SQL adicionales mediante
+una migracion segura que preserve las relaciones.
+
+## Seguimiento del incremento 01.8
+
+TD-004: incorporados casos de uso administrativos
+y CLI local. Pendiente API HTTP autenticada y
+administracion completa de modelos y rutas.
+
+TD-011: incorporada validacion de referencias de
+credenciales en la CLI. Pendiente centralizar
+la validacion en el dominio e integrar la carga
+segura de secretos con el ciclo de vida del servidor.
+
+TD-016: pendiente registro administrativo manual
+de modelos que no aparecen en el descubrimiento.
+
+## TD-021: Contratos de salida administrativa
+
+Prioridad: media.
+
+La CLI proporciona resultados JSON explicitos.
+
+Definir esquemas de salida reutilizables y
+versionados antes de implementar la API HTTP.
+
+## TD-022: Cobertura de CLI
+
+Prioridad: media.
+
+Incorporar pruebas de procesos completos, codigos
+de salida, errores y ausencia de secretos en stdout
+y stderr.
+
+## TD-023: Configuraciones experimentales anteriores
+
+Prioridad: media.
+
+Migrar las configuraciones experimentales de
+Gemini hacia el catalogo y resolvedor de credenciales.
+
+Retirar las configuraciones antiguas solamente
+cuando existan reemplazos funcionales y validados.
+
+## Seguimiento del incremento 01.9A
+
+TD-011: implementada resolucion automatica de secretos
+mediante variables de entorno y archivo privado.
+
+Pendiente validar la referencia desde todos los
+casos de uso administrativos, definir configuraciones
+por adaptador y completar el ciclo de vida del motor.
+
+TD-023: permanece pendiente retirar la configuracion
+experimental anterior de Gemini cuando todos sus
+usos hayan sido sustituidos y validados.
+
+## TD-024: Proteccion de secretos en reposo
+
+Prioridad: alta antes de un despliegue compartido.
+
+El archivo .env.secrets no esta cifrado.
+
+Documentar permisos de acceso y evaluar integracion
+con gestores de secretos del sistema operativo.
+
+No incluir secretos en respaldos no protegidos.
+
+## TD-025: Ciclo de vida de credenciales
+
+Prioridad: alta antes de habilitar inferencia.
+
+La resolucion actual permite rotacion mediante
+lecturas bajo demanda.
+
+Las operaciones frecuentes deberan reutilizar
+clientes y gestionar rotacion, invalidacion y
+cierre seguro de recursos sin bloquear el servidor.
+
+## Cierre parcial TD-011
+
+Resolucion automatica de credenciales implementada
+y validada mediante sincronizacion real.
+
+Permanece pendiente la validacion transversal de
+referencias, la configuracion especifica por adaptador
+y la integracion definitiva con el lifespan.
+
+TD-024 y TD-025 permanecen abiertos.
+
+## Cierre del incremento 01.9B
+
+TD-016: resuelto para el alcance actual.
+Registro manual y preservacion tras sincronizacion
+validados con Gemini 4 Live.
+
+TD-018: resuelto para las operaciones administrativas
+implementadas. Extender a futuras operaciones.
+
+TD-021: esquemas de salida implementados y validados.
+Pendiente versionado HTTP.
+
+TD-026, TD-027, TD-028 y TD-029 permanecen abiertos.
+
+## Seguimiento del incremento 01.9C
+
+TD-014: implementada evaluacion independiente de
+evidencias. Pendiente ejecutar verificaciones reales.
+
+TD-017: incorporada trazabilidad temporal por
+capacidad. Pendiente actualizar la semantica del
+campo historico last_verified_at de AIModel.
+
+TD-018: incorporadas las escrituras de evidencias
+al mecanismo de revisiones administrativas.
+
+TD-019: separados catalog_hints y evidencias
+efectivas. Pendiente integrar esta distincion
+en el router y retirar usos ambiguos del campo
+historico capabilities.
+
+## TD-030: Ejecutor de pruebas tecnicas
+
+Prioridad: alta.
+
+Construir casos de uso autorizados para verificar
+capacidades mediante adaptadores.
+
+Registrar resultados, procedencia y referencias
+a artefactos tecnicos.
+
+No ejecutar pruebas externas sin verificar
+previamente la politica economica.
+
+El repositorio interno admite evidencias tecnicas,
+pero su procedencia todavia no se autentica.
+
+## TD-031: Vigencia y revocacion de disponibilidad
+
+Prioridad: alta.
+
+La disponibilidad del modelo y las capacidades
+son conceptos independientes.
+
+Implementar verificaciones de disponibilidad
+para modelos manuales y criterios de caducidad.
+
+No marcar modelos disponibles automaticamente
+mediante observaciones de capacidades.
+
+## TD-032: Autorizacion de inferencia consistente
+
+Prioridad: critica antes de habilitar inferencia.
+
+El reporte de capacidades es una consulta
+informativa y no una autorizacion atomica.
+
+El router debera reevaluar autorizaciones,
+evidencias y condiciones economicas al ejecutar.
+
+Resolver concurrencia entre revocaciones,
+seleccion de modelos y operaciones en curso.
+
+## TD-033: Infraestructura de escritura compartida
+
+Prioridad: media.
+
+Los repositorios administrativos y de evidencias
+comparten patrones de incremento de revision
+y auditoria transaccional.
+
+Extraer una infraestructura comun cuando se
+incorporen las operaciones economicas, evitando
+duplicacion de reglas de escritura.
+
+## TD-034: Gobierno de evidencias
+
+Prioridad: alta antes del despliegue compartido.
+
+Definir periodos maximos de vigencia por capacidad,
+retencion, procedencia autenticada y proteccion
+del historial.
+
+Actualmente la vigencia se indica explicitamente
+en cada observacion administrativa.
+
+## Cierre del incremento 01.9C
+
+TD-014: infraestructura de evidencias validada.
+Pendiente verificacion tecnica real.
+
+TD-018: coordinacion de escrituras de evidencias
+validada.
+
+TD-019: separacion entre indicios y evidencias
+implementada y validada.
+Pendiente integracion con el router.
+
+TD-030 a TD-034 permanecen abiertos.
+
+## Seguimiento del incremento 01.9D
+
+TD-001: implementada politica economica restrictiva.
+
+Pendiente integrar obligatoriamente el control
+economico con cada ejecucion externa.
+
+TD-018: configuracion economica incorporada
+a las revisiones del catalogo.
+
+TD-029: incorporada prueba de reservas concurrentes
+dentro de un proceso con sesiones independientes.
+Pendientes pruebas multiproceso y carga sostenida.
+
+TD-032: incorporada revalidacion economica previa
+al despacho.
+
+Pendiente autorizacion integral de capacidades,
+disponibilidad y coordinacion con el envio real.
+
+TD-033: permanece pendiente extraer infraestructura
+comun de revisiones y auditoria.
+
+## TD-035: Cuotas externas y superpuestas
+
+Prioridad: critica antes de ampliar proveedores.
+
+Las cuotas locales no conocen el consumo externo.
+
+Un modelo puede estar sujeto simultaneamente
+a restricciones por modelo, proyecto y operacion.
+
+Implementar grupos superpuestos y vinculacion
+segura de identidades economicas de proyectos.
+
+## TD-036: Recuperacion de reservas
+
+Prioridad: critica antes de habilitar inferencia.
+
+Implementar consulta administrativa del ledger,
+recuperacion tras caidas y conciliacion de
+operaciones despachadas sin resultado.
+
+Incorporar correlacion de solicitudes y
+proteccion frente a reintentos duplicados.
+
+## TD-037: Sesiones Live
+
+Prioridad: alta.
+
+Implementar reservas y contabilizacion continua,
+limites de duracion, concurrencia de sesiones,
+tokens de audio y cancelacion controlada.
+
+No utilizar cuotas de solicitudes convencionales
+como sustituto del control de sesiones Live.
+
+## TD-038: Procedencia economica
+
+Prioridad: alta.
+
+Vincular las confirmaciones de gratuidad al
+proyecto real y a la identidad de facturacion.
+
+Revalidar ante rotaciones de credenciales
+o cambios en las condiciones del proveedor.
+
+Mantener historial completo de evidencias economicas.
+
+## TD-039: Ejecucion autorizada
+
+Prioridad: critica.
+
+Construir un unico gateway de inferencia que
+obligue a reservar, revalidar, despachar y conciliar.
+
+Impedir reintentos externos sin nuevas autorizaciones.
+
+Incorporar estimadores conservadores de tokens,
+limites de salida y cancelacion segura.
+
+## TD-040: Escalabilidad economica
+
+Prioridad: media.
+
+La coordinacion economica actual serializa
+escrituras mediante una fila global.
+
+Evaluar bloqueos por grupo, indices adicionales,
+retencion del ledger y portabilidad PostgreSQL.
+
+## TD-041: CLI economica
+
+Prioridad: media.
+
+Integrar la CLI economica con el dispatcher
+administrativo principal.
+
+Definir esquemas versionados de salida y
+pruebas completas de procesos administrativos.
+
+## Cierre del incremento 01.9D
+
+TD-001: infraestructura economica validada.
+Pendiente aplicacion obligatoria en el gateway.
+
+TD-018: escrituras economicas coordinadas
+con las revisiones del catalogo.
+
+TD-029: concurrencia de reservas validada
+mediante sesiones independientes.
+
+TD-032: revalidacion economica previa al
+despacho implementada y validada.
+
+TD-035 a TD-041 permanecen abiertos.
+
+Priorizar TD-036 y TD-039 antes de habilitar
+las primeras operaciones reales de inferencia.
+
+## Seguimiento del incremento 02.1
+
+TD-001: conectado el gobierno economico
+al nuevo gateway de inferencia.
+
+Pendiente comprobar que todos los futuros puntos
+de entrada utilizan exclusivamente el gateway.
+
+TD-032: incorporada revalidacion de destinos,
+capacidades y autorizaciones administrativas.
+
+Pendiente autorizacion tecnica y economica
+atomica previa al despacho.
+
+TD-036: permanece abierto.
+
+Priorizar recuperacion de reservas pendientes
+antes de conectar adaptadores externos reales.
+
+TD-039: implementado gateway inicial de ejecucion.
+
+Pendiente estimacion conservadora, recuperacion
+persistente, adaptadores reales y restricciones
+sobre reintentos internos del proveedor.
+
+## TD-042: Cancelacion y recuperacion duradera
+
+Prioridad: critica antes de habilitar inferencia real.
+
+Una cancelacion repetida, cierre abrupto del proceso
+o fallo de persistencia puede interrumpir
+la conciliacion de reservas.
+
+Implementar recuperacion duradera e identificadores
+de correlacion.
+
+No asumir consumo cero ante un resultado desconocido.
+
+## TD-043: Autorizacion integral de despacho
+
+Prioridad: critica antes de habilitar inferencia real.
+
+Existe una ventana entre la revalidacion tecnica
+y el despacho economico.
+
+Integrar revision esperada del catalogo y vigencia
+de evidencias con la transaccion de despacho.
+
+Definir semantica de revocacion para operaciones
+ya autorizadas y operaciones en curso.
+
+## TD-044: Limites de solicitudes
+
+Prioridad: alta antes de exponer una API publica.
+
+Los contratos iniciales validan mensajes y
+presupuestos de tokens.
+
+Pendiente incorporar limites configurables de
+cantidad de mensajes, tamano de entradas,
+contexto acumulado y recursos de procesamiento.
+
+## TD-045: Validacion semantica de respuestas
+
+Prioridad: alta antes del adaptador real.
+
+El contrato de texto representa respuestas,
+motivos de finalizacion y consumo.
+
+Los adaptadores deben validar estrictamente
+las respuestas externas, incluyendo metadatos,
+categorias adicionales de tokens y resultados
+bloqueados por politicas del proveedor.
+
+## Cierre del incremento 02.1
+
+TD-001: integracion economica del gateway validada.
+Pendiente garantizar su uso obligatorio desde
+todos los futuros puntos de entrada.
+
+TD-032: revalidacion tecnica y administrativa
+validada mediante pruebas seleccionadas.
+
+TD-039: gateway inicial validado.
+Pendientes adaptadores reales, estimacion
+conservadora y recuperacion persistente.
+
+TD-036 y TD-042:
+prioridad inmediata para el incremento 02.2.
+
+TD-043:
+resolver antes de habilitar inferencia externa.
+
+TD-044 y TD-045:
+permanecen abiertos.
+
+## Seguimiento del incremento 02.2A
+
+TD-036: implementada inspeccion administrativa
+del ledger y recuperacion de reservas.
+
+Pendientes correlacion persistente de solicitudes
+e idempotencia de ejecucion externa.
+
+TD-042: incorporado mecanismo administrativo
+de recuperacion duradera.
+
+Pendiente recuperacion automatica coordinada
+con el ciclo de vida de los ejecutores.
+
+TD-043: permanece abierto.
+
+Resolver en el incremento 02.2B antes de habilitar
+adaptadores externos reales.
+
+TD-033: reutilizada infraestructura economica
+mediante herencia de repositorios.
+
+Pendiente extraer coordinador transaccional comun.
+
+## TD-046: Identidad y ciclo de vida de ejecutores
+
+Prioridad: alta antes del funcionamiento continuo.
+
+La recuperacion requiere confirmacion administrativa
+de que los procesos de inferencia estan detenidos.
+
+Implementar identificadores de ejecutores,
+deteccion de actividad y recuperacion segura
+de operaciones realmente abandonadas.
+
+No inferir abandono solamente a partir de la edad.
+
+## TD-047: Reconciliacion de consumo desconocido
+
+Prioridad: alta.
+
+Permitir incorporar posteriormente evidencias
+fiables de consumo informado por el proveedor.
+
+Preservar la trazabilidad del resultado original.
+
+No liberar automaticamente grupos bloqueados
+sin revisar la causa y las restricciones externas.
+
+## TD-048: Consultas operativas del usage ledger
+
+Prioridad: media.
+
+La CLI inicial permite filtrado por estado
+y consultas acotadas.
+
+Pendientes paginacion mediante cursor,
+filtros temporales, consultas de incidentes
+y politicas de retencion.
+
+Evaluar indices mediante mediciones reales
+antes de optimizar.
+
+## Cierre del incremento 02.2A
+
+TD-036: recuperacion administrativa validada.
+Pendiente identidad persistente de solicitudes.
+
+TD-042: recuperacion duradera administrativa validada.
+Pendiente recuperacion automatica coordinada.
+
+TD-043: prioridad inmediata para 02.2B.
+
+TD-033 y TD-046 a TD-048 permanecen abiertos.
+
+## Seguimiento del incremento 02.2B
+
+TD-032: incorporada autorizacion transaccional
+en el repositorio de ejecucion autorizado.
+
+Pendiente integracion obligatoria con el gateway.
+
+TD-036: identidad persistente mediante UUID de reserva.
+
+Pendiente propagacion desde las solicitudes
+del motor de ejecucion.
+
+TD-043: implementada comprobacion atomica
+de revision, evidencias y economia.
+
+Pendiente validacion e integracion.
+
+TD-010: la autorizacion transaccional inicial
+se restringe explicitamente a SQLite.
+
+TD-033: existe logica compartida y parcialmente
+duplicada entre repositorios economicos.
+
+Extraer primitivas transaccionales comunes
+antes de ampliar las modalidades de ejecucion.
+
+## TD-049: Identidad semantica de solicitudes
+
+Prioridad: alta.
+
+El UUID permite rechazar nuevas reservas
+con identificadores previamente utilizados.
+
+Pendiente persistir un fingerprint del contenido
+y el contexto original de autorizacion.
+
+No reconstruir ni reanudar automaticamente
+operaciones previamente reservadas.
+
+## TD-050: Uso obligatorio de despacho autorizado
+
+Prioridad: critica antes de inferencia real.
+
+El repositorio economico anterior conserva
+operaciones de bajo nivel.
+
+InferenceGateway debe depender del contrato
+AuthorizedExecutionRepository.
+
+No exponer rutas alternativas capaces de
+invocar adaptadores externos sin autorizacion.
+
+## Integracion final del incremento 02.2B
+
+TD-032: integrado despacho transaccional
+en InferenceGateway.
+
+Pendiente validacion local.
+
+TD-036: incorporada identidad persistente
+de solicitudes mediante UUID.
+
+Pendiente persistencia de resultados
+y correlacion con futuras sesiones.
+
+TD-043: integrada autorizacion atomica
+de despacho para SQLite.
+
+Pendiente validacion local.
+
+TD-050: sustituido el puerto economico
+convencional del gateway por el contrato
+AuthorizedExecutionRepository.
+
+Pendiente garantizar que los futuros
+adaptadores externos solo sean utilizados
+mediante el Composition Root autorizado.
+
+TD-049: permanece abierto.
+
+TD-044: siguiente prioridad de implementacion.
+
+TD-045: resolver durante la implementacion
+del adaptador externo.
+
+## TD-051: Retencion de identificadores
+
+Prioridad: alta antes de implementar
+politicas de eliminacion del usage ledger.
+
+La identidad de solicitud utiliza la clave
+primaria de la reserva economica.
+
+Eliminar reservas permite reutilizar
+sus identificadores anteriores.
+
+Definir retencion de claves de idempotencia
+independiente de la retencion de consumo.
+
+## TD-052: Tratamiento de fallos de persistencia
+
+Prioridad: alta.
+
+El gateway conserva las reservas cuyo
+resultado de despacho es incierto.
+
+Pendiente clasificacion y sanitizacion
+de errores inesperados de persistencia,
+correlacion de incidentes y recuperacion
+automatica coordinada.
+
+## Cierre del incremento 02.2B
+
+TD-032: despacho transaccional integrado
+y validado localmente.
+
+TD-043: resuelto para el motor SQLite.
+
+TD-050: integracion obligatoria del repositorio
+autorizado en el gateway completada.
+
+Pendiente verificar el uso exclusivo del gateway
+al incorporar adaptadores externos reales.
+
+TD-036: identidad persistente de solicitudes
+implementada y validada.
+
+Pendientes correlacion con sesiones y persistencia
+de resultados conversacionales.
+
+TD-044: siguiente prioridad.
+
+TD-045, TD-046, TD-047, TD-048, TD-049,
+TD-051 y TD-052 permanecen abiertos.

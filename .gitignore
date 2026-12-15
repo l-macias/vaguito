@@ -45,3 +45,6 @@ local.properties
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Allow public secrets template
+!.env.secrets.example
