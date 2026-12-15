@@ -20,6 +20,10 @@ class AuditAction(StrEnum):
     CAPABILITY_VERIFIED = "capability_verified"
     CAPABILITY_REVOKED = "capability_revoked"
 
+    QUOTA_GROUP_CONFIGURED = "quota_group_configured"
+    ECONOMIC_POLICY_CONFIGURED = "economic_policy_configured"
+    QUOTA_GROUP_BLOCKED = "quota_group_blocked"
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AuditEvent:

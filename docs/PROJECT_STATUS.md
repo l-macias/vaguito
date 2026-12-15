@@ -325,3 +325,69 @@ Estado: validado localmente.
 No se habilitaron operaciones de inferencia.
 
 Pendiente validacion integral mediante CI antes del merge.
+
+## Incremento 01.9D: Economic Governance
+
+Estado: en validacion.
+
+### Implementado
+
+- Politicas economicas por modelo y operacion.
+- Clasificacion gratuita, desconocida, paga y revocada.
+- Autorizaciones independientes de pruebas e inferencia.
+- Grupos de cuotas configurables.
+- Ventanas moviles locales RPM, TPM y RPD.
+- Reservas persistentes de consumo.
+- Revalidacion previa al despacho.
+- Conciliacion de consumo.
+- Cancelacion previa al envio.
+- Bloqueo preventivo de grupos.
+- Coordinacion transaccional.
+- Deteccion de retrocesos del reloj.
+- Auditoria administrativa economica.
+- EconomicGovernanceService.
+- CLI economica independiente.
+- Migracion b64e9f1a207c.
+- 35 nuevas pruebas previstas.
+- 43 pruebas seleccionadas previstas.
+
+### Pendiente
+
+- Validacion local.
+- Aplicacion de la migracion.
+- Configuracion economica real.
+- Confirmacion actual del free tier.
+- Recuperacion administrativa de reservas.
+- Integracion obligatoria con el ejecutor IA.
+- Contabilizacion continua de sesiones Live.
+- Seleccion dinamica de modelos elegibles.
+
+## Cierre del incremento 01.9D
+
+Estado: validado localmente.
+
+- Pruebas unitarias y de integracion seleccionadas aprobadas.
+- 235 pruebas automatizadas acumuladas previstas.
+- Ruff y Pyright aprobados.
+- Migracion b64e9f1a207c aplicada.
+- Correspondencia entre ORM y SQLite validada.
+- Politicas economicas persistentes.
+- Reservas y conciliacion de consumo validadas.
+- Control concurrente de reservas validado.
+- Bloqueos preventivos validados.
+- CLI economica operativa.
+- Grupo flash-lite-primary configurado.
+- Politica inicial de Gemini 3.5 Flash Lite registrada.
+- Auditoria economica validada.
+- Inferencia externa aun no habilitada.
+
+## Cierre de la fase 01.9: Model Governance
+
+- Credential Management: validado.
+- Model Administration: validado.
+- Capability Governance: validado.
+- Economic Governance: validado.
+
+Pendiente validacion integral mediante CI.
+
+Proxima fase: 02 - AI Execution Engine.

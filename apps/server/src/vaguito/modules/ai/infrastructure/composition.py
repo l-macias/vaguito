@@ -14,6 +14,9 @@ from vaguito.modules.ai.application.catalog_admin import (
 from vaguito.modules.ai.application.catalog_sync import (
     CatalogSyncService,
 )
+from vaguito.modules.ai.application.economic_governance import (
+    EconomicGovernanceService,
+)
 from vaguito.modules.ai.application.provider_registry import (
     ProviderRegistry,
 )
@@ -28,6 +31,9 @@ from vaguito.modules.ai.infrastructure.repositories.capabilities import (
 )
 from vaguito.modules.ai.infrastructure.repositories.catalog import (
     SQLAlchemyCatalogSyncRepository,
+)
+from vaguito.modules.ai.infrastructure.repositories.economics import (
+    SQLAlchemyEconomicRepository,
 )
 from vaguito.modules.ai.infrastructure.unit_of_work import (
     catalog_unit_of_work,
@@ -88,6 +94,16 @@ def build_capability_governance(
 ) -> CapabilityGovernanceService:
     return CapabilityGovernanceService(
         repository=SQLAlchemyCapabilityRepository(
+            database,
+        ),
+    )
+
+
+def build_economic_governance(
+    database: Database,
+) -> EconomicGovernanceService:
+    return EconomicGovernanceService(
+        repository=SQLAlchemyEconomicRepository(
             database,
         ),
     )

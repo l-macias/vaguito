@@ -429,3 +429,123 @@ implementada y validada.
 Pendiente integracion con el router.
 
 TD-030 a TD-034 permanecen abiertos.
+
+## Seguimiento del incremento 01.9D
+
+TD-001: implementada politica economica restrictiva.
+
+Pendiente integrar obligatoriamente el control
+economico con cada ejecucion externa.
+
+TD-018: configuracion economica incorporada
+a las revisiones del catalogo.
+
+TD-029: incorporada prueba de reservas concurrentes
+dentro de un proceso con sesiones independientes.
+Pendientes pruebas multiproceso y carga sostenida.
+
+TD-032: incorporada revalidacion economica previa
+al despacho.
+
+Pendiente autorizacion integral de capacidades,
+disponibilidad y coordinacion con el envio real.
+
+TD-033: permanece pendiente extraer infraestructura
+comun de revisiones y auditoria.
+
+## TD-035: Cuotas externas y superpuestas
+
+Prioridad: critica antes de ampliar proveedores.
+
+Las cuotas locales no conocen el consumo externo.
+
+Un modelo puede estar sujeto simultaneamente
+a restricciones por modelo, proyecto y operacion.
+
+Implementar grupos superpuestos y vinculacion
+segura de identidades economicas de proyectos.
+
+## TD-036: Recuperacion de reservas
+
+Prioridad: critica antes de habilitar inferencia.
+
+Implementar consulta administrativa del ledger,
+recuperacion tras caidas y conciliacion de
+operaciones despachadas sin resultado.
+
+Incorporar correlacion de solicitudes y
+proteccion frente a reintentos duplicados.
+
+## TD-037: Sesiones Live
+
+Prioridad: alta.
+
+Implementar reservas y contabilizacion continua,
+limites de duracion, concurrencia de sesiones,
+tokens de audio y cancelacion controlada.
+
+No utilizar cuotas de solicitudes convencionales
+como sustituto del control de sesiones Live.
+
+## TD-038: Procedencia economica
+
+Prioridad: alta.
+
+Vincular las confirmaciones de gratuidad al
+proyecto real y a la identidad de facturacion.
+
+Revalidar ante rotaciones de credenciales
+o cambios en las condiciones del proveedor.
+
+Mantener historial completo de evidencias economicas.
+
+## TD-039: Ejecucion autorizada
+
+Prioridad: critica.
+
+Construir un unico gateway de inferencia que
+obligue a reservar, revalidar, despachar y conciliar.
+
+Impedir reintentos externos sin nuevas autorizaciones.
+
+Incorporar estimadores conservadores de tokens,
+limites de salida y cancelacion segura.
+
+## TD-040: Escalabilidad economica
+
+Prioridad: media.
+
+La coordinacion economica actual serializa
+escrituras mediante una fila global.
+
+Evaluar bloqueos por grupo, indices adicionales,
+retencion del ledger y portabilidad PostgreSQL.
+
+## TD-041: CLI economica
+
+Prioridad: media.
+
+Integrar la CLI economica con el dispatcher
+administrativo principal.
+
+Definir esquemas versionados de salida y
+pruebas completas de procesos administrativos.
+
+## Cierre del incremento 01.9D
+
+TD-001: infraestructura economica validada.
+Pendiente aplicacion obligatoria en el gateway.
+
+TD-018: escrituras economicas coordinadas
+con las revisiones del catalogo.
+
+TD-029: concurrencia de reservas validada
+mediante sesiones independientes.
+
+TD-032: revalidacion economica previa al
+despacho implementada y validada.
+
+TD-035 a TD-041 permanecen abiertos.
+
+Priorizar TD-036 y TD-039 antes de habilitar
+las primeras operaciones reales de inferencia.
