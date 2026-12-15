@@ -6,6 +6,8 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
+from vaguito.infrastructure.database.sqlite import configure_sqlite
+
 
 class Database:
     def __init__(self, url: str) -> None:
@@ -13,6 +15,8 @@ class Database:
             url,
             pool_pre_ping=True,
         )
+
+        configure_sqlite(self._engine)
 
         self._session_factory = async_sessionmaker(
             bind=self._engine,
