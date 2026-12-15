@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 
+from vaguito.core.config import get_settings
 from vaguito.infrastructure.security.credentials import (
     EnvironmentCredentialResolver,
 )
@@ -15,8 +16,12 @@ async def discover(
     credential_ref: str,
     timeout_seconds: float,
 ) -> None:
+    settings = get_settings()
+
     adapter = GeminiDiscoveryAdapter(
-        credentials=EnvironmentCredentialResolver(),
+        credentials=EnvironmentCredentialResolver(
+            secrets_file=settings.ai_secrets_file,
+        ),
         timeout_seconds=timeout_seconds,
     )
 

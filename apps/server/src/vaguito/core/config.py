@@ -1,5 +1,6 @@
 from functools import lru_cache
 from importlib.metadata import version
+from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, SecretStr
@@ -54,6 +55,8 @@ class Settings(BaseSettings):
         gt=0,
         allow_inf_nan=False,
     )
+
+    ai_secrets_file: Path = Path(".env.secrets")
 
     @property
     def app_version(self) -> str:

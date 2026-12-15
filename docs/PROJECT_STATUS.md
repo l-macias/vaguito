@@ -200,3 +200,43 @@ Total acumulado: 126 pruebas automatizadas.
 
 Pendiente ejecutar la suite completa mediante CI
 antes del merge.
+
+## Incremento 01.9A: Credential Management
+
+Estado: en validacion.
+
+- Archivo privado de secretos.
+- Ubicacion configurable.
+- Resolucion automatica de credenciales.
+- Precedencia de variables de entorno.
+- Interpolacion deshabilitada.
+- Validacion centralizada de referencias.
+- Integracion con Composition Root.
+- Integracion con CLI y diagnosticos.
+- Soporte de rotacion de credenciales.
+- 15 pruebas nuevas de seguridad y composicion.
+- 51 pruebas seleccionadas previstas.
+
+Pendiente:
+
+- Validacion local.
+- Sincronizacion real sin introducir API key.
+- Registro manual de modelos.
+- Evidencias de capacidades.
+- Autorizacion economica.
+- Integracion del motor IA con lifespan.
+
+## Cierre del incremento 01.9A
+
+Estado: validado localmente.
+
+- 51 pruebas seleccionadas aprobadas.
+- 141 pruebas automatizadas acumuladas.
+- Ruff y Pyright aprobados.
+- Archivo privado de secretos protegido por gitignore.
+- Resolucion automatica de credenciales validada.
+- Sincronizacion real de Gemini exitosa.
+- No se requiere introducir manualmente la API key.
+- No se realizaron cambios en el esquema de datos.
+
+Pendiente validacion integral mediante CI antes del merge.

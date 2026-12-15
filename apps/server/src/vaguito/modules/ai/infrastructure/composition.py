@@ -28,7 +28,9 @@ from vaguito.modules.ai.infrastructure.unit_of_work import (
 def build_provider_registry(
     settings: Settings,
 ) -> ProviderRegistry:
-    credentials = EnvironmentCredentialResolver()
+    credentials = EnvironmentCredentialResolver(
+        secrets_file=settings.ai_secrets_file,
+    )
 
     registry = ProviderRegistry()
 

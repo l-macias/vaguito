@@ -3,18 +3,23 @@ import json
 from dataclasses import asdict
 
 from vaguito.infrastructure.security.credentials import (
-    CREDENTIAL_PATTERN,
+    validate_credential_reference,
 )
 from vaguito.modules.ai.application.catalog_admin import (
     CatalogAdminService,
 )
+from vaguito.modules.ai.domain.provider_errors import (
+    ProviderConfigurationError,
+)
 
 
 def credential_reference(value: str) -> str:
-    if CREDENTIAL_PATTERN.fullmatch(value) is None:
+    try:
+        validate_credential_reference(value)
+    except ProviderConfigurationError:
         raise argparse.ArgumentTypeError(
             "Credential references must use the VAGUITO_SECRET_ prefix."
-        )
+        ) from None
 
     return value
 

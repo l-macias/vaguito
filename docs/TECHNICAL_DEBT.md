@@ -273,3 +273,49 @@ Gemini hacia el catalogo y resolvedor de credenciales.
 
 Retirar las configuraciones antiguas solamente
 cuando existan reemplazos funcionales y validados.
+
+## Seguimiento del incremento 01.9A
+
+TD-011: implementada resolucion automatica de secretos
+mediante variables de entorno y archivo privado.
+
+Pendiente validar la referencia desde todos los
+casos de uso administrativos, definir configuraciones
+por adaptador y completar el ciclo de vida del motor.
+
+TD-023: permanece pendiente retirar la configuracion
+experimental anterior de Gemini cuando todos sus
+usos hayan sido sustituidos y validados.
+
+## TD-024: Proteccion de secretos en reposo
+
+Prioridad: alta antes de un despliegue compartido.
+
+El archivo .env.secrets no esta cifrado.
+
+Documentar permisos de acceso y evaluar integracion
+con gestores de secretos del sistema operativo.
+
+No incluir secretos en respaldos no protegidos.
+
+## TD-025: Ciclo de vida de credenciales
+
+Prioridad: alta antes de habilitar inferencia.
+
+La resolucion actual permite rotacion mediante
+lecturas bajo demanda.
+
+Las operaciones frecuentes deberan reutilizar
+clientes y gestionar rotacion, invalidacion y
+cierre seguro de recursos sin bloquear el servidor.
+
+## Cierre parcial TD-011
+
+Resolucion automatica de credenciales implementada
+y validada mediante sincronizacion real.
+
+Permanece pendiente la validacion transversal de
+referencias, la configuracion especifica por adaptador
+y la integracion definitiva con el lifespan.
+
+TD-024 y TD-025 permanecen abiertos.
