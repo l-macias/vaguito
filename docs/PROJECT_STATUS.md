@@ -262,3 +262,66 @@ Estado: validado localmente.
 - Esquemas de salida reutilizables implementados.
 
 Pendiente validacion integral mediante CI antes del merge.
+
+## Incremento 01.9C: Capability Governance
+
+Estado: en validacion.
+
+### Implementado
+
+- Dominio independiente de evidencias.
+- Capacidad bidirectional_audio.
+- Distincion entre indicios y evidencias.
+- Observaciones administrativas.
+- Soporte persistente de evidencias tecnicas.
+- Revocacion de capacidades.
+- Evaluacion de vigencia.
+- Prevencion de reactivacion de permisos obsoletos.
+- Historial de evidencias.
+- Auditoria transaccional.
+- Coordinacion mediante revisiones de proveedor.
+- Indices y restricciones SQL.
+- CapabilityGovernanceService.
+- Esquemas Pydantic reutilizables.
+- Modulo independiente de comandos de capacidades.
+- Cuatro nuevos comandos administrativos.
+- Migracion 93f8a12ce640.
+- 33 nuevas pruebas automatizadas previstas.
+
+### Pendiente de validacion
+
+- 58 pruebas seleccionadas.
+- Migracion local y correspondencia ORM.
+- Consulta real de capacidades de Gemini Live.
+- Separacion efectiva de catalog_hints y evidencias.
+
+### Proximos incrementos
+
+- Politica economica y autorizaciones.
+- Cuotas y presupuestos de consumo.
+- Contratos de ejecucion IA.
+- Verificadores tecnicos autorizados.
+- Evaluacion de disponibilidad.
+- Seleccion dinamica de modelos elegibles.
+
+## Cierre del incremento 01.9C
+
+Estado: validado localmente.
+
+- 58 pruebas seleccionadas aprobadas.
+- 200 pruebas automatizadas acumuladas.
+- Ruff y Pyright aprobados.
+- Migracion 93f8a12ce640 aplicada.
+- Correspondencia entre ORM y SQLite validada.
+- Persistencia de evidencias validada.
+- Evaluacion temporal de capacidades validada.
+- Revocacion y preservacion de historial validadas.
+- Auditoria transaccional validada.
+- Coordinacion de revisiones validada.
+- CLI de capacidades operativa.
+- Reportes reales de Gemini validados.
+- Separacion entre catalog_hints y evidencias efectiva.
+
+No se habilitaron operaciones de inferencia.
+
+Pendiente validacion integral mediante CI antes del merge.

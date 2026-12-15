@@ -16,6 +16,10 @@ class AuditAction(StrEnum):
     MODEL_ENABLED = "model_enabled"
     MODEL_DISABLED = "model_disabled"
 
+    CAPABILITY_ATTESTED = "capability_attested"
+    CAPABILITY_VERIFIED = "capability_verified"
+    CAPABILITY_REVOKED = "capability_revoked"
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AuditEvent:

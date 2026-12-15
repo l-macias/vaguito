@@ -4,6 +4,10 @@ import asyncio
 from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 
+from vaguito.cli.capability_commands import (
+    CAPABILITY_COMMANDS,
+    execute_capability_command,
+)
 from vaguito.cli.commands import (
     build_parser,
     execute_command,
@@ -12,6 +16,7 @@ from vaguito.core.config import get_settings
 from vaguito.infrastructure.database.engine import Database
 from vaguito.modules.ai.domain.exceptions import AIDomainError
 from vaguito.modules.ai.infrastructure.composition import (
+    build_capability_governance,
     build_catalog_admin,
 )
 
@@ -22,12 +27,26 @@ async def run(args: argparse.Namespace) -> None:
     database = Database(settings.database_url)
 
     try:
-        admin = build_catalog_admin(
-            database,
-            settings,
-        )
+        if str(args.command) in CAPABILITY_COMMANDS:
+            governance = build_capability_governance(
+                database,
+            )
 
-        await execute_command(args, admin)
+            await execute_capability_command(
+                args,
+                governance,
+            )
+
+        else:
+            admin = build_catalog_admin(
+                database,
+                settings,
+            )
+
+            await execute_command(
+                args,
+                admin,
+            )
 
     finally:
         await database.close()
@@ -49,7 +68,7 @@ def main() -> None:
     except ValidationError:
         parser.exit(
             1,
-            "Application configuration is invalid.\n",
+            "Application configuration or output is invalid.\n",
         )
 
     except SQLAlchemyError:

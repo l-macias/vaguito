@@ -5,6 +5,7 @@ class ModelCapability(StrEnum):
     TEXT = "text"
     AUDIO_INPUT = "audio_input"
     AUDIO_OUTPUT = "audio_output"
+    BIDIRECTIONAL_AUDIO = "bidirectional_audio"
     VISION = "vision"
     TOOL_CALLING = "tool_calling"
     STREAMING = "streaming"

@@ -1,6 +1,9 @@
 import argparse
 import json
 
+from vaguito.cli.capability_commands import (
+    register_capability_commands,
+)
 from vaguito.modules.ai.application.catalog_admin import (
     CatalogAdminService,
 )
@@ -111,6 +114,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--limit",
         type=int,
         default=50,
+    )
+
+    register_capability_commands(
+        commands.add_parser,
     )
 
     return parser

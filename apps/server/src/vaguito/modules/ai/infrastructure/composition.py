@@ -5,6 +5,9 @@ from vaguito.infrastructure.database.engine import Database
 from vaguito.infrastructure.security.credentials import (
     EnvironmentCredentialResolver,
 )
+from vaguito.modules.ai.application.capability_governance import (
+    CapabilityGovernanceService,
+)
 from vaguito.modules.ai.application.catalog_admin import (
     CatalogAdminService,
 )
@@ -19,6 +22,9 @@ from vaguito.modules.ai.infrastructure.providers.gemini.adapter import (
 )
 from vaguito.modules.ai.infrastructure.repositories.administration import (
     SQLAlchemyCatalogAdministrationRepository,
+)
+from vaguito.modules.ai.infrastructure.repositories.capabilities import (
+    SQLAlchemyCapabilityRepository,
 )
 from vaguito.modules.ai.infrastructure.repositories.catalog import (
     SQLAlchemyCatalogSyncRepository,
@@ -74,4 +80,14 @@ def build_catalog_admin(
         registry=registry,
         synchronizer=synchronizer,
         administration=administration,
+    )
+
+
+def build_capability_governance(
+    database: Database,
+) -> CapabilityGovernanceService:
+    return CapabilityGovernanceService(
+        repository=SQLAlchemyCapabilityRepository(
+            database,
+        ),
     )

@@ -333,3 +333,99 @@ TD-021: esquemas de salida implementados y validados.
 Pendiente versionado HTTP.
 
 TD-026, TD-027, TD-028 y TD-029 permanecen abiertos.
+
+## Seguimiento del incremento 01.9C
+
+TD-014: implementada evaluacion independiente de
+evidencias. Pendiente ejecutar verificaciones reales.
+
+TD-017: incorporada trazabilidad temporal por
+capacidad. Pendiente actualizar la semantica del
+campo historico last_verified_at de AIModel.
+
+TD-018: incorporadas las escrituras de evidencias
+al mecanismo de revisiones administrativas.
+
+TD-019: separados catalog_hints y evidencias
+efectivas. Pendiente integrar esta distincion
+en el router y retirar usos ambiguos del campo
+historico capabilities.
+
+## TD-030: Ejecutor de pruebas tecnicas
+
+Prioridad: alta.
+
+Construir casos de uso autorizados para verificar
+capacidades mediante adaptadores.
+
+Registrar resultados, procedencia y referencias
+a artefactos tecnicos.
+
+No ejecutar pruebas externas sin verificar
+previamente la politica economica.
+
+El repositorio interno admite evidencias tecnicas,
+pero su procedencia todavia no se autentica.
+
+## TD-031: Vigencia y revocacion de disponibilidad
+
+Prioridad: alta.
+
+La disponibilidad del modelo y las capacidades
+son conceptos independientes.
+
+Implementar verificaciones de disponibilidad
+para modelos manuales y criterios de caducidad.
+
+No marcar modelos disponibles automaticamente
+mediante observaciones de capacidades.
+
+## TD-032: Autorizacion de inferencia consistente
+
+Prioridad: critica antes de habilitar inferencia.
+
+El reporte de capacidades es una consulta
+informativa y no una autorizacion atomica.
+
+El router debera reevaluar autorizaciones,
+evidencias y condiciones economicas al ejecutar.
+
+Resolver concurrencia entre revocaciones,
+seleccion de modelos y operaciones en curso.
+
+## TD-033: Infraestructura de escritura compartida
+
+Prioridad: media.
+
+Los repositorios administrativos y de evidencias
+comparten patrones de incremento de revision
+y auditoria transaccional.
+
+Extraer una infraestructura comun cuando se
+incorporen las operaciones economicas, evitando
+duplicacion de reglas de escritura.
+
+## TD-034: Gobierno de evidencias
+
+Prioridad: alta antes del despliegue compartido.
+
+Definir periodos maximos de vigencia por capacidad,
+retencion, procedencia autenticada y proteccion
+del historial.
+
+Actualmente la vigencia se indica explicitamente
+en cada observacion administrativa.
+
+## Cierre del incremento 01.9C
+
+TD-014: infraestructura de evidencias validada.
+Pendiente verificacion tecnica real.
+
+TD-018: coordinacion de escrituras de evidencias
+validada.
+
+TD-019: separacion entre indicios y evidencias
+implementada y validada.
+Pendiente integracion con el router.
+
+TD-030 a TD-034 permanecen abiertos.
