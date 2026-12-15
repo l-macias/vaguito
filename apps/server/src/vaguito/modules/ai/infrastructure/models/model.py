@@ -29,6 +29,7 @@ class AIModel(
         UniqueConstraint(
             "provider_id",
             "external_id",
+            name="uq_ai_models_provider_id",
         ),
     )
 

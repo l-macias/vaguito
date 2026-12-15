@@ -27,8 +27,16 @@ class AIRoute(
     __tablename__ = "ai_routes"
 
     __table_args__ = (
-        UniqueConstraint("purpose", "priority"),
-        UniqueConstraint("purpose", "model_id"),
+        UniqueConstraint(
+            "purpose",
+            "priority",
+            name="uq_ai_routes_purpose_priority",
+        ),
+        UniqueConstraint(
+            "purpose",
+            "model_id",
+            name="uq_ai_routes_purpose_model_id",
+        ),
         CheckConstraint(
             "priority >= 0",
             name="priority_non_negative",

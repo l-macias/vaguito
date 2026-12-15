@@ -7,8 +7,8 @@ Prioridad: critica.
 AI_FREE_ONLY existe como configuracion, pero todavia
 no tiene un mecanismo efectivo de cumplimiento.
 
-No habilitar ejecucion automatica de modelos hasta
-implementar la politica correspondiente.
+No habilitar generacion de contenido hasta implementar
+la autorizacion economica correspondiente.
 
 ## TD-002: Seguridad de acceso remoto
 
@@ -33,7 +33,7 @@ Prioridad: alta.
 El catalogo dispone de persistencia y contratos.
 
 Falta implementar sus casos de uso, administracion,
-seleccion dinamica y sincronizacion con proveedores.
+seleccion y sincronizacion con proveedores.
 
 ## TD-005: Fechas y portabilidad
 
@@ -41,83 +41,143 @@ Prioridad: media.
 
 Los mappers normalizan las fechas a UTC.
 
-Validar el comportamiento completo de fechas,
-precisiones y zonas horarias al incorporar otros
-motores de persistencia.
+Validar tipos, precisiones y zonas horarias al
+incorporar otros motores de persistencia.
 
 ## TD-006: Rendimiento de las pruebas
 
 Prioridad: media.
 
-Las pruebas de catalogo aplican migraciones sobre
-bases independientes.
+Las pruebas aplican migraciones sobre bases aisladas.
 
-Medir el tiempo de ejecucion conforme crezca
-el conjunto de pruebas.
+Medir tiempos conforme aumente el conjunto de pruebas.
 
 ## TD-007: Documentacion general
 
 Prioridad: media.
 
-Completar README, arquitectura, roadmap,
-documentacion de seguridad y changelog.
+Completar README, arquitectura, roadmap, seguridad
+y changelog.
 
 ## TD-008: Sincronizacion eficiente de catalogos
 
 Prioridad: alta.
 
-Los repositorios implementan operaciones individuales.
+Implementar operaciones por lotes antes de habilitar
+la sincronizacion completa de catalogos.
 
-Antes de habilitar sincronizaciones completas,
-implementar operaciones por lotes y medir su rendimiento.
-
-Preservar los modelos existentes, las autorizaciones
-del usuario y las referencias de enrutamiento.
+Preservar modelos existentes, autorizaciones y rutas.
 
 ## TD-009: Reordenamiento de rutas
 
 Prioridad: alta.
 
-Las prioridades son unicas dentro de cada finalidad.
-
-Implementar una operacion transaccional de
-reordenamiento que evite conflictos temporales
-de unicidad.
+Implementar una operacion atomica de reordenamiento
+que evite conflictos temporales de unicidad.
 
 ## TD-010: Portabilidad de restricciones SQL
 
 Prioridad: media.
 
-La convencion actual de nombres de restricciones
-unicas utiliza la primera columna.
-
-Las restricciones compuestas que comparten esa columna
-pueden generar nombres repetidos.
-
-Revisar y corregir mediante migracion versionada
-antes de certificar compatibilidad con PostgreSQL.
+Revisar nombres repetidos de restricciones unicas
+compuestas antes de certificar PostgreSQL.
 
 ## TD-011: Gestion segura de configuraciones
 
 Prioridad: alta.
 
-El diccionario de configuracion de proveedores
-valida su compatibilidad con JSON.
+Existe un resolvedor de credenciales por referencia.
 
-Falta incorporar esquemas por adaptador, restricciones
-de campos, limites de tamano y resolucion de secretos.
+Falta integrarlo con el ciclo de vida del servidor,
+definir esquemas por adaptador y limitar tamano
+y contenido de las configuraciones.
 
-No almacenar claves API dentro de este diccionario.
+No almacenar claves API dentro del catalogo.
 
 ## TD-012: Concurrencia y consultas administrativas
 
 Prioridad: media.
 
-Evaluar control de actualizaciones concurrentes,
-paginacion y limites de resultados al implementar
-la API administrativa.
+Evaluar actualizaciones concurrentes, paginacion
+y limites de resultados.
+
+## TD-013: Metadatos de modelos descubiertos
+
+Prioridad: alta.
+
+El contrato de descubrimiento representa operaciones
+soportadas y limites de tokens del modelo.
+
+El esquema persistente actual no almacena todos
+estos metadatos.
+
+Incorporarlos mediante migracion versionada antes
+de implementar la sincronizacion persistente.
+
+## TD-014: Capacidades de modelos
+
+Prioridad: alta.
+
+No inferir capacidades a partir de nombres.
+
+Completar su verificacion mediante metadatos,
+documentacion y pruebas expresamente autorizadas.
+
+## TD-015: Resiliencia de proveedores
+
+Prioridad: alta.
+
+Completar pruebas de traduccion de errores HTTP,
+fallos de transporte y cancelacion real.
+
+Definir reintentos acotados y reutilizacion de
+clientes para operaciones frecuentes.
+
+No reintentar indiscriminadamente solicitudes
+que puedan consumir cuotas.
 
 ## Politica
 
 Ningun pendiente debe eliminarse del registro
-sin una implementacion y validacion verificables.
+sin implementacion y validacion verificables.
+
+## Resolucion parcial TD-010
+
+Fecha: 2026-12-15.
+
+Corregida la colision de nombres entre restricciones
+unicas compuestas de ai_routes.
+
+Migracion correctiva: 8e21c407bd62.
+
+Se incorporaron pruebas de preservacion de datos,
+integridad referencial y reversibilidad.
+
+Validacion local aprobada.
+
+Permanece pendiente la certificacion de compatibilidad
+con PostgreSQL.
+
+## TD-016: Cobertura del descubrimiento externo
+
+Prioridad: alta.
+
+El listado real de Gemini no incluye Gemini Live,
+aunque se realizaron pruebas experimentales de audio.
+
+El catalogo debera distinguir registros manuales
+y automaticos.
+
+La ausencia de un modelo registrado manualmente
+en un listado automatico no debera provocar
+su desactivacion.
+
+## TD-017: Trazabilidad del catalogo
+
+Prioridad: alta.
+
+Incorporar fechas de descubrimiento, ultima deteccion,
+ultima verificacion y procedencia de los metadatos.
+
+Distinguir disponibilidad tecnica, autorizacion
+y condiciones economicas.
