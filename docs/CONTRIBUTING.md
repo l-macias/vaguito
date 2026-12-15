@@ -76,3 +76,19 @@ Durante el desarrollo asistido:
 Utilizar GitHub Flow y Conventional Commits.
 
 La rama main debe permanecer estable.
+
+## Estrategia de testing selectivo
+
+Durante el desarrollo local se ejecutaran las pruebas
+nuevas y aquellas potencialmente afectadas por los cambios.
+
+Durante la correccion de errores se priorizara la
+ejecucion de las pruebas fallidas mediante pytest --lf.
+
+Los cambios sobre componentes transversales requieren
+validar sus dependencias y posibles regresiones.
+
+La suite completa sera obligatoria en CI antes del merge.
+
+Esta estrategia reduce los tiempos de desarrollo sin
+reducir la cobertura ni los criterios de calidad.

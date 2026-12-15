@@ -120,3 +120,83 @@
 - Preservacion de autorizaciones y rutas.
 - Deteccion de cambios y modelos ausentes.
 - Pruebas de idempotencia y concurrencia.
+
+## Incremento 01.7: Sincronizacion del catalogo
+
+Estado: en validacion.
+
+### Implementado
+
+- Revision numerica del catalogo por proveedor.
+- Metadatos adicionales de modelos.
+- Origen manual y automatico.
+- Trazabilidad temporal.
+- Contrato de sincronizacion.
+- Repositorio especializado.
+- Caso de uso CatalogSyncService.
+- Comparacion de catalogos mediante diccionarios.
+- Escrituras agrupadas y transaccionales.
+- Preservacion de autorizaciones e identidades.
+- Proteccion contra revisiones obsoletas.
+- Deteccion de modelos ausentes y reapariciones.
+- Pruebas unitarias y de integracion.
+- Migracion 4bd827a63f19.
+
+### Pendiente de validacion
+
+- 107 pruebas automatizadas previstas.
+- Reversibilidad de la nueva migracion.
+- Correspondencia entre ORM y SQLite.
+- Sincronizacion real de Gemini.
+- Registro administrativo de proveedores.
+
+## Incremento 01.8: Administracion del catalogo
+
+### Validaciones anteriores
+
+- Correccion de mappers de persistencia.
+- Cuatro pruebas previamente fallidas aprobadas.
+- 28 pruebas relacionadas aprobadas.
+- Estrategia de testing selectivo incorporada.
+
+### Implementado
+
+- CatalogAdminService.
+- Composition Root del modulo IA.
+- Timeout de descubrimiento configurable.
+- CLI administrativa local.
+- Registro y listado de proveedores.
+- Sincronizacion persistente de modelos.
+- Consulta de modelos almacenados.
+- Validacion de argumentos.
+- Respuestas JSON.
+
+### Pendiente de validacion
+
+- 26 pruebas seleccionadas.
+- Aplicacion de la migracion 4bd827a63f19.
+- Registro real de Google Gemini.
+- Primera sincronizacion persistente.
+- Segunda sincronizacion e idempotencia.
+
+## Cierre del incremento 01.8
+
+Estado: validado localmente.
+
+- 26 pruebas seleccionadas aprobadas.
+- Migracion 4bd827a63f19 aplicada.
+- Correspondencia del esquema ORM validada.
+- CLI administrativa operativa.
+- Proveedor Google Gemini registrado.
+- 29 modelos almacenados en SQLite.
+- Primera sincronizacion real exitosa.
+- Segunda sincronizacion sin duplicados.
+- Idempotencia verificada.
+- Metadatos recuperables sin conexion externa.
+- Proveedor y modelos deshabilitados para inferencia.
+- Credenciales fuera de la base de datos.
+
+Total acumulado: 126 pruebas automatizadas.
+
+Pendiente ejecutar la suite completa mediante CI
+antes del merge.

@@ -20,3 +20,8 @@ class RoutePurpose(StrEnum):
     EMBEDDINGS = "embeddings"
     TRANSCRIPTION = "transcription"
     TOOL_SELECTION = "tool_selection"
+
+
+class ModelSource(StrEnum):
+    MANUAL = "manual"
+    DISCOVERED = "discovered"

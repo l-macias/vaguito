@@ -1,13 +1,17 @@
+from datetime import datetime
 from uuid import UUID
 
 from sqlalchemy import (
     JSON,
     Boolean,
+    DateTime,
     ForeignKey,
+    Integer,
     String,
     UniqueConstraint,
     Uuid,
     false,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -68,4 +72,43 @@ class AIModel(
         default=False,
         server_default=false(),
         nullable=False,
+    )
+
+    source: Mapped[str] = mapped_column(
+        String(16),
+        default="manual",
+        server_default=text("'manual'"),
+        nullable=False,
+    )
+
+    supported_operations: Mapped[list[str]] = mapped_column(
+        JSON,
+        default=list,
+        server_default=text("'[]'"),
+        nullable=False,
+    )
+
+    input_token_limit: Mapped[int | None] = mapped_column(
+        Integer,
+        nullable=True,
+    )
+
+    output_token_limit: Mapped[int | None] = mapped_column(
+        Integer,
+        nullable=True,
+    )
+
+    discovered_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
+    last_seen_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
+    last_verified_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
     )

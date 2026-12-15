@@ -6,6 +6,7 @@ from vaguito.modules.ai.domain.entities import (
     Provider,
     Route,
 )
+from vaguito.modules.ai.domain.enums import ModelSource
 from vaguito.modules.ai.infrastructure.models import (
     AIModel,
     AIProvider,
@@ -18,6 +19,15 @@ def normalize_datetime(value: datetime) -> datetime:
         return value.replace(tzinfo=UTC)
 
     return value.astimezone(UTC)
+
+
+def normalize_optional_datetime(
+    value: datetime | None,
+) -> datetime | None:
+    if value is None:
+        return None
+
+    return normalize_datetime(value)
 
 
 def provider_to_domain(record: AIProvider) -> Provider:
@@ -43,6 +53,21 @@ def model_to_domain(record: AIModel) -> Model:
         capabilities=tuple(record.capabilities),
         enabled=record.enabled,
         available=record.available,
+        source=ModelSource(record.source),
+        supported_operations=tuple(
+            record.supported_operations,
+        ),
+        input_token_limit=record.input_token_limit,
+        output_token_limit=record.output_token_limit,
+        discovered_at=normalize_optional_datetime(
+            record.discovered_at,
+        ),
+        last_seen_at=normalize_optional_datetime(
+            record.last_seen_at,
+        ),
+        last_verified_at=normalize_optional_datetime(
+            record.last_verified_at,
+        ),
         created_at=normalize_datetime(record.created_at),
         updated_at=normalize_datetime(record.updated_at),
     )

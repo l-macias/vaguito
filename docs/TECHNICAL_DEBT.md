@@ -181,3 +181,95 @@ ultima verificacion y procedencia de los metadatos.
 
 Distinguir disponibilidad tecnica, autorizacion
 y condiciones economicas.
+
+## Seguimiento del incremento 01.7
+
+TD-008: implementada sincronizacion agrupada.
+Pendiente validar rendimiento con catalogos grandes.
+
+TD-013: implementada persistencia de operaciones
+y limites de tokens. Pendiente validacion.
+
+TD-016: implementada diferenciacion entre registros
+manuales y descubiertos. Pendiente administracion
+segura de registros manuales.
+
+TD-017: implementada trazabilidad temporal.
+Pendiente flujo de verificacion efectiva.
+
+## TD-018: Coordinacion de escrituras administrativas
+
+Prioridad: alta.
+
+La revision del catalogo protege sincronizaciones
+concurrentes.
+
+Las futuras operaciones administrativas sobre modelos
+deberan participar en un mecanismo compatible de
+control de concurrencia.
+
+Incorporar pruebas con multiples procesos y carga.
+
+## TD-019: Procedencia de capacidades
+
+Prioridad: alta.
+
+Actualmente se conserva la union de capacidades
+existentes y descubiertas.
+
+Separar evidencia declarada, verificada y obsoleta
+antes de habilitar inferencia automatica.
+
+La presencia de una capacidad historica no implica
+que continue disponible.
+
+## TD-020: Restricciones de nuevos metadatos
+
+Prioridad: media.
+
+Los limites de tokens, origen y fechas se validan
+en el dominio.
+
+Evaluar restricciones SQL adicionales mediante
+una migracion segura que preserve las relaciones.
+
+## Seguimiento del incremento 01.8
+
+TD-004: incorporados casos de uso administrativos
+y CLI local. Pendiente API HTTP autenticada y
+administracion completa de modelos y rutas.
+
+TD-011: incorporada validacion de referencias de
+credenciales en la CLI. Pendiente centralizar
+la validacion en el dominio e integrar la carga
+segura de secretos con el ciclo de vida del servidor.
+
+TD-016: pendiente registro administrativo manual
+de modelos que no aparecen en el descubrimiento.
+
+## TD-021: Contratos de salida administrativa
+
+Prioridad: media.
+
+La CLI proporciona resultados JSON explicitos.
+
+Definir esquemas de salida reutilizables y
+versionados antes de implementar la API HTTP.
+
+## TD-022: Cobertura de CLI
+
+Prioridad: media.
+
+Incorporar pruebas de procesos completos, codigos
+de salida, errores y ausencia de secretos en stdout
+y stderr.
+
+## TD-023: Configuraciones experimentales anteriores
+
+Prioridad: media.
+
+Migrar las configuraciones experimentales de
+Gemini hacia el catalogo y resolvedor de credenciales.
+
+Retirar las configuraciones antiguas solamente
+cuando existan reemplazos funcionales y validados.

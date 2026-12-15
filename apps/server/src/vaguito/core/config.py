@@ -17,14 +17,29 @@ class Settings(BaseSettings):
 
     app_name: str = "Vaguito"
 
-    environment: Literal["development", "testing", "production"] = "development"
+    environment: Literal[
+        "development",
+        "testing",
+        "production",
+    ] = "development"
 
     debug: bool = False
 
     host: str = "127.0.0.1"
-    port: int = Field(default=8000, ge=1, le=65535)
 
-    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
+    port: int = Field(
+        default=8000,
+        ge=1,
+        le=65535,
+    )
+
+    log_level: Literal[
+        "DEBUG",
+        "INFO",
+        "WARNING",
+        "ERROR",
+        "CRITICAL",
+    ] = "INFO"
 
     database_url: str = "sqlite+aiosqlite:///./data/vaguito.db"
 
@@ -33,6 +48,12 @@ class Settings(BaseSettings):
     gemini_live_model: str | None = None
 
     ai_free_only: bool = True
+
+    ai_discovery_timeout_seconds: float = Field(
+        default=30.0,
+        gt=0,
+        allow_inf_nan=False,
+    )
 
     @property
     def app_version(self) -> str:

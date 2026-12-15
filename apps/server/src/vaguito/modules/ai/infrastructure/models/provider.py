@@ -1,4 +1,4 @@
-from sqlalchemy import JSON, Boolean, String, false
+from sqlalchemy import JSON, Boolean, Integer, String, false, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from vaguito.infrastructure.database.base import Base
@@ -46,5 +46,12 @@ class AIProvider(
     settings: Mapped[dict[str, object]] = mapped_column(
         JSON,
         default=dict,
+        nullable=False,
+    )
+
+    catalog_revision: Mapped[int] = mapped_column(
+        Integer,
+        default=0,
+        server_default=text("0"),
         nullable=False,
     )

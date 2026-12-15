@@ -2,6 +2,7 @@ from google.genai.types import Model as GeminiModel
 
 from vaguito.modules.ai.domain.discovery import DiscoveredModel
 from vaguito.modules.ai.domain.enums import ModelCapability
+from vaguito.modules.ai.domain.exceptions import DomainValidationError
 from vaguito.modules.ai.domain.provider_errors import (
     ProviderResponseError,
 )
@@ -30,11 +31,14 @@ def map_gemini_model(
 
     operations = tuple(sorted(set(model.supported_actions or [])))
 
-    return DiscoveredModel(
-        external_id=external_id,
-        display_name=display_name or external_id,
-        supported_operations=operations,
-        capabilities=resolve_capabilities(operations),
-        input_token_limit=model.input_token_limit,
-        output_token_limit=model.output_token_limit,
-    )
+    try:
+        return DiscoveredModel(
+            external_id=external_id,
+            display_name=display_name or external_id,
+            supported_operations=operations,
+            capabilities=resolve_capabilities(operations),
+            input_token_limit=model.input_token_limit,
+            output_token_limit=model.output_token_limit,
+        )
+    except DomainValidationError:
+        raise ProviderResponseError("Gemini returned invalid model metadata.") from None

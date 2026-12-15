@@ -14,6 +14,39 @@ from vaguito.modules.ai.infrastructure.mappers import (
 from vaguito.modules.ai.infrastructure.models import AIModel
 
 
+def apply_model_metadata(
+    record: AIModel,
+    model: Model,
+) -> None:
+    record.display_name = model.display_name
+    record.capabilities = list(model.capabilities)
+    record.enabled = model.enabled
+    record.available = model.available
+    record.source = model.source.value
+
+    record.supported_operations = list(
+        model.supported_operations,
+    )
+
+    record.input_token_limit = model.input_token_limit
+    record.output_token_limit = model.output_token_limit
+    record.discovered_at = model.discovered_at
+    record.last_seen_at = model.last_seen_at
+    record.last_verified_at = model.last_verified_at
+
+
+def create_model_record(model: Model) -> AIModel:
+    record = AIModel(
+        id=model.id,
+        provider_id=model.provider_id,
+        external_id=model.external_id,
+    )
+
+    apply_model_metadata(record, model)
+
+    return record
+
+
 class SQLAlchemyModelRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
@@ -66,15 +99,7 @@ class SQLAlchemyModelRepository:
         return [model_to_domain(record) for record in result]
 
     async def add(self, model: Model) -> Model:
-        record = AIModel(
-            id=model.id,
-            provider_id=model.provider_id,
-            external_id=model.external_id,
-            display_name=model.display_name,
-            capabilities=list(model.capabilities),
-            enabled=model.enabled,
-            available=model.available,
-        )
+        record = create_model_record(model)
 
         self._session.add(record)
 
@@ -95,10 +120,7 @@ class SQLAlchemyModelRepository:
         if record.provider_id != model.provider_id or record.external_id != model.external_id:
             raise DomainValidationError("Model identity cannot be changed.")
 
-        record.display_name = model.display_name
-        record.capabilities = list(model.capabilities)
-        record.enabled = model.enabled
-        record.available = model.available
+        apply_model_metadata(record, model)
 
         await self._session.flush()
         await self._session.refresh(record)
