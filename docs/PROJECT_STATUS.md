@@ -922,3 +922,70 @@ Pendiente validacion integral mediante CI.
 
 Proximo incremento:
 02.5B - Economic Confirmation and Model Configuration.
+
+## Incremento 02.5B: Economic Confirmation
+
+Fecha: 2026-12-16.
+
+Google AI Studio:
+
+- Proyecto en Free Tier.
+- Facturacion sin configurar.
+- Gemini 3.5 Flash Lite disponible.
+
+Cuotas confirmadas:
+
+- RPM: 15.
+- TPM: 250000.
+- RPD: 500.
+
+Limites internos iniciales:
+
+- RPM: 2.
+- TPM: 5000.
+- RPD: 5.
+
+Autorizacion temporal:
+
+- Clasificacion: free_confirmed.
+- Technical probes only.
+- Inferencia ordinaria deshabilitada.
+
+Perfiles especificos de estimacion
+y ejecucion configurados.
+
+Pendiente resultado de la primera
+verificacion tecnica externa.
+
+## Cierre del incremento 02.5
+
+Estado: validado localmente y contra
+proveedor externo real.
+
+Fecha: 2026-12-16.
+
+- 553 pruebas automatizadas recolectadas.
+- Technical Verification Service validado.
+- Confirmacion economica del proveedor.
+- Perfiles especificos configurados.
+- Primera ejecucion externa exitosa.
+- Conciliacion economica verificada.
+- Primera evidencia tecnica persistida.
+- Capacidad TEXT verificada.
+- Capability Report comprobado.
+
+Modelo inicial:
+models/gemini-3.5-flash-lite.
+
+Tokens reservados: 1466.
+Tokens consumidos: 59.
+
+Hito registrado en:
+docs/milestones/0001-first-real-ai-execution.md
+
+Inferencia ordinaria permanece deshabilitada.
+
+Pendiente validacion integral mediante CI.
+
+Proximo incremento:
+02.6 - Dynamic Model Router.

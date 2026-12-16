@@ -1197,3 +1197,47 @@ TD-065 a TD-069 permanecen abiertos.
 
 Pendiente primera verificacion real
 contra un proveedor externo.
+
+## TD-070: Unificacion de interfaces CLI
+
+Prioridad: baja.
+
+Las CLI administrativas existentes se encuentran
+en vaguito/cli.
+
+La CLI de verificaciones tecnicas se encuentra
+en vaguito/modules/ai/cli.
+
+Evaluar una estructura uniforme para los puntos
+de entrada administrativos.
+
+Mantener compatibilidad con comandos existentes.
+
+No modificar durante la primera verificacion real.
+
+## Cierre del incremento 02.5
+
+TD-014: primera verificacion tecnica real
+completada para capacidad TEXT.
+
+TD-030: persistencia automatizada de
+evidencia real validada.
+
+TD-039: adaptador Gemini validado mediante
+ejecucion externa real.
+
+TD-053: primera muestra de calibracion.
+
+Reserva: 1466 tokens.
+Consumo real: 59 tokens.
+
+Pendiente ampliar muestras antes de
+modificar perfiles de estimacion.
+
+TD-054: configuracion MINIMAL aceptada
+por Gemini 3.5 Flash Lite en prueba real.
+
+No constituye garantia absoluta de
+consumo maximo de razonamiento.
+
+TD-065 a TD-070 permanecen abiertos.
