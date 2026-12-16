@@ -1181,3 +1181,16 @@ Sin reservas economicas.
 
 Proximo incremento:
 02.6D - Gateway Integration.
+
+## Incremento 02.6D.1: Transactional Routing Authorization
+
+Estado: validado localmente.
+
+- RoutingAuthorization implementado.
+- generate_selected_text disponible.
+- Revalidacion transaccional de rutas y capacidades.
+- Consistencia de estimaciones.
+- Compatibilidad con ejecucion directa.
+
+Proximo incremento:
+02.6D.2 - RoutedInferenceGateway.

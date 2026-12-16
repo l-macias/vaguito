@@ -12,6 +12,7 @@ from vaguito.modules.ai.domain.capabilities import (
     evaluate_evidence,
 )
 from vaguito.modules.ai.domain.economics import (
+    EconomicOperation,
     EconomicPolicyDenied,
     ExecutionMode,
     ReservationConflict,
@@ -32,6 +33,7 @@ from vaguito.modules.ai.infrastructure.mappers import (
 from vaguito.modules.ai.infrastructure.models import (
     AIModel,
     AIProvider,
+    AIRoute,
 )
 from vaguito.modules.ai.infrastructure.models.capability_evidence import (
     AICapabilityEvidence,
@@ -100,41 +102,58 @@ class SQLAlchemyAuthorizedExecutionRepository(
 
         return provider, model
 
+    async def _ensure_routing_authorization(
+        self,
+        session: AsyncSession,
+        execution: AuthorizedExecution,
+        model: AIModel,
+    ) -> None:
+        routing = execution.routing
+        if routing is None:
+            return
+        routing.validate_target(execution.target)
+        candidate = routing.candidate
+        route = await session.get(AIRoute, candidate.route_id)
+        if (
+            route is None
+            or not route.enabled
+            or route.model_id != model.id
+            or route.purpose != routing.purpose.value
+            or route.priority != candidate.priority
+        ):
+            raise ExecutionAuthorizationError("Selected route changed before authorization.")
+        if not {"generateContent", EconomicOperation.GENERATE_CONTENT.value}.intersection(
+            model.supported_operations
+        ):
+            raise ExecutionAuthorizationError("Selected model no longer supports text generation.")
+
     async def _ensure_technical_authorization(
         self,
         session: AsyncSession,
         model: AIModel,
         mode: ExecutionMode,
         now: datetime,
+        required_capabilities: frozenset[ModelCapability] = frozenset({ModelCapability.TEXT}),
     ) -> None:
         if mode == ExecutionMode.PROBE:
             return
 
-        statement = (
-            select(AICapabilityEvidence)
-            .where(
-                AICapabilityEvidence.model_id == model.id,
-                AICapabilityEvidence.capability == ModelCapability.TEXT.value,
+        for capability in sorted(required_capabilities, key=lambda item: item.value):
+            statement = (
+                select(AICapabilityEvidence)
+                .where(
+                    AICapabilityEvidence.model_id == model.id,
+                    AICapabilityEvidence.capability == capability.value,
+                )
+                .order_by(AICapabilityEvidence.revision.desc())
+                .limit(1)
             )
-            .order_by(
-                AICapabilityEvidence.revision.desc(),
-            )
-            .limit(1)
-        )
-
-        record = await session.scalar(
-            statement,
-        )
-
-        evidence = evidence_to_domain(record) if record is not None else None
-
-        status = evaluate_evidence(
-            evidence,
-            now,
-        )
-
-        if status != CapabilityStatus.VERIFIED:
-            raise ExecutionAuthorizationError("Text capability is not currently verified.")
+            record = await session.scalar(statement)
+            evidence = evidence_to_domain(record) if record is not None else None
+            if evaluate_evidence(evidence, now) != CapabilityStatus.VERIFIED:
+                if capability == ModelCapability.TEXT:
+                    raise ExecutionAuthorizationError("Text capability is not currently verified.")
+                raise ExecutionAuthorizationError("Required capability is not currently verified.")
 
     async def reserve_authorized(
         self,
@@ -188,11 +207,17 @@ class SQLAlchemyAuthorizedExecutionRepository(
                 now,
             )
 
+            await self._ensure_routing_authorization(session, execution, model)
             await self._ensure_technical_authorization(
                 session,
                 model,
                 request.mode,
                 now,
+                required_capabilities=(
+                    execution.routing.required_capabilities
+                    if execution.routing is not None
+                    else frozenset({ModelCapability.TEXT})
+                ),
             )
 
             await self._ensure_group_ready(
@@ -301,11 +326,17 @@ class SQLAlchemyAuthorizedExecutionRepository(
                 now,
             )
 
+            await self._ensure_routing_authorization(session, execution, model)
             await self._ensure_technical_authorization(
                 session,
                 model,
                 request.mode,
                 now,
+                required_capabilities=(
+                    execution.routing.required_capabilities
+                    if execution.routing is not None
+                    else frozenset({ModelCapability.TEXT})
+                ),
             )
 
             await self._ensure_group_ready(

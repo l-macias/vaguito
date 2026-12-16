@@ -34,14 +34,17 @@ from vaguito.modules.ai.domain.economics import (
     UsageRequest,
     UsageReservation,
 )
-from vaguito.modules.ai.domain.enums import ModelCapability
+from vaguito.modules.ai.domain.enums import ModelCapability, RoutePurpose
 from vaguito.modules.ai.domain.execution_errors import (
     ExecutionAuthorizationError,
 )
+from vaguito.modules.ai.domain.inference import TokenEstimate
+from vaguito.modules.ai.domain.routing import RoutingCandidate
+from vaguito.modules.ai.domain.routing_authorization import RoutingAuthorization
 from vaguito.modules.ai.infrastructure.composition import (
     build_catalog_admin,
 )
-from vaguito.modules.ai.infrastructure.models import AIModel
+from vaguito.modules.ai.infrastructure.models import AIModel, AIRoute
 from vaguito.modules.ai.infrastructure.repositories.authorized_execution import (
     SQLAlchemyAuthorizedExecutionRepository,
 )
@@ -804,3 +807,99 @@ async def test_economic_change_prevents_dispatch(
         await context.repository.dispatch_authorized(
             execution,
         )
+
+
+async def build_routed_execution(context: AuthorizationContext) -> AuthorizedExecution:
+    await verify_text(context)
+    now = context.clock.now
+    await context.capabilities.append(
+        PROVIDER,
+        MODEL,
+        EvidenceDecision(
+            capability=ModelCapability.TOOL_CALLING,
+            kind=EvidenceKind.TECHNICAL_PROBE,
+            reference="Simulated additional capability",
+            recorded_at=now,
+            observed_at=now,
+            expires_at=now + timedelta(seconds=30),
+        ),
+    )
+    async with context.database.session() as session, session.begin():
+        target = await context.targets.resolve(PROVIDER, MODEL)
+        model = await session.get(AIModel, target.model.id)
+        assert model is not None
+        model.supported_operations = ["generateContent"]
+        route = AIRoute(
+            model_id=model.id,
+            purpose=RoutePurpose.CONVERSATION.value,
+            priority=1,
+            enabled=True,
+        )
+        session.add(route)
+        await session.flush()
+        route_id = route.id
+    execution = await build_execution(context, mode=ExecutionMode.INFERENCE)
+    target = execution.target
+    binding = RoutingAuthorization(
+        candidate=RoutingCandidate(
+            route_id=route_id,
+            provider_id=target.provider.id,
+            model_id=target.model.id,
+            provider_slug=target.provider.slug,
+            external_id=target.model.external_id,
+            priority=1,
+            catalog_revision=target.catalog_revision,
+        ),
+        purpose=RoutePurpose.CONVERSATION,
+        required_capabilities=frozenset({ModelCapability.TEXT, ModelCapability.TOOL_CALLING}),
+        estimate=TokenEstimate(input_tokens=50, output_tokens=50),
+    )
+    return replace(execution, routing=binding)
+
+
+async def test_routed_authorization_success(authorization_context: AuthorizationContext) -> None:
+    context = authorization_context
+    execution = await build_routed_execution(context)
+    await context.repository.reserve_authorized(execution)
+    result = await context.repository.dispatch_authorized(execution)
+    assert result.status == ReservationStatus.DISPATCHED
+    await context.repository.finalize(result.id, 10)
+
+
+@pytest.mark.parametrize("stage", ["reserve", "dispatch"])
+@pytest.mark.parametrize("change", ["disabled", "priority", "deleted", "purpose", "expired"])
+async def test_routed_authorization_rechecks_selection(
+    authorization_context: AuthorizationContext, stage: str, change: str
+) -> None:
+    context = authorization_context
+    execution = await build_routed_execution(context)
+    routing = execution.routing
+    assert routing is not None
+    if stage == "dispatch":
+        await context.repository.reserve_authorized(execution)
+    if change == "expired":
+        context.clock.advance(timedelta(seconds=30))
+    else:
+        async with context.database.session() as session, session.begin():
+            route = await session.get(AIRoute, routing.candidate.route_id)
+            assert route is not None
+            match change:
+                case "disabled":
+                    route.enabled = False
+                case "priority":
+                    route.priority = 2
+                case "deleted":
+                    await session.delete(route)
+                case "purpose":
+                    route.purpose = RoutePurpose.REASONING.value
+                case _:
+                    raise AssertionError("Unexpected test change.")
+    with pytest.raises(ExecutionAuthorizationError):
+        if stage == "reserve":
+            await context.repository.reserve_authorized(execution)
+        else:
+            await context.repository.dispatch_authorized(execution)
+    if stage == "dispatch":
+        record = await context.recovery.get_record(PROVIDER, execution.request_id)
+        assert record.reservation.status == ReservationStatus.RESERVED
+        await context.repository.cancel(execution.request_id)

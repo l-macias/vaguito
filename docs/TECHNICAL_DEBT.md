@@ -1571,3 +1571,19 @@ para diagnostico avanzado.
 
 La decision no constituye una garantia
 de disponibilidad futura.
+
+## Actualizacion TD-072 y TD-078
+
+Revalidacion transaccional implementada
+para ejecuciones vinculadas al router.
+
+## TD-083: Persistent routing authorization binding
+
+Prioridad: media.
+
+El contexto de routing se conserva en memoria
+durante la ejecucion autorizada.
+
+Pendiente persistir su fingerprint para impedir
+sustituciones entre reserva y despacho por
+consumidores internos y facilitar auditoria.

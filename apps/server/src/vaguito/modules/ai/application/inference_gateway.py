@@ -42,6 +42,8 @@ from vaguito.modules.ai.domain.inference import (
     build_usage_request,
 )
 from vaguito.modules.ai.domain.provider_errors import ProviderError
+from vaguito.modules.ai.domain.routing import CandidateAssessment, RoutingRequest
+from vaguito.modules.ai.domain.routing_authorization import RoutingAuthorization
 
 
 def validate_execution_response(
@@ -81,6 +83,25 @@ class InferenceGateway:
         return await self._execute(
             command,
             ExecutionMode.INFERENCE,
+        )
+
+    async def generate_selected_text(
+        self,
+        *,
+        request_id: UUID,
+        request: RoutingRequest,
+        assessment: CandidateAssessment,
+    ) -> TextExecutionResult:
+        routing = RoutingAuthorization.from_assessment(request, assessment)
+        return await self._execute(
+            TextExecutionCommand(
+                request_id=request_id,
+                provider_slug=routing.candidate.provider_slug,
+                external_id=routing.candidate.external_id,
+                request=request.request,
+            ),
+            ExecutionMode.INFERENCE,
+            routing=routing,
         )
 
     async def probe_text(
@@ -196,11 +217,18 @@ class InferenceGateway:
         self,
         command: TextExecutionCommand,
         mode: ExecutionMode,
+        *,
+        routing: RoutingAuthorization | None = None,
     ) -> TextExecutionResult:
         target = await self._targets.resolve(
             command.provider_slug,
             command.external_id,
         )
+
+        if routing is not None:
+            routing.validate_target(target)
+            if not self._registry.has_text_preflight(target.provider.adapter):
+                raise ExecutionConfigurationError("Routed execution requires explicit preflight.")
 
         # Fail immediately if no adapter is registered.
         self._registry.get_text(
@@ -223,6 +251,9 @@ class InferenceGateway:
             estimate,
         )
 
+        if routing is not None:
+            routing.validate_estimate(estimate)
+
         # Preparation is local and occurs before
         # any economic reservation is created.
         prepared = prepare_text_execution(
@@ -234,6 +265,7 @@ class InferenceGateway:
         execution = AuthorizedExecution(
             request_id=command.request_id,
             target=target,
+            routing=routing,
             usage=build_usage_request(
                 estimate,
                 mode,

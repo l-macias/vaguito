@@ -466,3 +466,17 @@ Routing decisions remain advisory.
 
 Final execution authorization belongs
 to the inference gateway.
+
+## Transactional routing authorization
+
+RoutingAuthorization binds the selected candidate,
+purpose, required capabilities and token estimate.
+
+The gateway revalidates the selected target and estimate.
+
+Reservation and dispatch revalidate route identity,
+enabled state, priority, purpose and required capabilities.
+
+Existing economic authorization remains mandatory.
+
+Direct execution and technical probes remain compatible.
