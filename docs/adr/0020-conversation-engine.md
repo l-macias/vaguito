@@ -34,3 +34,18 @@ Execution identifiers are opaque references.
 
 Repositories enforce atomic transitions and
 optimistic concurrency in the next increment.
+
+## Transactional conversation repository
+
+Conversation writes use optimistic concurrency.
+
+Message insertion and revision updates are atomic.
+
+Duplicate identities cause a complete rollback.
+
+Pagination uses exclusive sequence cursors
+and a single revision-checked SQL statement.
+
+Maximum page size is explicitly configurable.
+
+Archived conversations remain readable.

@@ -1686,3 +1686,13 @@ de ejecucion en mensajes del asistente.
 
 Pendiente verificar la ejecucion finalizada
 y garantizar consistencia durante la orquestacion.
+
+## TD-092: Conversation storage portability
+
+Prioridad: baja.
+
+Validar concurrencia, aislamiento transaccional
+y rendimiento sobre PostgreSQL antes de
+habilitar motores alternativos.
+
+SQLite permanece como motor principal.

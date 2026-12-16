@@ -1286,3 +1286,18 @@ Estado: validado localmente.
 
 Proximo incremento:
 02.8B.2 - Conversation Repositories.
+
+## Incremento 02.8B.2: Conversation Repositories
+
+Estado: validado localmente.
+
+- Persistencia transaccional.
+- Control de concurrencia optimista.
+- Paginacion consistente.
+- Proteccion contra duplicados.
+- Archivado de conversaciones.
+
+Incremento 02.8B completo.
+
+Proximo incremento:
+02.8C - Context Window & Token Budget.
