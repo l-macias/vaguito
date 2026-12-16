@@ -20,3 +20,17 @@ Persistence must enforce atomic revision checks,
 unique identities and consistent paginated reads.
 
 Conversation domain does not depend on AI providers.
+
+## Persistence schema
+
+Conversations and messages use separate tables.
+
+Messages enforce unique conversation sequences
+and execution identifiers.
+
+Persistence normalizes timestamps to UTC.
+
+Execution identifiers are opaque references.
+
+Repositories enforce atomic transitions and
+optimistic concurrency in the next increment.

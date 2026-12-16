@@ -1274,3 +1274,15 @@ Estado: validado localmente.
 
 Proximo incremento:
 02.8B - Conversation Persistence.
+
+## Incremento 02.8B.1: Conversation Persistence Schema
+
+Estado: validado localmente.
+
+- Modelos SQLAlchemy.
+- Migracion 9a3c8d2e71b4.
+- Restricciones de integridad.
+- Mappers y normalizacion UTC.
+
+Proximo incremento:
+02.8B.2 - Conversation Repositories.

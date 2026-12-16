@@ -1678,3 +1678,11 @@ Definir limites configurables de contenido,
 contexto y almacenamiento.
 
 Resolver durante Context Window & Token Budget.
+
+## Actualizacion TD-090
+
+El esquema impide duplicar identificadores
+de ejecucion en mensajes del asistente.
+
+Pendiente verificar la ejecucion finalizada
+y garantizar consistencia durante la orquestacion.
