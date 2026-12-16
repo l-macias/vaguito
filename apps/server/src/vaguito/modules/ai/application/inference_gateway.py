@@ -1,5 +1,6 @@
 import asyncio
 import math
+from dataclasses import dataclass
 from uuid import UUID
 
 from vaguito.modules.ai.application.execution_registry import (
@@ -9,6 +10,7 @@ from vaguito.modules.ai.application.execution_validation import (
     prepare_text_execution,
     validate_execution_estimate,
 )
+from vaguito.modules.ai.application.fallback_classification import classify_failure
 from vaguito.modules.ai.domain.authorized_execution import (
     AuthorizedExecution,
     AuthorizedExecutionRepository,
@@ -17,6 +19,7 @@ from vaguito.modules.ai.domain.capabilities import CapabilityStatus
 from vaguito.modules.ai.domain.economics import (
     EconomicError,
     ExecutionMode,
+    QuotaExceeded,
     ReservationStatus,
     UsageReservation,
 )
@@ -29,6 +32,8 @@ from vaguito.modules.ai.domain.execution_errors import (
     ExecutionResponseError,
     ExecutionTimeoutError,
 )
+from vaguito.modules.ai.domain.failure_reporting import SelectedExecutionFailure
+from vaguito.modules.ai.domain.fallback import ExecutionFailurePhase
 from vaguito.modules.ai.domain.inference import (
     CapabilityReader,
     ExecutionTarget,
@@ -53,6 +58,11 @@ def validate_execution_response(
         raise ExecutionResponseError("Invalid text execution response.")
 
     return value
+
+
+@dataclass(slots=True)
+class _FailureObservation:
+    phase: ExecutionFailurePhase = ExecutionFailurePhase.BEFORE_RESERVATION
 
 
 class InferenceGateway:
@@ -92,6 +102,41 @@ class InferenceGateway:
         request: RoutingRequest,
         assessment: CandidateAssessment,
     ) -> TextExecutionResult:
+        return await self._generate_selected_text(
+            request_id=request_id, request=request, assessment=assessment
+        )
+
+    async def generate_selected_text_observed(
+        self,
+        *,
+        request_id: UUID,
+        request: RoutingRequest,
+        assessment: CandidateAssessment,
+    ) -> TextExecutionResult:
+        """Report failures for fallback callers; never consume task cancellation."""
+        observation = _FailureObservation()
+        try:
+            return await self._generate_selected_text(
+                request_id=request_id,
+                request=request,
+                assessment=assessment,
+                observation=observation,
+            )
+        except Exception as error:
+            raise SelectedExecutionFailure(
+                request_id=request_id,
+                candidate=assessment.candidate,
+                failure=classify_failure(error, phase=observation.phase),
+            ) from error
+
+    async def _generate_selected_text(
+        self,
+        *,
+        request_id: UUID,
+        request: RoutingRequest,
+        assessment: CandidateAssessment,
+        observation: _FailureObservation | None = None,
+    ) -> TextExecutionResult:
         routing = RoutingAuthorization.from_assessment(request, assessment)
         return await self._execute(
             TextExecutionCommand(
@@ -102,6 +147,7 @@ class InferenceGateway:
             ),
             ExecutionMode.INFERENCE,
             routing=routing,
+            observation=observation,
         )
 
     async def probe_text(
@@ -219,7 +265,9 @@ class InferenceGateway:
         mode: ExecutionMode,
         *,
         routing: RoutingAuthorization | None = None,
+        observation: _FailureObservation | None = None,
     ) -> TextExecutionResult:
+        state = observation if observation is not None else _FailureObservation()
         target = await self._targets.resolve(
             command.provider_slug,
             command.external_id,
@@ -272,9 +320,14 @@ class InferenceGateway:
             ),
         )
 
-        reservation = await self._execution_repository.reserve_authorized(
-            execution,
-        )
+        # A failed or interrupted commit must not be interpreted as a rollback.
+        state.phase = ExecutionFailurePhase.UNKNOWN
+        try:
+            reservation = await self._execution_repository.reserve_authorized(execution)
+        except (QuotaExceeded, ExecutionAuthorizationError):
+            # Repository contract: these rejections escape only after rollback.
+            state.phase = ExecutionFailurePhase.RESERVATION_REJECTED
+            raise
 
         self._validate_reservation(
             reservation,
@@ -282,6 +335,7 @@ class InferenceGateway:
             ReservationStatus.RESERVED,
         )
 
+        state.phase = ExecutionFailurePhase.DISPATCH_UNCERTAIN
         try:
             dispatched = await self._execution_repository.dispatch_authorized(
                 execution,
@@ -295,6 +349,7 @@ class InferenceGateway:
             await self._cancel_reservation(
                 execution.request_id,
             )
+            state.phase = ExecutionFailurePhase.CANCELLED_BEFORE_DISPATCH
 
             raise
 
@@ -304,6 +359,7 @@ class InferenceGateway:
             ReservationStatus.DISPATCHED,
         )
 
+        state.phase = ExecutionFailurePhase.DISPATCHED
         try:
             async with asyncio.timeout(
                 self._timeout_seconds,
@@ -322,6 +378,7 @@ class InferenceGateway:
                 execution.request_id,
                 None,
             )
+            state.phase = ExecutionFailurePhase.FINALIZED
 
             raise ExecutionTimeoutError("Text execution timed out.") from None
 
@@ -330,6 +387,7 @@ class InferenceGateway:
                 execution.request_id,
                 None,
             )
+            state.phase = ExecutionFailurePhase.FINALIZED
 
             raise
 
@@ -338,6 +396,7 @@ class InferenceGateway:
                 execution.request_id,
                 None,
             )
+            state.phase = ExecutionFailurePhase.FINALIZED
 
             raise ExecutionResponseError("The execution response could not be validated.") from None
 
@@ -346,6 +405,7 @@ class InferenceGateway:
                 execution.request_id,
                 None,
             )
+            state.phase = ExecutionFailurePhase.FINALIZED
 
             raise
 
@@ -354,6 +414,7 @@ class InferenceGateway:
                 execution.request_id,
                 None,
             )
+            state.phase = ExecutionFailurePhase.FINALIZED
 
             raise ExecutionProviderError("External text execution failed.") from None
 
@@ -362,6 +423,7 @@ class InferenceGateway:
                 execution.request_id,
                 None,
             )
+            state.phase = ExecutionFailurePhase.FINALIZED
 
             raise
 
@@ -372,6 +434,7 @@ class InferenceGateway:
             actual_tokens,
         )
 
+        state.phase = ExecutionFailurePhase.FINALIZED
         if actual_tokens is None:
             raise ExecutionResponseError("Provider did not report token usage.")
 

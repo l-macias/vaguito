@@ -1598,3 +1598,63 @@ Evitar ejecuciones duplicadas y reintentos
 ante resultados economicos inciertos.
 
 Implementar durante 02.7.
+
+## TD-085: Fallback execution phase reporting
+
+Prioridad: alta.
+
+El gateway debe comunicar fases de fallo
+confirmadas, sin inferirlas del tipo de error.
+
+Resolver durante 02.7B.
+
+## TD-086: Persistent logical execution identity
+
+Prioridad: media.
+
+Fallback posterior a una reserva cancelada
+requiere proteccion persistente contra
+ejecuciones logicas duplicadas.
+
+## TD-087: Economic denial classification
+
+Prioridad: media.
+
+Diferenciar rechazos economicos locales
+de fallos globales de coordinacion.
+
+## Actualizacion TD-085
+
+Reporte de fases implementado.
+
+Pendiente integracion con el motor de fallback.
+
+Los repositorios deben garantizar rollback confirmado
+antes de propagar errores recuperables de reserva.
+
+## Actualizacion TD-084 y TD-085
+
+Motor de fallback y reporte de fases integrados.
+
+Pendiente composicion operativa y pruebas end-to-end.
+
+## TD-088: Shared execution result validation
+
+Prioridad: baja.
+
+Unificar validacion de resultados entre
+RoutedInferenceGateway y FallbackEngine.
+
+## Actualizacion TD-084 y TD-085
+
+Fallback integrado con composicion operativa.
+
+## TD-089: Shared gateway composition
+
+Prioridad: baja.
+
+Unificar construccion de dependencias entre
+las composiciones routed y fallback.
+
+Mantener compatibilidad con las interfaces
+existentes.

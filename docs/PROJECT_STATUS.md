@@ -1212,3 +1212,52 @@ Pendiente CI y Pull Request.
 
 Proximo incremento:
 02.7 - Model Fallback.
+
+## Incremento 02.7A: Fallback Domain
+
+Estado: validado localmente.
+
+Contratos, limites de intentos y clasificacion
+conservadora de errores implementados.
+
+Proximo incremento:
+02.7B - Fallback Engine.
+
+## Incremento 02.7B.1: Execution Failure Phase Reporting
+
+Estado: validado localmente.
+
+Reporte de fases y clasificacion integrada
+con InferenceGateway.
+
+Proximo incremento:
+02.7B.2 - Fallback Orchestration.
+
+## Incremento 02.7B.2: Fallback Orchestration
+
+Estado: validado localmente.
+
+- Motor de fallback implementado.
+- Control de intentos.
+- Historial de ejecucion.
+- Validacion de resultados.
+- Proteccion contra ejecuciones duplicadas.
+
+Proximo incremento:
+02.7C - Fallback Integration.
+
+## Incremento 02.7C: Fallback Integration
+
+Estado: validado localmente.
+
+- Composicion operativa de fallback.
+- Limite configurable de intentos.
+- Pruebas end-to-end.
+- Proteccion economica transaccional.
+
+Incremento 02.7 completo.
+
+Pendiente CI y Pull Request.
+
+Proximo incremento:
+02.8 - Conversation Engine.
