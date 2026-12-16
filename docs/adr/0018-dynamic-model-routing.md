@@ -227,3 +227,50 @@ Trade-offs:
 02.6C: Ranking and selection engine.
 
 02.6D: Inference gateway integration.
+
+## Candidate discovery implementation
+
+Implemented through SQLAlchemyRoutingCandidateSource.
+
+Discovery performs a single joined query against:
+
+- AIRoute.
+- AIModel.
+- AIProvider.
+
+Only required identity and routing metadata
+columns are retrieved.
+
+Candidates are filtered by route purpose.
+
+Disabled routes, providers and models
+remain visible for eligibility diagnostics.
+
+Existing catalog constraints guarantee:
+
+- Unique purpose and priority.
+- Unique purpose and model.
+- Nonnegative route priority.
+
+Lower numeric priority is evaluated first.
+
+UUID ordering provides deterministic
+secondary ordering.
+
+Candidate limits are injected explicitly.
+
+Discovery retrieves at most the configured
+limit plus one record.
+
+Limit overflow raises an explicit error.
+
+Silent candidate truncation is prohibited.
+
+Discovery performs no catalog mutations,
+economic reservations or provider requests.
+
+Provider catalog revisions do not necessarily
+reflect route priority or enabled-state changes.
+
+Route consistency requires independent
+validation during eligibility and execution.

@@ -1031,3 +1031,33 @@ ADR:
 
 Proximo incremento:
 02.6B - Candidate Discovery & Eligibility.
+
+## Incremento 02.6B.1: Candidate Discovery
+
+Estado: validado localmente.
+
+SQLAlchemyRoutingCandidateSource implementado.
+
+Caracteristicas:
+
+- Consulta agrupada mediante JOIN.
+- Proyeccion de columnas necesarias.
+- Filtrado por proposito.
+- Prioridad ascendente.
+- Orden determinista.
+- Soporte multiproveedor.
+- Candidatos deshabilitados incluidos.
+- Limite explicito de candidatos.
+- Deteccion de desbordamiento.
+- Revision del catalogo preservada.
+
+Pruebas de integracion con SQLite aislado.
+
+Sin mutaciones del catalogo.
+Sin reservas economicas.
+Sin solicitudes externas.
+Sin dependencias nuevas.
+Sin migraciones.
+
+Proximo incremento:
+02.6B.2 - Technical Eligibility.

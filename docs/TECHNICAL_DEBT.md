@@ -1339,3 +1339,36 @@ muestras representativas.
 Dependencia: TD-071.
 
 No implementar durante 02.6A.
+
+## Actualizacion TD-072
+
+El repositorio existente de rutas permite
+modificar prioridad y estado de habilitacion
+sin incrementar la revision del proveedor.
+
+La revision del catalogo no constituye
+una version completa de una ruta.
+
+La elegibilidad debe comprobar nuevamente:
+
+- Identidad de la ruta.
+- Proposito.
+- Modelo asociado.
+- Prioridad.
+- Estado de habilitacion.
+
+La integracion con el gateway debera
+resolver cambios concurrentes de rutas.
+
+## Actualizacion TD-073
+
+Descubrimiento agrupado implementado.
+
+Una consulta JOIN con proyeccion de columnas.
+
+Limite de candidatos obligatorio.
+
+Desbordamiento explicito sin truncamiento.
+
+Pendiente evaluacion agrupada de elegibilidad
+y medicion del numero total de consultas.
