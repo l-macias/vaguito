@@ -1710,3 +1710,21 @@ Prioridad: baja.
 
 Evaluar resumen y recuperacion de historial omitido
 durante la etapa 03 - Memory & Intelligence.
+
+## Actualización TD-090 y TD-091
+
+La orquestación contrasta la respuesta con el ledger antes del append.
+La recuperación registra la pérdida de respuesta sin reconstruirla.
+El contexto usa los mínimos efectivos y la estimación por candidato.
+Quedan abiertos el presupuesto adaptativo y los límites de retención
+del historial en disco.
+
+## TD-094 — Coordinación de ejecutores fuera de SQLite local
+
+La exclusión entre procesos cubre turnos de ConversationService y
+sus dos recuperaciones bajo las condiciones de ADR-0021. Verificar el
+bloqueo en Windows. Antes de usar varias máquinas o bases remotas,
+diseñar y probar coordinación distribuida que impida despachos tardíos.
+Otros clientes del gateway siguen requiriendo parada administrativa
+para la recuperación económica. Evaluar identidad del operador si
+se habilitan varios administradores.

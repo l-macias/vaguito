@@ -25,15 +25,18 @@ def upgrade() -> None:
         sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False),
         sa.PrimaryKeyConstraint("id", name=op.f("pk_conversation_turns")),
         sa.ForeignKeyConstraint(
-            ["conversation_id"], ["conversations.id"],
+            ["conversation_id"],
+            ["conversations.id"],
             name=op.f("fk_conversation_turns_conversation_id_conversations"),
         ),
         sa.ForeignKeyConstraint(
-            ["user_message_id"], ["conversation_messages.id"],
+            ["user_message_id"],
+            ["conversation_messages.id"],
             name=op.f("fk_conversation_turns_user_message_id_conversation_messages"),
         ),
         sa.ForeignKeyConstraint(
-            ["assistant_message_id"], ["conversation_messages.id"],
+            ["assistant_message_id"],
+            ["conversation_messages.id"],
             name=op.f("fk_conversation_turns_assistant_message_id_conversation_messages"),
         ),
         sa.UniqueConstraint("user_message_id", name=op.f("uq_conversation_turns_user_message_id")),
@@ -55,8 +58,11 @@ def upgrade() -> None:
         ),
     )
     op.create_index(
-        "ix_conversation_turns_pending", "conversation_turns", ["conversation_id"],
-        unique=True, sqlite_where=sa.text("status = 'pending'"),
+        "ix_conversation_turns_pending",
+        "conversation_turns",
+        ["conversation_id"],
+        unique=True,
+        sqlite_where=sa.text("status = 'pending'"),
         postgresql_where=sa.text("status = 'pending'"),
     )
 

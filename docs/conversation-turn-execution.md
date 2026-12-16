@@ -95,10 +95,9 @@ La revisión esperada tras el upgrade es `2f8c6d4e91a3`.
 
 ## Pendientes explícitos
 
-- Recuperación administrativa segura de turnos pendientes, con conciliación
-  del ledger y sin redispatch. Hasta entonces, un turno incierto permanece
-  bloqueado deliberadamente.
-- Exposición de conversación mediante CLI/API y prueba real autorizada.
+- La recuperación y la CLI se incorporaron después de este bloque.
+  Consultar [la guía actual](conversation-cli.md) antes de migrar.
+  La prueba real autorizada sigue pendiente.
 - Selección adaptativa de contexto por presupuesto específico de cada
   candidato; en este bloque la estimación y la autorización se delegan
   al router existente sobre un contexto fijo.

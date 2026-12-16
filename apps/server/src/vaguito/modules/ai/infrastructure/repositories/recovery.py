@@ -4,6 +4,7 @@ from uuid import UUID
 from sqlalchemy import Select, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from vaguito.infrastructure.database.ownership import ExecutionBusyError
 from vaguito.modules.ai.domain.administration import AuditAction
 from vaguito.modules.ai.domain.economics import (
     ReservationConflict,
@@ -198,6 +199,13 @@ class SQLAlchemyReservationRecoveryRepository(
                     disposition=(RecoveryDisposition.ALREADY_TERMINAL),
                     record=record_to_domain(row),
                 )
+
+            # A SQLite writer already excludes new claims until commit.
+            try:
+                with self._database.execution_guard(command.reservation_id):
+                    pass
+            except ExecutionBusyError:
+                raise ReservationConflict("Execution ownership unavailable.") from None
 
             if reservation.actual_tokens is not None or reservation.finalized_at is not None:
                 raise ReservationConflict(

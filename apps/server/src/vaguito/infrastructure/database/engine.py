@@ -1,3 +1,6 @@
+from contextlib import AbstractContextManager
+from uuid import UUID
+
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
@@ -6,6 +9,7 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
+from vaguito.infrastructure.database.ownership import execution_guard
 from vaguito.infrastructure.database.sqlite import configure_sqlite
 
 
@@ -23,6 +27,9 @@ class Database:
             class_=AsyncSession,
             expire_on_commit=False,
         )
+
+    def execution_guard(self, identity: UUID) -> AbstractContextManager[None]:
+        return execution_guard(self._engine.url, identity)
 
     def session(self) -> AsyncSession:
         return self._session_factory()

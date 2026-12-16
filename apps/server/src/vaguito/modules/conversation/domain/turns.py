@@ -1,3 +1,4 @@
+from contextlib import AbstractContextManager
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import StrEnum
@@ -94,14 +95,25 @@ class ConversationGenerator(Protocol):
 
 
 class TurnRepository(Protocol):
+    def ownership(self, turn_id: UUID) -> AbstractContextManager[None]: ...
+
     async def begin(
-        self, *, previous: Conversation, updated: Conversation,
-        user: ConversationMessage, turn: Turn,
+        self,
+        *,
+        previous: Conversation,
+        updated: Conversation,
+        user: ConversationMessage,
+        turn: Turn,
     ) -> None: ...
 
     async def complete(
-        self, *, previous: Conversation, updated: Conversation,
-        assistant: ConversationMessage, turn: Turn, actual_tokens: int,
+        self,
+        *,
+        previous: Conversation,
+        updated: Conversation,
+        assistant: ConversationMessage,
+        turn: Turn,
+        actual_tokens: int,
     ) -> Turn: ...
 
     async def fail(self, *, turn: Turn, now: datetime) -> Turn: ...

@@ -68,15 +68,19 @@ def validate_append(
 
 
 async def compare_and_update(
-    session: AsyncSession, previous: Conversation, updated: Conversation,
-    *, pending_turn_id: UUID | None = None,
+    session: AsyncSession,
+    previous: Conversation,
+    updated: Conversation,
+    *,
+    pending_turn_id: UUID | None = None,
 ) -> None:
     pending = exists().where(
         ConversationTurnRecord.conversation_id == ConversationRecord.id,
         ConversationTurnRecord.status == "pending",
     )
     guard = (
-        ~pending if pending_turn_id is None
+        ~pending
+        if pending_turn_id is None
         else pending.where(ConversationTurnRecord.id == pending_turn_id)
     )
     statement = (

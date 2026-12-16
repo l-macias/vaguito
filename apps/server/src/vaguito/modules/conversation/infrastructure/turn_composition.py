@@ -26,8 +26,11 @@ from vaguito.modules.conversation.infrastructure.turn_settings import (
 
 
 def build_conversation_service(
-    database: Database, *, gateway: RoutedGenerator,
-    conversation_settings: ConversationSettings, token_settings: TokenEstimationSettings,
+    database: Database,
+    *,
+    gateway: RoutedGenerator,
+    conversation_settings: ConversationSettings,
+    token_settings: TokenEstimationSettings,
     clock: Callable[[], datetime] = utc_now,
 ) -> ConversationService:
     limits = effective_context_limits(conversation_settings, token_settings)
@@ -44,17 +47,28 @@ def build_conversation_service(
 
 
 def build_operational_conversation_service(
-    database: Database, *, settings: Settings, gemini_settings: GeminiExecutionSettings,
-    token_settings: TokenEstimationSettings, routing_settings: RoutingSettings,
-    fallback_settings: FallbackSettings, conversation_settings: ConversationSettings,
+    database: Database,
+    *,
+    settings: Settings,
+    gemini_settings: GeminiExecutionSettings,
+    token_settings: TokenEstimationSettings,
+    routing_settings: RoutingSettings,
+    fallback_settings: FallbackSettings,
+    conversation_settings: ConversationSettings,
     timeout_seconds: float,
 ) -> ConversationService:
     gateway = build_operational_fallback_gateway(
-        database, settings=settings, gemini_settings=gemini_settings,
-        token_settings=token_settings, routing_settings=routing_settings,
-        fallback_settings=fallback_settings, timeout_seconds=timeout_seconds,
+        database,
+        settings=settings,
+        gemini_settings=gemini_settings,
+        token_settings=token_settings,
+        routing_settings=routing_settings,
+        fallback_settings=fallback_settings,
+        timeout_seconds=timeout_seconds,
     )
     return build_conversation_service(
-        database, gateway=gateway, conversation_settings=conversation_settings,
+        database,
+        gateway=gateway,
+        conversation_settings=conversation_settings,
         token_settings=token_settings,
     )

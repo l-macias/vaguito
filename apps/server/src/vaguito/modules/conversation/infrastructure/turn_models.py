@@ -19,8 +19,11 @@ class ConversationTurnRecord(Base):
             name="valid_completion",
         ),
         Index(
-            "ix_conversation_turns_pending", "conversation_id", unique=True,
-            sqlite_where=text("status = 'pending'"), postgresql_where=text("status = 'pending'"),
+            "ix_conversation_turns_pending",
+            "conversation_id",
+            unique=True,
+            sqlite_where=text("status = 'pending'"),
+            postgresql_where=text("status = 'pending'"),
         ),
     )
 
@@ -37,3 +40,19 @@ class ConversationTurnRecord(Base):
     status: Mapped[str] = mapped_column(String(16), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class TurnResolutionRecord(Base):
+    __tablename__ = "conversation_turn_resolutions"
+    __table_args__ = (
+        CheckConstraint(
+            "evidence IN ('absent','cancelled','finalized_known','finalized_unknown')",
+            name="terminal_evidence",
+        ),
+    )
+
+    turn_id: Mapped[UUID] = mapped_column(
+        Uuid, ForeignKey("conversation_turns.id"), primary_key=True
+    )
+    evidence: Mapped[str] = mapped_column(String(32), nullable=False)
+    resolved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

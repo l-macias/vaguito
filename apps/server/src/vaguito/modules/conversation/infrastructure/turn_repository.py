@@ -1,3 +1,5 @@
+from collections.abc import Generator
+from contextlib import contextmanager
 from dataclasses import replace
 from datetime import datetime
 from uuid import UUID
@@ -7,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from vaguito.infrastructure.database.engine import Database
+from vaguito.infrastructure.database.ownership import ExecutionBusyError
 from vaguito.modules.ai.infrastructure.models.economics import AIUsageReservation
 from vaguito.modules.conversation.domain.entities import Conversation, ConversationMessage
 from vaguito.modules.conversation.domain.enums import ConversationRole
@@ -29,16 +32,19 @@ from vaguito.modules.conversation.infrastructure.repository import (
 from vaguito.modules.conversation.infrastructure.turn_models import ConversationTurnRecord
 
 
-def _to_domain(record: ConversationTurnRecord) -> Turn:
+def turn_to_domain(record: ConversationTurnRecord) -> Turn:
     return Turn(
-        id=record.id, conversation_id=record.conversation_id,
-        user_message_id=record.user_message_id, assistant_message_id=record.assistant_message_id,
-        status=TurnStatus(record.status), created_at=read_utc(record.created_at),
+        id=record.id,
+        conversation_id=record.conversation_id,
+        user_message_id=record.user_message_id,
+        assistant_message_id=record.assistant_message_id,
+        status=TurnStatus(record.status),
+        created_at=read_utc(record.created_at),
         updated_at=read_utc(record.updated_at),
     )
 
 
-async def _transition(session: AsyncSession, before: Turn, after: Turn) -> None:
+async def transition_pending(session: AsyncSession, before: Turn, after: Turn) -> None:
     statement = (
         update(ConversationTurnRecord)
         .where(
@@ -50,7 +56,8 @@ async def _transition(session: AsyncSession, before: Turn, after: Turn) -> None:
             ConversationTurnRecord.status == TurnStatus.PENDING.value,
         )
         .values(
-            status=after.status.value, updated_at=after.updated_at,
+            status=after.status.value,
+            updated_at=after.updated_at,
             assistant_message_id=after.assistant_message_id,
         )
         .returning(ConversationTurnRecord.id)
@@ -64,9 +71,21 @@ class SQLAlchemyTurnRepository:
     def __init__(self, database: Database) -> None:
         self._database = database
 
+    @contextmanager
+    def ownership(self, turn_id: UUID) -> Generator[None]:
+        try:
+            with self._database.execution_guard(turn_id):
+                yield
+        except ExecutionBusyError:
+            raise ConversationConflictError("Execution ownership unavailable.") from None
+
     async def begin(
-        self, *, previous: Conversation, updated: Conversation,
-        user: ConversationMessage, turn: Turn,
+        self,
+        *,
+        previous: Conversation,
+        updated: Conversation,
+        user: ConversationMessage,
+        turn: Turn,
     ) -> None:
         validate_append(previous, updated, user)
         if (
@@ -92,18 +111,28 @@ class SQLAlchemyTurnRepository:
                     raise ConversationConflictError("Execution identity already exists.")
                 session.add(message_to_record(user))
                 await session.flush()
-                session.add(ConversationTurnRecord(
-                    id=turn.id, conversation_id=turn.conversation_id,
-                    user_message_id=turn.user_message_id, status=turn.status.value,
-                    created_at=turn.created_at, updated_at=turn.updated_at,
-                ))
+                session.add(
+                    ConversationTurnRecord(
+                        id=turn.id,
+                        conversation_id=turn.conversation_id,
+                        user_message_id=turn.user_message_id,
+                        status=turn.status.value,
+                        created_at=turn.created_at,
+                        updated_at=turn.updated_at,
+                    )
+                )
                 await session.flush()
         except IntegrityError:
             raise ConversationConflictError("Turn identity or integrity conflict.") from None
 
     async def complete(
-        self, *, previous: Conversation, updated: Conversation,
-        assistant: ConversationMessage, turn: Turn, actual_tokens: int,
+        self,
+        *,
+        previous: Conversation,
+        updated: Conversation,
+        assistant: ConversationMessage,
+        turn: Turn,
+        actual_tokens: int,
     ) -> Turn:
         validate_append(previous, updated, assistant)
         validate_integer(actual_tokens, "actual tokens", minimum=0)
@@ -115,7 +144,9 @@ class SQLAlchemyTurnRepository:
         ):
             raise ConversationValidationError("Invalid turn completion.")
         completed = replace(
-            turn, status=TurnStatus.COMPLETED, updated_at=assistant.created_at,
+            turn,
+            status=TurnStatus.COMPLETED,
+            updated_at=assistant.created_at,
             assistant_message_id=assistant.id,
         )
         try:
@@ -123,7 +154,8 @@ class SQLAlchemyTurnRepository:
                 await compare_and_update(session, previous, updated, pending_turn_id=turn.id)
                 user = await session.get(ConversationMessageRecord, turn.user_message_id)
                 if (
-                    user is None or user.conversation_id != previous.id
+                    user is None
+                    or user.conversation_id != previous.id
                     or user.sequence != previous.message_count
                     or user.role != ConversationRole.USER.value
                     or read_utc(user.created_at) != turn.created_at
@@ -140,15 +172,17 @@ class SQLAlchemyTurnRepository:
                     or ledger.dispatched_at is None
                     or ledger.finalized_at is None
                     or not (
-                        turn.created_at <= read_utc(ledger.created_at)
-                        <= read_utc(ledger.dispatched_at) <= read_utc(ledger.finalized_at)
+                        turn.created_at
+                        <= read_utc(ledger.created_at)
+                        <= read_utc(ledger.dispatched_at)
+                        <= read_utc(ledger.finalized_at)
                         <= assistant.created_at
                     )
                 ):
                     raise ConversationConflictError("No matching finalized inference reservation.")
                 session.add(message_to_record(assistant))
                 await session.flush()
-                await _transition(session, turn, completed)
+                await transition_pending(session, turn, completed)
         except IntegrityError:
             raise ConversationConflictError("Turn completion integrity conflict.") from None
         return completed
@@ -156,14 +190,12 @@ class SQLAlchemyTurnRepository:
     async def fail(self, *, turn: Turn, now: datetime) -> Turn:
         if turn.status != TurnStatus.PENDING:
             raise ConversationValidationError("Only pending turns may fail.")
-        failed = replace(
-            turn, status=TurnStatus.FAILED, updated_at=normalize_datetime(now, "now")
-        )
+        failed = replace(turn, status=TurnStatus.FAILED, updated_at=normalize_datetime(now, "now"))
         async with self._database.session() as session, session.begin():
             # Fail closed even if a caller incorrectly asserts pre-dispatch rejection.
             if await session.get(AIUsageReservation, turn.id) is not None:
                 raise ConversationConflictError("Turn has an execution reservation.")
-            await _transition(session, turn, failed)
+            await transition_pending(session, turn, failed)
         return failed
 
     async def get(self, turn_id: UUID) -> Turn:
@@ -172,4 +204,4 @@ class SQLAlchemyTurnRepository:
             record = await session.get(ConversationTurnRecord, turn_id)
             if record is None:
                 raise TurnNotFoundError("Turn does not exist.")
-            return _to_domain(record)
+            return turn_to_domain(record)

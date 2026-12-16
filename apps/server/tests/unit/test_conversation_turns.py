@@ -11,8 +11,11 @@ NOW = datetime(2026, 12, 16, tzinfo=UTC)
 
 def pending() -> Turn:
     return Turn(
-        id=uuid4(), conversation_id=uuid4(), user_message_id=uuid4(),
-        created_at=NOW, updated_at=NOW,
+        id=uuid4(),
+        conversation_id=uuid4(),
+        user_message_id=uuid4(),
+        created_at=NOW,
+        updated_at=NOW,
     )
 
 

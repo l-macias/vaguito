@@ -1313,3 +1313,18 @@ Estado: validado localmente.
 
 Proximo incremento:
 02.8C.2 - Token Budget Integration.
+
+## 02.8C–D y continuación por texto
+
+El snapshot f7ae128 incluye contexto integrado con estimación, fallback
+gobernado y turnos durables (2f8c6d4e91a3). Se conserva el UUID de ejecución.
+
+La continuación incorpora CLI, exclusión local de ejecutores y cierre
+administrativo auditable (78d251e46bf0). Validación selectiva offline
+sobre SQLite temporal en Linux con dos mensajes, cancelación, carreras,
+rollback y migraciones. Ver [guía de operación](conversation-cli.md)
+y [ADR-0021](adr/0021-turn-recovery.md).
+
+Pendientes de comprobación en destino quedan Windows, CI y la revisión
+de la base real. La primera prueba conversacional externa requiere
+autorización expresa, evidencia vigente, política gratuita y cuota acotada.

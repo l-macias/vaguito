@@ -1,5 +1,6 @@
 import asyncio
 import unittest
+from contextlib import nullcontext
 from dataclasses import replace
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
@@ -36,7 +37,11 @@ class MemoryConversations:
         return self.current
 
     async def append_message(
-        self, *, previous: Conversation, updated: Conversation, message: ConversationMessage,
+        self,
+        *,
+        previous: Conversation,
+        updated: Conversation,
+        message: ConversationMessage,
     ) -> None:
         assert previous == self.current
         self.current = updated
@@ -47,8 +52,12 @@ class MemoryConversations:
         self.current = updated
 
     async def read_messages(
-        self, *, conversation_id: UUID, before_sequence: int | None,
-        limit: int, expected_revision: int,
+        self,
+        *,
+        conversation_id: UUID,
+        before_sequence: int | None,
+        limit: int,
+        expected_revision: int,
     ) -> tuple[ConversationMessage, ...]:
         assert conversation_id == self.current.id
         assert expected_revision == self.current.revision
@@ -57,13 +66,20 @@ class MemoryConversations:
 
 
 class MemoryTurns:
+    def ownership(self, turn_id: UUID) -> nullcontext[None]:
+        return nullcontext()
+
     def __init__(self, conversations: MemoryConversations) -> None:
         self.conversations = conversations
         self.items: dict[UUID, Turn] = {}
 
     async def begin(
-        self, *, previous: Conversation, updated: Conversation,
-        user: ConversationMessage, turn: Turn,
+        self,
+        *,
+        previous: Conversation,
+        updated: Conversation,
+        user: ConversationMessage,
+        turn: Turn,
     ) -> None:
         if turn.id in self.items:
             raise ConversationConflictError("Duplicate")
@@ -71,8 +87,13 @@ class MemoryTurns:
         await self.conversations.append_message(previous=previous, updated=updated, message=user)
 
     async def complete(
-        self, *, previous: Conversation, updated: Conversation,
-        assistant: ConversationMessage, turn: Turn, actual_tokens: int,
+        self,
+        *,
+        previous: Conversation,
+        updated: Conversation,
+        assistant: ConversationMessage,
+        turn: Turn,
+        actual_tokens: int,
     ) -> Turn:
         assert actual_tokens == 5
         assert assistant.execution_id == turn.id
@@ -80,7 +101,9 @@ class MemoryTurns:
             previous=previous, updated=updated, message=assistant
         )
         result = replace(
-            turn, assistant_message_id=assistant.id, status=TurnStatus.COMPLETED,
+            turn,
+            assistant_message_id=assistant.id,
+            status=TurnStatus.COMPLETED,
         )
         self.items[turn.id] = result
         return result
@@ -121,8 +144,10 @@ class TestConversationTurnService(unittest.IsolatedAsyncioTestCase):
             context_builder=ContextBuilder(
                 repository=self.conversations,
                 limits=ContextLimits(
-                    max_messages=3, max_message_bytes=32,
-                    max_system_instruction_bytes=32, max_total_content_bytes=128,
+                    max_messages=3,
+                    max_message_bytes=32,
+                    max_system_instruction_bytes=32,
+                    max_total_content_bytes=128,
                 ),
             ),
         )
@@ -137,9 +162,13 @@ class TestConversationTurnService(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result.turn.status, TurnStatus.COMPLETED)
         self.assertEqual(result.assistant.execution_id, command.request_id)
         for content in ("segundo", "tercero"):
-            result = await self.service.submit(TurnCommand(
-                request_id=uuid4(), conversation_id=command.conversation_id, content=content,
-            ))
+            result = await self.service.submit(
+                TurnCommand(
+                    request_id=uuid4(),
+                    conversation_id=command.conversation_id,
+                    content=content,
+                )
+            )
         self.assertEqual(result.omitted_messages, 2)
         self.assertEqual(
             [message.content for message in self.generator.contexts[-1].messages],

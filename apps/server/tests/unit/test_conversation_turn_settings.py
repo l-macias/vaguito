@@ -15,13 +15,15 @@ def test_token_request_limits_cap_conversation_limits() -> None:
         conversation_max_total_content_bytes=1000,
         conversation_max_output_tokens=128,
     )
-    tokens = TokenEstimationSettings(ai_token_request_limits=RequestLimits(
-        max_messages=5,
-        max_message_bytes=100,
-        max_system_instruction_bytes=80,
-        max_total_content_bytes=250,
-        max_output_tokens=32,
-    ))
+    tokens = TokenEstimationSettings(
+        ai_token_request_limits=RequestLimits(
+            max_messages=5,
+            max_message_bytes=100,
+            max_system_instruction_bytes=80,
+            max_total_content_bytes=250,
+            max_output_tokens=32,
+        )
+    )
     bounds = effective_context_limits(conversation, tokens)
     assert bounds.max_messages == 5
     assert bounds.max_message_bytes == 100

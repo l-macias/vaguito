@@ -25,8 +25,12 @@ class ConversationService:
     """One durable claim, one routed execution, one atomic assistant append."""
 
     def __init__(
-        self, *, conversations: ConversationRepository, turns: TurnRepository,
-        context_builder: ContextBuilder, generator: ConversationGenerator,
+        self,
+        *,
+        conversations: ConversationRepository,
+        turns: TurnRepository,
+        context_builder: ContextBuilder,
+        generator: ConversationGenerator,
         clock: Callable[[], datetime] = utc_now,
     ) -> None:
         self._conversations = conversations
@@ -44,13 +48,20 @@ class ConversationService:
         return await self._turns.get(turn_id)
 
     async def submit(self, command: TurnCommand) -> TurnResult:
+        with self._turns.ownership(command.request_id):
+            return await self._submit_owned(command)
+
+    async def _submit_owned(self, command: TurnCommand) -> TurnResult:
         previous = await self._conversations.get(command.conversation_id)
         current, user = previous.append(
             role=ConversationRole.USER, content=command.content, now=self._clock()
         )
         turn = Turn(
-            id=command.request_id, conversation_id=current.id, user_message_id=user.id,
-            created_at=user.created_at, updated_at=user.created_at,
+            id=command.request_id,
+            conversation_id=current.id,
+            user_message_id=user.id,
+            created_at=user.created_at,
+            updated_at=user.created_at,
         )
         await self._turns.begin(previous=previous, updated=current, user=user, turn=turn)
 
@@ -72,11 +83,16 @@ class ConversationService:
             raise
 
         updated, assistant = current.append(
-            role=ConversationRole.ASSISTANT, content=reply.content, now=self._clock(),
+            role=ConversationRole.ASSISTANT,
+            content=reply.content,
+            now=self._clock(),
             execution_id=turn.id,
         )
         completed = await self._turns.complete(
-            previous=current, updated=updated, assistant=assistant, turn=turn,
+            previous=current,
+            updated=updated,
+            assistant=assistant,
+            turn=turn,
             actual_tokens=reply.actual_tokens,
         )
         return TurnResult(
