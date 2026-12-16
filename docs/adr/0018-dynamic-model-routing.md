@@ -480,3 +480,16 @@ enabled state, priority, purpose and required capabilities.
 Existing economic authorization remains mandatory.
 
 Direct execution and technical probes remain compatible.
+
+## Routed inference gateway
+
+RoutedInferenceGateway selects a model and delegates
+execution to the transactional inference gateway.
+
+The result includes the routing decision and execution.
+
+No eligible candidate raises NoEligibleModelError.
+
+Selection and execution share the registry and estimator.
+
+Execution failures do not trigger automatic fallback.

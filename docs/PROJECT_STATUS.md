@@ -1194,3 +1194,21 @@ Estado: validado localmente.
 
 Proximo incremento:
 02.6D.2 - RoutedInferenceGateway.
+
+## Incremento 02.6D.2: RoutedInferenceGateway
+
+Estado: validado localmente.
+
+- Ejecucion independiente del proveedor.
+- Seleccion automatica integrada.
+- Autorizacion transaccional.
+- Diagnostico de ausencia de candidatos.
+- Composicion operativa.
+- Integracion end-to-end con adaptador simulado.
+
+Incremento 02.6: implementacion completa.
+
+Pendiente CI y Pull Request.
+
+Proximo incremento:
+02.7 - Model Fallback.

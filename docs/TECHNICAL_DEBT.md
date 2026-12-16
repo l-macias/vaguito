@@ -1587,3 +1587,14 @@ durante la ejecucion autorizada.
 Pendiente persistir su fingerprint para impedir
 sustituciones entre reserva y despacho por
 consumidores internos y facilitar auditoria.
+
+## TD-084: Routed execution fallback
+
+Prioridad: alta.
+
+Definir errores recuperables y no recuperables.
+
+Evitar ejecuciones duplicadas y reintentos
+ante resultados economicos inciertos.
+
+Implementar durante 02.7.
