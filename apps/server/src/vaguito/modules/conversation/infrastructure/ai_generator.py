@@ -41,7 +41,14 @@ class AIConversationGenerator:
     async def generate(self, *, turn_id: UUID, context: ContextWindow) -> GeneratedReply:
         request = TextGenerationRequest(
             messages=tuple(
-                TextMessage(role=MessageRole(message.role.value), content=message.content)
+                TextMessage(
+                    role=MessageRole(message.role.value),
+                    content=(
+                        context.user_prefix + message.content
+                        if message.id == context.messages[-1].id
+                        else message.content
+                    ),
+                )
                 for message in context.messages
             ),
             system_instruction=context.conversation.system_instruction,

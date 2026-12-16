@@ -43,6 +43,7 @@ from vaguito.modules.conversation.infrastructure.turn_settings import (
     ConversationSettings,
     effective_context_limits,
 )
+from vaguito.modules.memory.domain.entry import MemoryProblem
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -52,6 +53,13 @@ def build_parser() -> argparse.ArgumentParser:
     send = commands.add_parser("send", help="Enviar una línea por entrada estándar.")
     send.add_argument("conversation", type=UUID)
     send.add_argument("--turn", type=UUID, default=None)
+    send.add_argument(
+        "--memory",
+        action="append",
+        type=UUID,
+        default=[],
+        help="Adjuntar esta versión al proveedor solo para este turno. Repetible.",
+    )
     history = commands.add_parser("history")
     history.add_argument("conversation", type=UUID)
     history.add_argument("--limit", type=int, default=20)
@@ -133,7 +141,10 @@ async def execute(
             if len(content.encode("utf-8")) > max_bytes:
                 raise ConversationValidationError
             command = TurnCommand(
-                conversation_id=args.conversation, request_id=args.turn or uuid4(), content=content
+                conversation_id=args.conversation,
+                request_id=args.turn or uuid4(),
+                content=content,
+                memory_versions=tuple(args.memory),
             )
             print(f"Turno {command.request_id}", file=sys.stderr, flush=True)
             result = await service.submit(command)
@@ -185,6 +196,8 @@ def main() -> None:
     args = parser.parse_args()
     try:
         asyncio.run(run(args))
+    except MemoryProblem as exc:
+        parser.exit(1, f"{exc}\n")
     except GenerationRejectedError:
         parser.exit(1, "Sin modelo elegible o ejecución rechazada antes del despacho.\n")
     except RecoveryBlocked as exc:
