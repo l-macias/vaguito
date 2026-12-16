@@ -1622,3 +1622,12 @@ Prioridad: media.
 
 Diferenciar rechazos economicos locales
 de fallos globales de coordinacion.
+
+## Actualizacion TD-085
+
+Reporte de fases implementado.
+
+Pendiente integracion con el motor de fallback.
+
+Los repositorios deben garantizar rollback confirmado
+antes de propagar errores recuperables de reserva.

@@ -34,3 +34,21 @@ authorization.
 - Typed error classification.
 
 Gateway integration remains pending.
+
+## Execution failure phase reporting
+
+InferenceGateway exposes generate_selected_text_observed.
+
+SelectedExecutionFailure reports the observed phase,
+candidate identity, request UUID and classified reason.
+
+Unknown reservation outcomes remain terminal.
+
+Confirmed cancellation remains terminal.
+
+Task cancellation propagates normally.
+
+Existing execution methods remain compatible.
+
+Recoverable reservation errors require confirmed
+transactional rollback.

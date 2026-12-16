@@ -41,6 +41,14 @@ class AuthorizedExecution:
 
 
 class AuthorizedExecutionRepository(Protocol):
+    """Transactional execution repository.
+
+    reserve_authorized must propagate QuotaExceeded or ExecutionAuthorizationError
+    only after rollback is confirmed. Uncertain commit or rollback outcomes must
+    propagate a different, terminal error. The fallback observer relies on this
+    contract; arbitrary repository implementations must preserve it.
+    """
+
     async def reserve_authorized(
         self,
         execution: AuthorizedExecution,
