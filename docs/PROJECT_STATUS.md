@@ -711,3 +711,144 @@ Pendiente validacion integral mediante CI.
 
 Proximo incremento:
 02.4 - Gemini Text Adapter.
+
+## Incremento 02.4: Gemini Text Adapter
+
+Estado: en validacion.
+
+Punto de partida:
+402 pruebas automatizadas recolectadas.
+
+### Implementado
+
+- Perfiles de ejecucion Gemini.
+- Configuracion explicita por modelo.
+- Configuracion de razonamiento.
+- Gemini Request Mapper.
+- Validacion de identificadores.
+- Gemini Response Mapper.
+- Esquemas Pydantic de respuesta.
+- Extraccion de consumo total.
+- Transporte asincronico HTTPX.
+- Autenticacion mediante encabezados.
+- Reintentos de transporte deshabilitados.
+- Redirecciones deshabilitadas.
+- Limite de respuesta acumulada.
+- Timeouts HTTP y de operacion.
+- Clasificacion de errores HTTP.
+- Propagacion de errores conocidos.
+- Registro condicionado de adaptadores.
+- Pruebas mediante MockTransport.
+
+### Pendiente
+
+- Validacion local.
+- Pruebas integrales de transporte y ledger.
+- Prevalidacion de configuracion antes del despacho.
+- Verificacion de parametros reales por modelo.
+- Confirmacion economica del proyecto Google.
+- Configuracion del primer perfil real.
+- Primer probe tecnico autorizado.
+- Persistencia de evidencias reales.
+
+No se realizaron llamadas externas.
+No se habilito inferencia real.
+No se realizaron migraciones.
+
+## Validacion inicial del incremento 02.4
+
+Estado: adaptador Gemini validado localmente.
+
+- Ruff y Pyright aprobados.
+- Configuracion de ejecucion validada.
+- Request Mapper validado.
+- Response Mapper validado.
+- Transporte HTTP simulado validado.
+- Resolucion de credenciales validada.
+- Manejo de errores y timeouts validado.
+- Ausencia de reintentos validada.
+- Extraccion de consumo validada.
+- Regresiones del Inference Gateway aprobadas.
+
+Pendiente completar prevalidacion de adaptadores
+e integracion con el usage ledger persistente.
+
+No se habilito inferencia externa.
+
+## Incremento 02.4B: Adapter Preflight and Integration
+
+Estado: en validacion.
+
+Punto de partida:
+490 pruebas automatizadas recolectadas.
+
+### Implementado
+
+- PreparedTextExecution.
+- TextExecutionPreparer.
+- Preflight configurable en ExecutionRegistry.
+- Registro operativo con preflight obligatorio.
+- Separacion de preparacion y transporte.
+- Validacion previa de perfiles Gemini.
+- Resolucion previa de credenciales.
+- Validacion del formato de credenciales.
+- Ejecuciones preparadas de un solo uso.
+- Integracion del preflight con InferenceGateway.
+- Composition Root operativo.
+- Pruebas unitarias de preparacion.
+- Pruebas integrales Gemini, HTTPX y SQLite.
+- Comprobacion del despacho antes del transporte.
+- Pruebas de duplicados concurrentes.
+- Pruebas de errores HTTP y conciliacion.
+- Pruebas de excesos de consumo.
+
+### Pendiente
+
+- Validacion local.
+- Confirmacion economica vigente.
+- Configuracion del primer modelo real.
+- Verificacion de restricciones de razonamiento.
+- CLI interna de verificaciones tecnicas.
+- Primera solicitud real autorizada.
+- Persistencia de evidencia tecnica real.
+
+No se realizaron migraciones.
+
+No se incorporaron dependencias.
+
+No se habilito inferencia externa.
+
+Proximo incremento:
+02.5 - Technical Capability Verification.
+
+## Cierre del incremento 02.4
+
+Estado: validado localmente.
+
+- 517 pruebas automatizadas recolectadas.
+- 115 nuevas pruebas desde el cierre de 02.3.
+- Ruff y Pyright aprobados.
+- Gemini Text Adapter validado.
+- Request Mapper y Response Mapper validados.
+- Transporte HTTP simulado validado.
+- Perfiles de ejecucion validados.
+- Preflight integrado y validado.
+- Preparacion local anterior a la reserva.
+- Resolucion unica de credenciales por preparacion.
+- Operaciones preparadas de un solo uso.
+- Composition Root operativo validado.
+- Integracion Gemini, Gateway y SQLite validada.
+- Despacho anterior al transporte comprobado.
+- Duplicados concurrentes correctamente rechazados.
+- Conciliacion de consumo validada.
+- Bloqueos preventivos validados.
+- Regresiones relacionadas aprobadas.
+
+No se incorporaron dependencias.
+No se realizaron migraciones.
+No se habilito inferencia externa.
+
+Pendiente validacion integral mediante CI.
+
+Proximo incremento:
+02.5 - Technical Capability Verification.

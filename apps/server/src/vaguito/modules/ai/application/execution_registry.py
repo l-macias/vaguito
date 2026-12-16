@@ -1,17 +1,50 @@
+from collections.abc import Awaitable, Callable
+
 from vaguito.modules.ai.domain.execution_errors import (
     ExecutionAdapterNotRegisteredError,
     ExecutionConfigurationError,
 )
-from vaguito.modules.ai.domain.inference import TextExecutionAdapter
+from vaguito.modules.ai.domain.inference import (
+    ExecutionTarget,
+    TextExecutionAdapter,
+    TextGenerationRequest,
+    TextGenerationResponse,
+)
+
+type PreparedTextExecution = Callable[
+    [],
+    Awaitable[TextGenerationResponse],
+]
+
+type TextExecutionPreparer = Callable[
+    [ExecutionTarget, TextGenerationRequest],
+    PreparedTextExecution,
+]
 
 
 class ExecutionRegistry:
-    def __init__(self) -> None:
-        self._text_adapters: dict[str, TextExecutionAdapter] = {}
+    def __init__(
+        self,
+        *,
+        require_preflight: bool = False,
+    ) -> None:
+        self._require_preflight = require_preflight
+
+        self._text_adapters: dict[
+            str,
+            TextExecutionAdapter,
+        ] = {}
+
+        self._text_preparers: dict[
+            str,
+            TextExecutionPreparer,
+        ] = {}
 
     def register_text(
         self,
         adapter: TextExecutionAdapter,
+        *,
+        prepare: TextExecutionPreparer | None = None,
     ) -> None:
         name = adapter.adapter
 
@@ -23,7 +56,13 @@ class ExecutionRegistry:
                 f"Text execution adapter '{name}' is already registered."
             )
 
+        if self._require_preflight and prepare is None:
+            raise ExecutionConfigurationError("Execution adapter requires preflight support.")
+
         self._text_adapters[name] = adapter
+
+        if prepare is not None:
+            self._text_preparers[name] = prepare
 
     def get_text(
         self,
@@ -37,6 +76,33 @@ class ExecutionRegistry:
             )
 
         return adapter
+
+    def prepare_text(
+        self,
+        name: str,
+        target: ExecutionTarget,
+        request: TextGenerationRequest,
+    ) -> PreparedTextExecution:
+        adapter = self.get_text(name)
+
+        preparer = self._text_preparers.get(name)
+
+        if preparer is not None:
+            return preparer(
+                target,
+                request,
+            )
+
+        if self._require_preflight:
+            raise ExecutionConfigurationError("Execution adapter has no preflight implementation.")
+
+        async def execute() -> TextGenerationResponse:
+            return await adapter.generate(
+                target,
+                request,
+            )
+
+        return execute
 
     def contains_text(
         self,

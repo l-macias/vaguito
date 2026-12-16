@@ -937,3 +937,161 @@ prioridad inmediata para el incremento 02.4.
 TD-053: pendiente calibracion real.
 
 TD-055 y TD-056 permanecen abiertos.
+
+## Seguimiento del incremento 02.4
+
+TD-039: implementado adaptador REST de Gemini.
+
+Pendiente validacion integral y habilitacion
+controlada mediante el gateway.
+
+TD-045: incorporada validacion estructural
+de respuestas Gemini.
+
+Pendiente tratamiento de nuevas modalidades
+y preservacion de consumo conocido ante
+respuestas semanticamente invalidas.
+
+TD-053: pendiente calibracion real.
+
+TD-054: incorporados modos de razonamiento
+configurables.
+
+Pendiente confirmar sus restricciones
+reales antes de ejecutar.
+
+## TD-057: Prevalidacion de adaptadores
+
+Prioridad: critica antes de inferencia real.
+
+La configuracion de ejecucion y las
+credenciales se validan actualmente
+dentro del adaptador.
+
+Una configuracion invalida puede detectarse
+despues de reservar y despachar.
+
+Incorporar prevalidacion local antes de
+la autorizacion economica definitiva.
+
+## TD-058: Ciclo de vida del cliente HTTP
+
+Prioridad: media.
+
+El adaptador utiliza un cliente HTTP
+por operacion.
+
+Evaluar reutilizacion de conexiones
+mediante un cliente asociado al lifespan.
+
+Medir rendimiento y consumo de recursos.
+
+## TD-059: Desglose persistente de tokens
+
+Prioridad: media.
+
+Se conserva el consumo total y los
+componentes basicos de entrada y salida.
+
+Pendiente persistencia de razonamiento,
+cache y otras categorias de consumo.
+
+## TD-060: Clasificacion economica de errores HTTP
+
+Prioridad: alta.
+
+Los errores posteriores al despacho
+se concilian como consumo desconocido.
+
+Evaluar evidencia fiable de rechazos
+sin consumo antes de permitir liberacion
+de reservas o grupos.
+
+## TD-061: Firmas y contexto del proveedor
+
+Prioridad: alta antes de conversacion avanzada.
+
+Los contratos actuales representan texto
+y roles genericos.
+
+Evaluar preservacion de firmas de razonamiento
+y otros metadatos requeridos por modelos Gemini.
+
+## TD-062: Sanitizacion de errores tipados
+
+Prioridad: alta.
+
+El gateway conserva errores ProviderError
+para permitir clasificacion posterior.
+
+Los adaptadores deben garantizar mensajes
+sin credenciales ni contenido sensible.
+
+Evaluar sanitizacion centralizada.
+
+## Seguimiento del incremento 02.4B
+
+TD-057: implementada prevalidacion local
+de adaptadores antes de reservar recursos.
+
+Pendiente validacion local.
+
+TD-050: incorporado Composition Root operativo
+con registro de preflight obligatorio.
+
+Los constructores de bajo nivel permanecen
+disponibles para pruebas y composicion interna.
+
+TD-039: incorporadas pruebas integrales
+del adaptador Gemini con el ledger economico.
+
+Pendiente primera ejecucion real autorizada.
+
+TD-053 y TD-054:
+prioridad inmediata antes del primer probe real.
+
+TD-058 a TD-062 permanecen abiertos.
+
+## TD-063: Rotacion coordinada de credenciales
+
+Prioridad: alta.
+
+Las operaciones preparadas conservan
+la credencial resuelta durante el preflight.
+
+Pendiente coordinar cambios de secretos
+con revisiones de credenciales y autorizaciones.
+
+## TD-064: Aislamiento de adaptadores
+
+Prioridad: alta antes de incorporar plugins
+o adaptadores de terceros.
+
+Los adaptadores son componentes internos
+de confianza.
+
+El gateway controla el flujo operativo,
+pero Python no constituye una frontera
+de aislamiento entre componentes.
+
+Evaluar mecanismos de aislamiento cuando
+se incorporen extensiones no confiables.
+
+## Cierre del incremento 02.4
+
+TD-057: resuelto para el adaptador Gemini.
+
+TD-039: adaptador REST integrado y validado
+mediante transporte simulado.
+
+TD-050: Composition Root operativo validado.
+
+TD-045: validacion estructural implementada.
+
+TD-053 y TD-054: prioridad inmediata
+para el incremento 02.5.
+
+TD-058 a TD-064 permanecen abiertos.
+
+Pendiente verificar comportamiento real
+del proveedor y calibrar el consumo.
