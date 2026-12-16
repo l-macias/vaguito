@@ -1328,3 +1328,17 @@ y [ADR-0021](adr/0021-turn-recovery.md).
 Pendientes de comprobación en destino quedan Windows, CI y la revisión
 de la base real. La primera prueba conversacional externa requiere
 autorización expresa, evidencia vigente, política gratuita y cuota acotada.
+
+## Etapa 03 — Memoria explícita entre conversaciones
+
+Se validó la conversación real de dos turnos en la etapa anterior (hito 0002).
+Esta entrega agrega memoria personal persistente con selección por turno.
+El usuario administra versiones desde la CLI y puede previsualizar la selección.
+La aplicación conserva el mensaje original y presupuesta los datos seleccionados
+antes del enrutamiento. La memoria empieza vacía.
+
+Validación en Linux con SQLite temporal, sin llamadas externas. La prueba
+entre conversaciones inspecciona la solicitud que recibió un adaptador local.
+Pendientes de validación en destino quedan Windows, CI, migración de la
+base real y una prueba autorizada con datos ficticios. Ver ADR-0022 y
+[guía de memoria](memory-cli.md).

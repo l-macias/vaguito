@@ -1728,3 +1728,20 @@ diseñar y probar coordinación distribuida que impida despachos tardíos.
 Otros clientes del gateway siguen requiriendo parada administrativa
 para la recuperación económica. Evaluar identidad del operador si
 se habilitan varios administradores.
+
+## TD-095 — Aislamiento y ciclo de vida de la memoria
+
+Prioridad alta antes de compartir una instalación o exponerla por red.
+
+La memoria actual pertenece al único operador de la base local.
+Para una instalación familiar se necesitan identidades verificadas, autorización
+por usuario y dispositivo, aislamiento de lecturas y escrituras y pruebas
+de acceso cruzado. Definir cifrado, retención, expiración, copias y tratamiento
+de datos que el asistente pueda repetir en su respuesta. El borrado de una
+fila no garantiza eliminación física ni revocación de solicitudes en curso.
+
+## TD-096 — Selección asistida de recuerdos
+
+Prioridad media. Evaluar sugerencias revisables, origen, relevancia y
+presupuesto por candidato. Mantener el consentimiento de escritura y envío.
+La selección actual por versión es deliberadamente manual. TD-093 sigue abierta.

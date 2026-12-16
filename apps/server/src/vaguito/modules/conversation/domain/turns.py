@@ -39,11 +39,15 @@ class TurnCommand:
     request_id: UUID
     conversation_id: UUID
     content: str = field(repr=False)
+    memory_versions: tuple[UUID, ...] = field(default=(), repr=False)
 
     def __post_init__(self) -> None:
         validate_id(self.request_id, "request id")
         validate_id(self.conversation_id, "conversation id")
         validate_content(self.content, "user content")
+        require_instance(self.memory_versions, tuple, "memory selection")
+        for version in self.memory_versions:
+            validate_id(version, "memory version")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

@@ -73,6 +73,9 @@ from vaguito.modules.conversation.infrastructure.turn_composition import build_c
 from vaguito.modules.conversation.infrastructure.turn_models import TurnResolutionRecord
 from vaguito.modules.conversation.infrastructure.turn_repository import SQLAlchemyTurnRepository
 from vaguito.modules.conversation.infrastructure.turn_settings import ConversationSettings
+from vaguito.modules.memory.application.service import MemoryService
+from vaguito.modules.memory.domain.entry import MemoryConflict
+from vaguito.modules.memory.infrastructure.repository import SQLAlchemyMemoryRepository
 
 NOW = datetime(2026, 12, 16, 12, tzinfo=UTC)
 
@@ -654,3 +657,56 @@ async def test_process_lock_and_cli_recovery(turn_database: Database) -> None:
     assert (await SQLAlchemyTurnRepository(db).get(turn.id)).status == TurnStatus.PENDING
     assert json.loads(await resolve_cli(0))["changed"] is True
     assert (await repo.get(old.id)) == current
+
+
+async def test_explicit_memory_across_conversations(
+    turn_database: Database, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    db = turn_database
+    service, adapter = await local_service(db, "success")
+    memory = MemoryService(SQLAlchemyMemoryRepository(db), clock=lambda: NOW)
+    included = await memory.remember("color", "verde")
+    await memory.remember("privado", "omitido")
+    a = await service.create()
+    b = await service.create(system_instruction="Respondé brevemente.")
+    for conversation in (a, b):
+        args = build_parser().parse_args(
+            ["send", str(conversation.id), "--memory", str(included.version)]
+        )
+        monkeypatch.setattr(sys, "stdin", StringIO("¿Cuál es mi color?\n"))
+        await execute(
+            args,
+            recovery=SQLAlchemyTurnRecovery(db),
+            conversations=SQLAlchemyConversationRepository(db, max_page_size=10),
+            service=service,
+        )
+        result = capsys.readouterr()
+        assert "verde" not in result.out + result.err
+        request = adapter.requests[-1]
+        assert request.system_instruction == conversation.system_instruction
+        assert len(request.messages) == 1
+        assert request.messages[0].role.value == "user"
+        assert '"color":"verde"' in request.messages[0].content
+        assert "omitido" not in request.messages[0].content
+        assert request.messages[0].content.endswith("¿Cuál es mi color?")
+    await service.submit(TurnCommand(conversation_id=b.id, request_id=uuid4(), content="otra"))
+    assert [m.content for m in adapter.requests[-1].messages] == [
+        "¿Cuál es mi color?",
+        "respuesta",
+        "otra",
+    ]
+    await memory.forget(included.version)
+    with pytest.raises(MemoryConflict):
+        await service.submit(
+            TurnCommand(
+                conversation_id=b.id,
+                request_id=uuid4(),
+                content="no enviar",
+                memory_versions=(included.version,),
+            )
+        )
+    assert len(adapter.requests) == 3
+    assert (
+        await SQLAlchemyConversationRepository(db, max_page_size=10).get(b.id)
+    ).message_count == 4
+    assert not await SQLAlchemyTurnRecovery(db).pending(10)

@@ -23,6 +23,8 @@ from vaguito.modules.conversation.infrastructure.turn_settings import (
     effective_context_limits,
     effective_output_limit,
 )
+from vaguito.modules.memory.application.service import MemoryService
+from vaguito.modules.memory.infrastructure.repository import SQLAlchemyMemoryRepository
 
 
 def build_conversation_service(
@@ -38,7 +40,11 @@ def build_conversation_service(
     return ConversationService(
         conversations=conversations,
         turns=SQLAlchemyTurnRepository(database),
-        context_builder=ContextBuilder(repository=conversations, limits=limits),
+        context_builder=ContextBuilder(
+            repository=conversations,
+            limits=limits,
+            memory=MemoryService(SQLAlchemyMemoryRepository(database), clock=clock),
+        ),
         generator=AIConversationGenerator(
             gateway, max_output_tokens=effective_output_limit(conversation_settings, token_settings)
         ),

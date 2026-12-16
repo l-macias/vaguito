@@ -63,11 +63,13 @@ class ConversationService:
             created_at=user.created_at,
             updated_at=user.created_at,
         )
+        # Resolve exact versions before claiming. A stale selection writes nothing.
+        prefix = await self._context_builder.resolve_prefix(command.memory_versions)
         await self._turns.begin(previous=previous, updated=current, user=user, turn=turn)
 
         # No external call can have happened at this point.
         try:
-            context = await self._context_builder.build(current)
+            context = await self._context_builder.build(current, user_prefix=prefix)
             if context.messages[-1] != user:
                 raise ConversationConflictError("Context does not end in the claimed message.")
         except Exception:
