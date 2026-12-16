@@ -17,6 +17,7 @@ from vaguito.modules.conversation.infrastructure.models import (
     ConversationMessageRecord,
     ConversationRecord,
 )
+from vaguito.modules.conversation.infrastructure.turn_models import ConversationTurnRecord
 
 __all__ = [
     "AICapabilityEvidence",
@@ -30,4 +31,5 @@ __all__ = [
     "AIUsageReservation",
     "ConversationMessageRecord",
     "ConversationRecord",
+    "ConversationTurnRecord",
 ]

@@ -2,7 +2,7 @@ from dataclasses import replace
 from typing import cast
 from uuid import UUID
 
-from sqlalchemy import and_, select, update
+from sqlalchemy import and_, exists, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
@@ -30,6 +30,7 @@ from vaguito.modules.conversation.infrastructure.models import (
     ConversationMessageRecord,
     ConversationRecord,
 )
+from vaguito.modules.conversation.infrastructure.turn_models import ConversationTurnRecord
 
 
 def _validate_creation(conversation: Conversation) -> None:
@@ -43,7 +44,7 @@ def _validate_creation(conversation: Conversation) -> None:
         raise ConversationValidationError("Only new empty conversations may be inserted.")
 
 
-def _validate_append(
+def validate_append(
     previous: Conversation, updated: Conversation, message: ConversationMessage
 ) -> None:
     require_instance(previous, Conversation, "previous conversation")
@@ -66,12 +67,22 @@ def _validate_append(
         raise ConversationValidationError("Invalid conversation transition.")
 
 
-async def _compare_and_update(
-    session: AsyncSession, previous: Conversation, updated: Conversation
+async def compare_and_update(
+    session: AsyncSession, previous: Conversation, updated: Conversation,
+    *, pending_turn_id: UUID | None = None,
 ) -> None:
+    pending = exists().where(
+        ConversationTurnRecord.conversation_id == ConversationRecord.id,
+        ConversationTurnRecord.status == "pending",
+    )
+    guard = (
+        ~pending if pending_turn_id is None
+        else pending.where(ConversationTurnRecord.id == pending_turn_id)
+    )
     statement = (
         update(ConversationRecord)
         .where(
+            guard,
             ConversationRecord.id == previous.id,
             ConversationRecord.revision == previous.revision,
             ConversationRecord.status == previous.status.value,
@@ -90,10 +101,10 @@ async def _compare_and_update(
     )
     result = await session.execute(statement)
     if result.scalar_one_or_none() is None:
-        exists = await session.get(ConversationRecord, previous.id)
-        if exists is None:
+        existing = await session.get(ConversationRecord, previous.id)
+        if existing is None:
             raise ConversationNotFoundError("Conversation does not exist.")
-        raise ConversationConflictError("Conversation state has changed.")
+        raise ConversationConflictError("Conversation state has changed or a turn is pending.")
 
 
 class SQLAlchemyConversationRepository:
@@ -126,10 +137,10 @@ class SQLAlchemyConversationRepository:
     async def append_message(
         self, *, previous: Conversation, updated: Conversation, message: ConversationMessage
     ) -> None:
-        _validate_append(previous, updated, message)
+        validate_append(previous, updated, message)
         try:
             async with self._database.session() as session, session.begin():
-                await _compare_and_update(session, previous, updated)
+                await compare_and_update(session, previous, updated)
                 session.add(message_to_record(message))
                 await session.flush()
         except IntegrityError:
@@ -141,7 +152,7 @@ class SQLAlchemyConversationRepository:
         if updated != previous.archive(now=updated.updated_at):
             raise ConversationValidationError("Invalid archive transition.")
         async with self._database.session() as session, session.begin():
-            await _compare_and_update(session, previous, updated)
+            await compare_and_update(session, previous, updated)
 
     async def read_messages(
         self,

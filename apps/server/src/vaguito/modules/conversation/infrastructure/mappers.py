@@ -8,7 +8,7 @@ from vaguito.modules.conversation.infrastructure.models import (
 )
 
 
-def _read_utc(value: datetime) -> datetime:
+def read_utc(value: datetime) -> datetime:
     # SQLite returns naive timestamps even with DateTime(timezone=True).
     if value.tzinfo is None:
         return value.replace(tzinfo=UTC)
@@ -34,8 +34,8 @@ def conversation_to_domain(record: ConversationRecord) -> Conversation:
         status=ConversationStatus(record.status),
         revision=record.revision,
         message_count=record.message_count,
-        created_at=_read_utc(record.created_at),
-        updated_at=_read_utc(record.updated_at),
+        created_at=read_utc(record.created_at),
+        updated_at=read_utc(record.updated_at),
     )
 
 
@@ -58,6 +58,6 @@ def message_to_domain(record: ConversationMessageRecord) -> ConversationMessage:
         sequence=record.sequence,
         role=ConversationRole(record.role),
         content=record.content,
-        created_at=_read_utc(record.created_at),
+        created_at=read_utc(record.created_at),
         execution_id=record.execution_id,
     )
