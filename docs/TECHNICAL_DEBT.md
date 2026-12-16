@@ -1515,3 +1515,59 @@ Comprobar query plans antes de introducir
 nuevas migraciones.
 
 No optimizar prematuramente.
+
+## Actualizacion TD-073
+
+Composicion completa del router implementada.
+
+Limite compartido entre descubrimiento,
+snapshots tecnicos y snapshots economicos.
+
+Prueba instrumental del flujo completo.
+
+Pendiente benchmarking con volumenes
+representativos y analisis de query plans.
+
+## Actualizacion TD-075
+
+RankingStrategy implementado.
+
+PriorityRankingStrategy disponible
+como estrategia inicial determinista.
+
+Ranking adaptativo permanece pendiente
+hasta disponer de metricas confiables.
+
+Las restricciones tecnicas y economicas
+no pueden ser compensadas mediante scoring.
+
+## TD-081: Routing candidate limit portability
+
+Prioridad: baja.
+
+RoutingSettings establece un limite
+operativo conservador de 256 candidatos.
+
+El limite considera la cantidad de
+parametros SQL de las consultas agrupadas.
+
+Evaluar mecanismos de batching o tablas
+temporales si el catalogo futuro requiere
+evaluaciones superiores a este limite.
+
+## TD-082: Ranking observation metadata
+
+Prioridad: media.
+
+RoutingDecision conserva el timestamp
+de finalizacion de la seleccion.
+
+Las observaciones tecnicas y economicas
+pueden corresponder a momentos diferentes.
+
+Evaluar timestamps individuales,
+duraciones y trazabilidad de snapshots
+para diagnostico avanzado.
+
+La decision no constituye una garantia
+de disponibilidad futura.

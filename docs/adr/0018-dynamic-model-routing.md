@@ -405,3 +405,64 @@ candidate evaluation.
 
 Final authorization remains transactional
 and belongs to the inference gateway.
+
+## Ranking and selection implementation
+
+DynamicModelRouter coordinates:
+
+- Candidate discovery.
+- Batched candidate eligibility.
+- Ranking strategy.
+- Routing decision construction.
+
+RankingStrategy is an injectable contract.
+
+PriorityRankingStrategy provides
+deterministic initial ordering:
+
+1. Ascending route priority.
+2. Ascending route UUID.
+
+Only eligible candidates may be ranked.
+
+Ranking cannot add, remove, duplicate
+or modify candidate assessments.
+
+Eligibility assessments must match
+the discovered candidate collection.
+
+RoutingDecision preserves all assessments.
+
+Eligible assessments appear in ranked order.
+
+Rejected assessments preserve their
+original discovery order.
+
+Empty discovery skips eligibility
+and ranking operations.
+
+No eligible candidates produces
+a decision without a selected route.
+
+Infrastructure failures are not
+converted into empty routing decisions.
+
+RoutingSettings centralizes the
+candidate limit.
+
+Default candidate limit: 100.
+Supported range: 1 to 256.
+
+The upper bound conservatively limits
+SQL parameter usage.
+
+Routing composition shares the configured
+limit across all routing repositories.
+
+Selection creates no reservations
+and performs no external execution.
+
+Routing decisions remain advisory.
+
+Final execution authorization belongs
+to the inference gateway.

@@ -1143,3 +1143,41 @@ Sin reservas economicas.
 
 Proximo incremento:
 02.6C - Ranking & Selection Engine.
+
+## Incremento 02.6C: Ranking & Selection Engine
+
+Estado: validado localmente.
+
+Componentes:
+
+- BatchedCandidateEligibilityEvaluator.
+- RankingStrategy.
+- PriorityRankingStrategy.
+- DynamicModelRouter.
+- RoutingSettings.
+- Routing composition.
+
+Caracteristicas:
+
+- Seleccion automatica determinista.
+- Prioridades administrativas.
+- Ranking reemplazable.
+- Evaluacion agrupada.
+- Preservacion de motivos de rechazo.
+- Validacion de contratos de ranking.
+- Configuracion centralizada.
+- Limites operativos de candidatos.
+- Pruebas de integracion del router.
+
+El router puede seleccionar modelos
+tecnica y economicamente elegibles.
+
+La seleccion no autoriza ejecuciones.
+
+Sin nuevas dependencias.
+Sin migraciones.
+Sin solicitudes externas.
+Sin reservas economicas.
+
+Proximo incremento:
+02.6D - Gateway Integration.
