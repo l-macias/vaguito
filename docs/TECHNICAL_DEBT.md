@@ -1658,3 +1658,23 @@ las composiciones routed y fallback.
 
 Mantener compatibilidad con las interfaces
 existentes.
+
+## TD-090: Conversation execution consistency
+
+Prioridad: alta.
+
+Garantizar consistencia entre ejecuciones
+economicas y persistencia de respuestas.
+
+Evitar duplicados ante interrupciones.
+
+Resolver durante Conversation Orchestration.
+
+## TD-091: Conversation content limits
+
+Prioridad: media.
+
+Definir limites configurables de contenido,
+contexto y almacenamiento.
+
+Resolver durante Context Window & Token Budget.

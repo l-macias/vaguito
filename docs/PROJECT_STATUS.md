@@ -1261,3 +1261,16 @@ Pendiente CI y Pull Request.
 
 Proximo incremento:
 02.8 - Conversation Engine.
+
+## Incremento 02.8A: Conversation Domain
+
+Estado: validado localmente.
+
+- Dominio conversacional independiente.
+- Entidades inmutables.
+- Control de revisiones.
+- Contratos de persistencia.
+- Validaciones de dominio.
+
+Proximo incremento:
+02.8B - Conversation Persistence.
