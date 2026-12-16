@@ -37,6 +37,7 @@ from vaguito.modules.ai.domain.inference import (
     TokenEstimator,
     build_usage_request,
 )
+from vaguito.modules.ai.domain.provider_errors import ProviderError
 
 
 def validate_execution_response(
@@ -207,7 +208,8 @@ class InferenceGateway:
             command.external_id,
         )
 
-        adapter = self._registry.get_text(
+        # Fail immediately if no adapter is registered.
+        self._registry.get_text(
             target.provider.adapter,
         )
 
@@ -227,6 +229,24 @@ class InferenceGateway:
             estimate,
         )
 
+        # Preparation is local and occurs before
+        # any economic reservation is created.
+        try:
+            prepared = self._registry.prepare_text(
+                target.provider.adapter,
+                target,
+                command.request,
+            )
+
+        except (
+            ExecutionConfigurationError,
+            ProviderError,
+        ):
+            raise
+
+        except Exception:
+            raise ExecutionConfigurationError("Text execution preparation failed.") from None
+
         execution = AuthorizedExecution(
             request_id=command.request_id,
             target=target,
@@ -236,8 +256,6 @@ class InferenceGateway:
             ),
         )
 
-        # Do not cancel an existing reservation when
-        # reserve_authorized rejects a duplicate request.
         reservation = await self._execution_repository.reserve_authorized(
             execution,
         )
@@ -258,17 +276,11 @@ class InferenceGateway:
             ExecutionAuthorizationError,
             ExecutionConfigurationError,
         ):
-            # A rejected authorization is not an external call.
-            # Cancellation is accepted only for RESERVED records.
-            # If the state is uncertain, recovery remains manual.
             await self._cancel_reservation(
                 execution.request_id,
             )
 
             raise
-
-        # Unknown database errors and interrupted commits
-        # must not be treated as confirmed dispatch rejection.
 
         self._validate_reservation(
             dispatched,
@@ -280,16 +292,16 @@ class InferenceGateway:
             async with asyncio.timeout(
                 self._timeout_seconds,
             ):
-                raw_response = await adapter.generate(
-                    target,
-                    command.request,
-                )
+                raw_response = await prepared()
 
             response = validate_execution_response(
                 raw_response,
             )
 
-        except TimeoutError:
+        except (
+            TimeoutError,
+            ExecutionTimeoutError,
+        ):
             await self._finalize_reservation(
                 execution.request_id,
                 None,
@@ -312,6 +324,14 @@ class InferenceGateway:
             )
 
             raise ExecutionResponseError("The execution response could not be validated.") from None
+
+        except ProviderError:
+            await self._finalize_reservation(
+                execution.request_id,
+                None,
+            )
+
+            raise
 
         except Exception:
             await self._finalize_reservation(

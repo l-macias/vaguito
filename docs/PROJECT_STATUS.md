@@ -636,3 +636,356 @@ Pendiente validacion integral mediante CI.
 
 Proximo incremento:
 02.3 - Token Estimation and Request Limits.
+
+## Incremento 02.3: Token Estimation and Request Limits
+
+Estado: en validacion.
+
+Punto de partida:
+357 pruebas automatizadas recolectadas.
+
+### Implementado
+
+- RequestLimits.
+- RequestValidator.
+- Validacion de contenido UTF-8.
+- Proteccion contra solicitudes excesivas.
+- Limites individuales y acumulados.
+- Limites de presupuesto solicitado.
+- EstimationProfile.
+- EstimationProfileRegistry.
+- Seleccion de perfiles especificos.
+- Perfiles generales explicitamente configurados.
+- ConservativeTokenEstimator.
+- TokenEstimationBreakdown.
+- Estimacion de overhead.
+- Margen de seguridad configurable.
+- Presupuesto adicional de salida.
+- Validacion de overflow.
+- Configuracion mediante variables de entorno.
+- Composition Root con estimador configurado.
+- Pruebas unitarias.
+- Pruebas de configuracion.
+- Pruebas de integracion economica.
+
+### Pendiente
+
+- Validacion local.
+- Calibracion mediante consumos reales.
+- Restricciones de razonamiento del proveedor.
+- Adaptador real de Gemini.
+- Confirmacion economica vigente.
+- Verificacion tecnica real de capacidades.
+
+No se realizaron migraciones.
+
+No se habilito inferencia externa.
+
+Proximo incremento:
+02.4 - Gemini Text Adapter.
+
+## Cierre del incremento 02.3
+
+Estado: validado localmente.
+
+- 402 pruebas automatizadas recolectadas.
+- 45 nuevas pruebas automatizadas.
+- Controles estaticos aprobados.
+- Pruebas unitarias y de integracion aprobadas.
+- Limites de solicitudes validados.
+- Validacion UTF-8 aprobada.
+- Estimacion conservadora validada.
+- Seleccion de perfiles validada.
+- Configuracion mediante variables de entorno validada.
+- Presupuesto adicional de salida validado.
+- Proteccion contra overflow validada.
+- Integracion con InferenceGateway validada.
+- Integracion economica persistente validada.
+- Rechazo de solicitudes sin perfil validado.
+
+No se incorporaron dependencias.
+No se realizaron migraciones.
+No se habilito inferencia externa.
+
+Pendiente validacion integral mediante CI.
+
+Proximo incremento:
+02.4 - Gemini Text Adapter.
+
+## Incremento 02.4: Gemini Text Adapter
+
+Estado: en validacion.
+
+Punto de partida:
+402 pruebas automatizadas recolectadas.
+
+### Implementado
+
+- Perfiles de ejecucion Gemini.
+- Configuracion explicita por modelo.
+- Configuracion de razonamiento.
+- Gemini Request Mapper.
+- Validacion de identificadores.
+- Gemini Response Mapper.
+- Esquemas Pydantic de respuesta.
+- Extraccion de consumo total.
+- Transporte asincronico HTTPX.
+- Autenticacion mediante encabezados.
+- Reintentos de transporte deshabilitados.
+- Redirecciones deshabilitadas.
+- Limite de respuesta acumulada.
+- Timeouts HTTP y de operacion.
+- Clasificacion de errores HTTP.
+- Propagacion de errores conocidos.
+- Registro condicionado de adaptadores.
+- Pruebas mediante MockTransport.
+
+### Pendiente
+
+- Validacion local.
+- Pruebas integrales de transporte y ledger.
+- Prevalidacion de configuracion antes del despacho.
+- Verificacion de parametros reales por modelo.
+- Confirmacion economica del proyecto Google.
+- Configuracion del primer perfil real.
+- Primer probe tecnico autorizado.
+- Persistencia de evidencias reales.
+
+No se realizaron llamadas externas.
+No se habilito inferencia real.
+No se realizaron migraciones.
+
+## Validacion inicial del incremento 02.4
+
+Estado: adaptador Gemini validado localmente.
+
+- Ruff y Pyright aprobados.
+- Configuracion de ejecucion validada.
+- Request Mapper validado.
+- Response Mapper validado.
+- Transporte HTTP simulado validado.
+- Resolucion de credenciales validada.
+- Manejo de errores y timeouts validado.
+- Ausencia de reintentos validada.
+- Extraccion de consumo validada.
+- Regresiones del Inference Gateway aprobadas.
+
+Pendiente completar prevalidacion de adaptadores
+e integracion con el usage ledger persistente.
+
+No se habilito inferencia externa.
+
+## Incremento 02.4B: Adapter Preflight and Integration
+
+Estado: en validacion.
+
+Punto de partida:
+490 pruebas automatizadas recolectadas.
+
+### Implementado
+
+- PreparedTextExecution.
+- TextExecutionPreparer.
+- Preflight configurable en ExecutionRegistry.
+- Registro operativo con preflight obligatorio.
+- Separacion de preparacion y transporte.
+- Validacion previa de perfiles Gemini.
+- Resolucion previa de credenciales.
+- Validacion del formato de credenciales.
+- Ejecuciones preparadas de un solo uso.
+- Integracion del preflight con InferenceGateway.
+- Composition Root operativo.
+- Pruebas unitarias de preparacion.
+- Pruebas integrales Gemini, HTTPX y SQLite.
+- Comprobacion del despacho antes del transporte.
+- Pruebas de duplicados concurrentes.
+- Pruebas de errores HTTP y conciliacion.
+- Pruebas de excesos de consumo.
+
+### Pendiente
+
+- Validacion local.
+- Confirmacion economica vigente.
+- Configuracion del primer modelo real.
+- Verificacion de restricciones de razonamiento.
+- CLI interna de verificaciones tecnicas.
+- Primera solicitud real autorizada.
+- Persistencia de evidencia tecnica real.
+
+No se realizaron migraciones.
+
+No se incorporaron dependencias.
+
+No se habilito inferencia externa.
+
+Proximo incremento:
+02.5 - Technical Capability Verification.
+
+## Cierre del incremento 02.4
+
+Estado: validado localmente.
+
+- 517 pruebas automatizadas recolectadas.
+- 115 nuevas pruebas desde el cierre de 02.3.
+- Ruff y Pyright aprobados.
+- Gemini Text Adapter validado.
+- Request Mapper y Response Mapper validados.
+- Transporte HTTP simulado validado.
+- Perfiles de ejecucion validados.
+- Preflight integrado y validado.
+- Preparacion local anterior a la reserva.
+- Resolucion unica de credenciales por preparacion.
+- Operaciones preparadas de un solo uso.
+- Composition Root operativo validado.
+- Integracion Gemini, Gateway y SQLite validada.
+- Despacho anterior al transporte comprobado.
+- Duplicados concurrentes correctamente rechazados.
+- Conciliacion de consumo validada.
+- Bloqueos preventivos validados.
+- Regresiones relacionadas aprobadas.
+
+No se incorporaron dependencias.
+No se realizaron migraciones.
+No se habilito inferencia externa.
+
+Pendiente validacion integral mediante CI.
+
+Proximo incremento:
+02.5 - Technical Capability Verification.
+
+## Incremento 02.5A: Technical Capability Verification
+
+Estado: en validacion.
+
+Punto de partida:
+517 pruebas automatizadas recolectadas.
+
+### Implementado
+
+- Contratos de verificaciones tecnicas.
+- Desafios de texto asociados a UUID.
+- Evaluacion de respuestas.
+- Validacion de consumo conciliado.
+- TechnicalVerificationService.
+- TechnicalEvidenceRepository.
+- Persistencia condicionada a revision.
+- Proteccion contra evidencias obsoletas.
+- Proteccion contra evidencias duplicadas.
+- Vinculacion con reservas economicas.
+- Vencimiento configurable de evidencias.
+- Auditoria de verificaciones.
+- Composition Root de verificaciones.
+- CLI administrativa de probes.
+- Pruebas unitarias y de integracion.
+
+### Pendiente
+
+- Validacion local.
+- Confirmacion economica del proyecto Google.
+- Verificacion de restricciones del modelo.
+- Configuracion de perfiles reales.
+- Primera solicitud externa autorizada.
+- Calibracion del estimador.
+- Primera evidencia tecnica real.
+
+No se incorporaron dependencias.
+No se realizaron migraciones.
+No se habilito inferencia externa.
+
+Proximo incremento:
+02.5B - Economic Confirmation and Model Configuration.
+
+## Cierre del incremento 02.5A
+
+Estado: validado localmente.
+
+- 553 pruebas automatizadas recolectadas.
+- 36 nuevas pruebas automatizadas.
+- Ruff y Pyright aprobados.
+- TechnicalVerificationService validado.
+- Desafios de texto asociados a UUID validados.
+- Evaluacion de respuestas validada.
+- Vinculacion con reservas economicas validada.
+- Persistencia transaccional de evidencias validada.
+- Proteccion contra evidencias duplicadas.
+- Proteccion contra evidencias obsoletas.
+- Revocaciones concurrentes preservadas.
+- Vencimiento de evidencias validado.
+- Rollback de escrituras incompatibles validado.
+- CLI administrativa validada.
+
+No se incorporaron dependencias.
+No se realizaron migraciones.
+No se habilito inferencia externa.
+
+Pendiente validacion integral mediante CI.
+
+Proximo incremento:
+02.5B - Economic Confirmation and Model Configuration.
+
+## Incremento 02.5B: Economic Confirmation
+
+Fecha: 2026-12-16.
+
+Google AI Studio:
+
+- Proyecto en Free Tier.
+- Facturacion sin configurar.
+- Gemini 3.5 Flash Lite disponible.
+
+Cuotas confirmadas:
+
+- RPM: 15.
+- TPM: 250000.
+- RPD: 500.
+
+Limites internos iniciales:
+
+- RPM: 2.
+- TPM: 5000.
+- RPD: 5.
+
+Autorizacion temporal:
+
+- Clasificacion: free_confirmed.
+- Technical probes only.
+- Inferencia ordinaria deshabilitada.
+
+Perfiles especificos de estimacion
+y ejecucion configurados.
+
+Pendiente resultado de la primera
+verificacion tecnica externa.
+
+## Cierre del incremento 02.5
+
+Estado: validado localmente y contra
+proveedor externo real.
+
+Fecha: 2026-12-16.
+
+- 553 pruebas automatizadas recolectadas.
+- Technical Verification Service validado.
+- Confirmacion economica del proveedor.
+- Perfiles especificos configurados.
+- Primera ejecucion externa exitosa.
+- Conciliacion economica verificada.
+- Primera evidencia tecnica persistida.
+- Capacidad TEXT verificada.
+- Capability Report comprobado.
+
+Modelo inicial:
+models/gemini-3.5-flash-lite.
+
+Tokens reservados: 1466.
+Tokens consumidos: 59.
+
+Hito registrado en:
+docs/milestones/0001-first-real-ai-execution.md
+
+Inferencia ordinaria permanece deshabilitada.
+
+Pendiente validacion integral mediante CI.
+
+Proximo incremento:
+02.6 - Dynamic Model Router.

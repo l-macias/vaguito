@@ -855,3 +855,389 @@ TD-044: siguiente prioridad.
 
 TD-045, TD-046, TD-047, TD-048, TD-049,
 TD-051 y TD-052 permanecen abiertos.
+
+## Seguimiento del incremento 02.3
+
+TD-044: implementados limites de solicitudes
+a nivel de dominio y aplicacion.
+
+Pendientes limites HTTP y proteccion previa
+a la construccion de contratos de dominio.
+
+TD-039: incorporado estimador local configurable.
+
+Pendientes adaptadores externos reales
+y calibracion de perfiles.
+
+TD-045: resolver durante la implementacion
+del adaptador real de Gemini.
+
+## TD-053: Calibracion de estimaciones
+
+Prioridad: alta.
+
+La heuristica basada en bytes UTF-8 no garantiza
+un limite superior para todos los modelos.
+
+Comparar estimaciones y consumo real.
+
+Evaluar categorias adicionales de tokens.
+
+Calibrar perfiles por proveedor y modelo.
+
+Mantener bloqueos preventivos ante excesos
+o consumos desconocidos.
+
+## TD-054: Control del presupuesto de razonamiento
+
+Prioridad: critica antes de inferencia real.
+
+La reserva adicional contempla posibles tokens
+de razonamiento, pero no limita su generacion.
+
+Verificar las restricciones disponibles
+para cada modelo y adaptador.
+
+No habilitar operaciones sin una politica
+conservadora de presupuesto y ejecucion.
+
+## TD-055: Administracion de perfiles de estimacion
+
+Prioridad: media.
+
+Los perfiles se configuran localmente
+mediante variables de entorno.
+
+Pendientes persistencia, versionado,
+auditoria y administracion desde el dashboard.
+
+## TD-056: Limites de transporte
+
+Prioridad: alta antes de exponer inferencia
+mediante FastAPI o WebSocket.
+
+Aplicar limites de tamano antes de deserializar.
+
+Controlar concurrencia y recursos de procesamiento.
+
+Los limites de dominio no sustituyen
+la proteccion de transporte.
+
+## Cierre del incremento 02.3
+
+TD-044: limites de solicitudes implementados
+y validados a nivel de aplicacion.
+
+TD-039: estimador configurable integrado
+y validado.
+
+TD-045 y TD-054:
+prioridad inmediata para el incremento 02.4.
+
+TD-053: pendiente calibracion real.
+
+TD-055 y TD-056 permanecen abiertos.
+
+## Seguimiento del incremento 02.4
+
+TD-039: implementado adaptador REST de Gemini.
+
+Pendiente validacion integral y habilitacion
+controlada mediante el gateway.
+
+TD-045: incorporada validacion estructural
+de respuestas Gemini.
+
+Pendiente tratamiento de nuevas modalidades
+y preservacion de consumo conocido ante
+respuestas semanticamente invalidas.
+
+TD-053: pendiente calibracion real.
+
+TD-054: incorporados modos de razonamiento
+configurables.
+
+Pendiente confirmar sus restricciones
+reales antes de ejecutar.
+
+## TD-057: Prevalidacion de adaptadores
+
+Prioridad: critica antes de inferencia real.
+
+La configuracion de ejecucion y las
+credenciales se validan actualmente
+dentro del adaptador.
+
+Una configuracion invalida puede detectarse
+despues de reservar y despachar.
+
+Incorporar prevalidacion local antes de
+la autorizacion economica definitiva.
+
+## TD-058: Ciclo de vida del cliente HTTP
+
+Prioridad: media.
+
+El adaptador utiliza un cliente HTTP
+por operacion.
+
+Evaluar reutilizacion de conexiones
+mediante un cliente asociado al lifespan.
+
+Medir rendimiento y consumo de recursos.
+
+## TD-059: Desglose persistente de tokens
+
+Prioridad: media.
+
+Se conserva el consumo total y los
+componentes basicos de entrada y salida.
+
+Pendiente persistencia de razonamiento,
+cache y otras categorias de consumo.
+
+## TD-060: Clasificacion economica de errores HTTP
+
+Prioridad: alta.
+
+Los errores posteriores al despacho
+se concilian como consumo desconocido.
+
+Evaluar evidencia fiable de rechazos
+sin consumo antes de permitir liberacion
+de reservas o grupos.
+
+## TD-061: Firmas y contexto del proveedor
+
+Prioridad: alta antes de conversacion avanzada.
+
+Los contratos actuales representan texto
+y roles genericos.
+
+Evaluar preservacion de firmas de razonamiento
+y otros metadatos requeridos por modelos Gemini.
+
+## TD-062: Sanitizacion de errores tipados
+
+Prioridad: alta.
+
+El gateway conserva errores ProviderError
+para permitir clasificacion posterior.
+
+Los adaptadores deben garantizar mensajes
+sin credenciales ni contenido sensible.
+
+Evaluar sanitizacion centralizada.
+
+## Seguimiento del incremento 02.4B
+
+TD-057: implementada prevalidacion local
+de adaptadores antes de reservar recursos.
+
+Pendiente validacion local.
+
+TD-050: incorporado Composition Root operativo
+con registro de preflight obligatorio.
+
+Los constructores de bajo nivel permanecen
+disponibles para pruebas y composicion interna.
+
+TD-039: incorporadas pruebas integrales
+del adaptador Gemini con el ledger economico.
+
+Pendiente primera ejecucion real autorizada.
+
+TD-053 y TD-054:
+prioridad inmediata antes del primer probe real.
+
+TD-058 a TD-062 permanecen abiertos.
+
+## TD-063: Rotacion coordinada de credenciales
+
+Prioridad: alta.
+
+Las operaciones preparadas conservan
+la credencial resuelta durante el preflight.
+
+Pendiente coordinar cambios de secretos
+con revisiones de credenciales y autorizaciones.
+
+## TD-064: Aislamiento de adaptadores
+
+Prioridad: alta antes de incorporar plugins
+o adaptadores de terceros.
+
+Los adaptadores son componentes internos
+de confianza.
+
+El gateway controla el flujo operativo,
+pero Python no constituye una frontera
+de aislamiento entre componentes.
+
+Evaluar mecanismos de aislamiento cuando
+se incorporen extensiones no confiables.
+
+## Cierre del incremento 02.4
+
+TD-057: resuelto para el adaptador Gemini.
+
+TD-039: adaptador REST integrado y validado
+mediante transporte simulado.
+
+TD-050: Composition Root operativo validado.
+
+TD-045: validacion estructural implementada.
+
+TD-053 y TD-054: prioridad inmediata
+para el incremento 02.5.
+
+TD-058 a TD-064 permanecen abiertos.
+
+Pendiente verificar comportamiento real
+del proveedor y calibrar el consumo.
+
+## Seguimiento del incremento 02.5A
+
+TD-014: incorporado servicio de verificaciones
+tecnicas para capacidad TEXT.
+
+Pendiente primera verificacion externa.
+
+TD-030: implementada persistencia automatizada
+de evidencia tecnica.
+
+Pendiente validacion local y real.
+
+TD-034: vencimiento configurable de evidencias.
+
+Pendiente politica de renovacion automatica.
+
+TD-053 y TD-054:
+prioridad inmediata para 02.5B.
+
+## TD-065: Persistencia de resultados de probes
+
+Prioridad: media.
+
+Las evidencias positivas referencian una
+reserva economica persistente.
+
+Los resultados semanticos completos
+no se almacenan actualmente.
+
+Evaluar persistencia estructurada de resultados,
+versiones de pruebas y causas de rechazo.
+
+## TD-066: Recuperacion de evidencias tecnicas
+
+Prioridad: alta.
+
+La ejecucion economica y el registro
+de evidencia son transacciones independientes.
+
+Un fallo posterior a la conciliacion
+puede impedir el registro de evidencia.
+
+No repetir automaticamente la inferencia.
+
+Evaluar persistencia de resultados intermedios
+y recuperacion idempotente de evidencias.
+
+## TD-067: Estrategias de verificacion
+
+Prioridad: media.
+
+La primera estrategia verifica capacidad TEXT
+mediante un desafio de coincidencia exacta.
+
+Incorporar estrategias independientes para
+vision, audio, embeddings, structured output
+y tool calling.
+
+## TD-068: Renovacion de capacidades
+
+Prioridad: media.
+
+Las evidencias tienen vencimiento explicito.
+
+Pendiente programacion de nuevas verificaciones
+segun vigencia, disponibilidad y presupuesto.
+
+No renovar capacidades revocadas
+sin autorizacion correspondiente.
+
+## TD-069: Vigencia de perfiles de ejecucion
+
+Prioridad: alta.
+
+Las evidencias actuales se vinculan al modelo
+y a la reserva economica.
+
+Pendiente vincularlas a una huella persistente
+de configuracion de ejecucion, estimacion
+y revision de credenciales.
+
+Evaluar invalidacion de evidencias
+ante cambios incompatibles de configuracion.
+
+## Cierre del incremento 02.5A
+
+TD-014: servicio de verificacion tecnica
+implementado y validado para capacidad TEXT.
+
+TD-030: persistencia automatizada de evidencias
+validada mediante ejecuciones simuladas.
+
+TD-034: vencimiento de evidencias validado.
+
+TD-053 y TD-054:
+prioridad inmediata para 02.5B.
+
+TD-065 a TD-069 permanecen abiertos.
+
+Pendiente primera verificacion real
+contra un proveedor externo.
+
+## TD-070: Unificacion de interfaces CLI
+
+Prioridad: baja.
+
+Las CLI administrativas existentes se encuentran
+en vaguito/cli.
+
+La CLI de verificaciones tecnicas se encuentra
+en vaguito/modules/ai/cli.
+
+Evaluar una estructura uniforme para los puntos
+de entrada administrativos.
+
+Mantener compatibilidad con comandos existentes.
+
+No modificar durante la primera verificacion real.
+
+## Cierre del incremento 02.5
+
+TD-014: primera verificacion tecnica real
+completada para capacidad TEXT.
+
+TD-030: persistencia automatizada de
+evidencia real validada.
+
+TD-039: adaptador Gemini validado mediante
+ejecucion externa real.
+
+TD-053: primera muestra de calibracion.
+
+Reserva: 1466 tokens.
+Consumo real: 59 tokens.
+
+Pendiente ampliar muestras antes de
+modificar perfiles de estimacion.
+
+TD-054: configuracion MINIMAL aceptada
+por Gemini 3.5 Flash Lite en prueba real.
+
+No constituye garantia absoluta de
+consumo maximo de razonamiento.
+
+TD-065 a TD-070 permanecen abiertos.
