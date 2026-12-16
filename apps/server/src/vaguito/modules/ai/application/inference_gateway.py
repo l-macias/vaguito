@@ -5,6 +5,10 @@ from uuid import UUID
 from vaguito.modules.ai.application.execution_registry import (
     ExecutionRegistry,
 )
+from vaguito.modules.ai.application.execution_validation import (
+    prepare_text_execution,
+    validate_execution_estimate,
+)
 from vaguito.modules.ai.domain.authorized_execution import (
     AuthorizedExecution,
     AuthorizedExecutionRepository,
@@ -128,17 +132,7 @@ class InferenceGateway:
         request: TextGenerationRequest,
         estimate: TokenEstimate,
     ) -> None:
-        if estimate.output_tokens < request.max_output_tokens:
-            raise ExecutionConfigurationError("Token estimate does not cover the output budget.")
-
-        input_limit = target.model.input_token_limit
-        output_limit = target.model.output_token_limit
-
-        if input_limit is not None and estimate.input_tokens > input_limit:
-            raise ExecutionAuthorizationError("Estimated input exceeds the model token limit.")
-
-        if output_limit is not None and request.max_output_tokens > output_limit:
-            raise ExecutionAuthorizationError("Requested output exceeds the model token limit.")
+        validate_execution_estimate(target, request, estimate)
 
     def _validate_reservation(
         self,
@@ -231,21 +225,11 @@ class InferenceGateway:
 
         # Preparation is local and occurs before
         # any economic reservation is created.
-        try:
-            prepared = self._registry.prepare_text(
-                target.provider.adapter,
-                target,
-                command.request,
-            )
-
-        except (
-            ExecutionConfigurationError,
-            ProviderError,
-        ):
-            raise
-
-        except Exception:
-            raise ExecutionConfigurationError("Text execution preparation failed.") from None
+        prepared = prepare_text_execution(
+            self._registry,
+            target,
+            command.request,
+        )
 
         execution = AuthorizedExecution(
             request_id=command.request_id,

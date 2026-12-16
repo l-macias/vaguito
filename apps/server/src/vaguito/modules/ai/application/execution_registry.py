@@ -110,6 +110,10 @@ class ExecutionRegistry:
     ) -> bool:
         return name in self._text_adapters
 
+    def has_text_preflight(self, name: str) -> bool:
+        """Return whether an explicit local preparer is registered."""
+        return name in self._text_preparers
+
     def list_text_adapters(self) -> tuple[str, ...]:
         return tuple(
             sorted(self._text_adapters),

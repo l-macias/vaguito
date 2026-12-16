@@ -30,6 +30,8 @@ class RoutingRejectionReason(StrEnum):
     OPERATION_UNSUPPORTED = "operation_unsupported"
     ADAPTER_UNAVAILABLE = "adapter_unavailable"
     EXECUTION_PROFILE_UNAVAILABLE = "execution_profile_unavailable"
+    EXECUTION_CONFIGURATION_INVALID = "execution_configuration_invalid"
+    PREFLIGHT_UNAVAILABLE = "preflight_unavailable"
     ESTIMATION_PROFILE_UNAVAILABLE = "estimation_profile_unavailable"
 
     REQUEST_LIMIT_EXCEEDED = "request_limit_exceeded"

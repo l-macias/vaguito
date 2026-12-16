@@ -274,3 +274,71 @@ reflect route priority or enabled-state changes.
 
 Route consistency requires independent
 validation during eligibility and execution.
+
+## Technical eligibility implementation
+
+Technical eligibility is evaluated separately
+from economic eligibility.
+
+Introduced contracts:
+
+- RoutingSnapshot.
+- TechnicalAssessment.
+- RoutingSnapshotReader.
+- TechnicalEligibilityEvaluator.
+
+TechnicalAssessment does not represent
+complete execution eligibility.
+
+Snapshot loading uses a bounded joined query
+for all requested candidates.
+
+The query retrieves the latest evidence
+per model and capability.
+
+Catalog and evidence are read within
+a single SQL statement.
+
+Candidate identity is revalidated against:
+
+- Route identifier.
+- Route purpose.
+- Route model.
+- Route priority.
+- Provider identifier.
+- Provider slug.
+- External model identifier.
+- Catalog revision.
+
+Disabled routes, providers and models
+are rejected explicitly.
+
+Capability evaluation reuses
+build_capability_report.
+
+Operator attestations do not constitute
+verified technical capabilities.
+
+Text operation support is required.
+
+Explicit adapter preflight is required.
+
+Token estimate validation is shared
+with the inference gateway.
+
+Local preparation errors are sanitized.
+
+Prepared execution callbacks are never
+invoked during routing.
+
+No economic reservations are created.
+
+No external inference is performed.
+
+Additional capability requirements
+do not imply non-text execution support.
+
+Snapshot observations remain advisory.
+
+The inference gateway remains responsible
+for final transactional authorization.

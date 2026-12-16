@@ -1061,3 +1061,44 @@ Sin migraciones.
 
 Proximo incremento:
 02.6B.2 - Technical Eligibility.
+
+## Incremento 02.6B.2: Technical Eligibility
+
+Estado: validado localmente.
+
+Componentes:
+
+- RoutingSnapshot.
+- TechnicalAssessment.
+- RoutingSnapshotReader.
+- TechnicalEligibilityEvaluator.
+- TechnicalEligibilityService.
+- SQLAlchemyRoutingSnapshotRepository.
+- Shared execution validation.
+
+Caracteristicas:
+
+- Lectura agrupada de candidatos.
+- Evidencia tecnica mas reciente.
+- Deteccion de cambios de catalogo.
+- Validacion independiente de rutas.
+- Comprobacion de capacidades vigentes.
+- Validacion de operaciones soportadas.
+- Comprobacion de adaptadores.
+- Preflight local obligatorio.
+- Validacion compartida de tokens.
+- Motivos de rechazo estructurados.
+
+Evaluacion tecnica independiente
+de la autorizacion economica.
+
+Inference Gateway conserva sus
+controles transaccionales.
+
+Sin nuevas dependencias.
+Sin migraciones.
+Sin solicitudes externas.
+Sin reservas economicas.
+
+Proximo incremento:
+02.6B.3 - Economic Eligibility.
