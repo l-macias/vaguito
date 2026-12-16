@@ -1372,3 +1372,69 @@ Desbordamiento explicito sin truncamiento.
 
 Pendiente evaluacion agrupada de elegibilidad
 y medicion del numero total de consultas.
+
+## Actualizacion TD-072
+
+Implementada revalidacion de identidad
+durante la elegibilidad tecnica.
+
+Snapshot agrupado de rutas, modelos,
+proveedores y evidencia reciente.
+
+Cambios de prioridad detectados
+independientemente de catalog_revision.
+
+Pendiente revalidacion definitiva
+durante la integracion con el gateway.
+
+## Actualizacion TD-073
+
+Lectura agrupada de snapshots implementada.
+
+Consulta limitada por cantidad de candidatos.
+
+No se recupera el historial completo
+de evidencia tecnica.
+
+Prueba instrumental del numero de consultas.
+
+Pendiente lectura economica agrupada.
+
+## TD-076: Typed preflight rejection reasons
+
+Prioridad: media.
+
+Los errores especificos de preparacion
+pueden compartir ExecutionConfigurationError.
+
+Introducir categorias tipadas para:
+
+- Perfil inexistente.
+- Credencial no disponible.
+- Configuracion de generacion incompatible.
+- Configuracion del adaptador invalida.
+
+No interpretar mensajes de excepciones
+para determinar motivos de rechazo.
+
+## TD-077: Routing preflight overhead
+
+Prioridad: media.
+
+La elegibilidad tecnica puede construir
+un callback de ejecucion por candidato.
+
+El callback nunca se ejecuta.
+
+La preparacion se repite posteriormente
+en el inference gateway.
+
+Evaluar una interfaz de validacion local
+sin retencion innecesaria de credenciales
+ni construccion repetida de payloads.
+
+Preservar las garantias del preflight
+antes de cualquier reserva economica.
+
+Los preparadores registrados deben
+respetar el contrato de operacion local.
