@@ -1261,3 +1261,70 @@ Pendiente CI y Pull Request.
 
 Proximo incremento:
 02.8 - Conversation Engine.
+
+## Incremento 02.8A: Conversation Domain
+
+Estado: validado localmente.
+
+- Dominio conversacional independiente.
+- Entidades inmutables.
+- Control de revisiones.
+- Contratos de persistencia.
+- Validaciones de dominio.
+
+Proximo incremento:
+02.8B - Conversation Persistence.
+
+## Incremento 02.8B.1: Conversation Persistence Schema
+
+Estado: validado localmente.
+
+- Modelos SQLAlchemy.
+- Migracion 9a3c8d2e71b4.
+- Restricciones de integridad.
+- Mappers y normalizacion UTC.
+
+Proximo incremento:
+02.8B.2 - Conversation Repositories.
+
+## Incremento 02.8B.2: Conversation Repositories
+
+Estado: validado localmente.
+
+- Persistencia transaccional.
+- Control de concurrencia optimista.
+- Paginacion consistente.
+- Proteccion contra duplicados.
+- Archivado de conversaciones.
+
+Incremento 02.8B completo.
+
+Proximo incremento:
+02.8C - Context Window & Token Budget.
+
+## Incremento 02.8C.1: Context Window Selection
+
+Estado: validado localmente.
+
+- Seleccion de historial acotado.
+- Limites configurables de contenido.
+- Preservacion de turnos completos.
+- Lectura consistente por revision.
+
+Proximo incremento:
+02.8C.2 - Token Budget Integration.
+
+## 02.8C–D y continuación por texto
+
+El snapshot f7ae128 incluye contexto integrado con estimación, fallback
+gobernado y turnos durables (2f8c6d4e91a3). Se conserva el UUID de ejecución.
+
+La continuación incorpora CLI, exclusión local de ejecutores y cierre
+administrativo auditable (78d251e46bf0). Validación selectiva offline
+sobre SQLite temporal en Linux con dos mensajes, cancelación, carreras,
+rollback y migraciones. Ver [guía de operación](conversation-cli.md)
+y [ADR-0021](adr/0021-turn-recovery.md).
+
+Pendientes de comprobación en destino quedan Windows, CI y la revisión
+de la base real. La primera prueba conversacional externa requiere
+autorización expresa, evidencia vigente, política gratuita y cuota acotada.

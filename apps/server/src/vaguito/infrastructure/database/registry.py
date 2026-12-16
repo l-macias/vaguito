@@ -13,6 +13,14 @@ from vaguito.modules.ai.infrastructure.models.economics import (
     AIQuotaGroup,
     AIUsageReservation,
 )
+from vaguito.modules.conversation.infrastructure.models import (
+    ConversationMessageRecord,
+    ConversationRecord,
+)
+from vaguito.modules.conversation.infrastructure.turn_models import (
+    ConversationTurnRecord,
+    TurnResolutionRecord,
+)
 
 __all__ = [
     "AICapabilityEvidence",
@@ -24,4 +32,8 @@ __all__ = [
     "AIQuotaGroup",
     "AIRoute",
     "AIUsageReservation",
+    "ConversationMessageRecord",
+    "ConversationRecord",
+    "ConversationTurnRecord",
+    "TurnResolutionRecord",
 ]

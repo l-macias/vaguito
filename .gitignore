@@ -48,3 +48,4 @@ Desktop.ini
 
 # Allow public secrets template
 !.env.secrets.example
+*.turn-lock

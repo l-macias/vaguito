@@ -1658,3 +1658,73 @@ las composiciones routed y fallback.
 
 Mantener compatibilidad con las interfaces
 existentes.
+
+## TD-090: Conversation execution consistency
+
+Prioridad: alta.
+
+Garantizar consistencia entre ejecuciones
+economicas y persistencia de respuestas.
+
+Evitar duplicados ante interrupciones.
+
+Resolver durante Conversation Orchestration.
+
+## TD-091: Conversation content limits
+
+Prioridad: media.
+
+Definir limites configurables de contenido,
+contexto y almacenamiento.
+
+Resolver durante Context Window & Token Budget.
+
+## Actualizacion TD-090
+
+El esquema impide duplicar identificadores
+de ejecucion en mensajes del asistente.
+
+Pendiente verificar la ejecucion finalizada
+y garantizar consistencia durante la orquestacion.
+
+## TD-092: Conversation storage portability
+
+Prioridad: baja.
+
+Validar concurrencia, aislamiento transaccional
+y rendimiento sobre PostgreSQL antes de
+habilitar motores alternativos.
+
+SQLite permanece como motor principal.
+
+## Actualizacion TD-091
+
+Limites de contexto implementados.
+
+Pendiente integracion con configuracion operativa,
+estimacion de tokens y limites de almacenamiento.
+
+## TD-093: Historical context compression
+
+Prioridad: baja.
+
+Evaluar resumen y recuperacion de historial omitido
+durante la etapa 03 - Memory & Intelligence.
+
+## Actualización TD-090 y TD-091
+
+La orquestación contrasta la respuesta con el ledger antes del append.
+La recuperación registra la pérdida de respuesta sin reconstruirla.
+El contexto usa los mínimos efectivos y la estimación por candidato.
+Quedan abiertos el presupuesto adaptativo y los límites de retención
+del historial en disco.
+
+## TD-094 — Coordinación de ejecutores fuera de SQLite local
+
+La exclusión entre procesos cubre turnos de ConversationService y
+sus dos recuperaciones bajo las condiciones de ADR-0021. Verificar el
+bloqueo en Windows. Antes de usar varias máquinas o bases remotas,
+diseñar y probar coordinación distribuida que impida despachos tardíos.
+Otros clientes del gateway siguen requiriendo parada administrativa
+para la recuperación económica. Evaluar identidad del operador si
+se habilitan varios administradores.
