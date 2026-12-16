@@ -1245,3 +1245,19 @@ Estado: validado localmente.
 
 Proximo incremento:
 02.7C - Fallback Integration.
+
+## Incremento 02.7C: Fallback Integration
+
+Estado: validado localmente.
+
+- Composicion operativa de fallback.
+- Limite configurable de intentos.
+- Pruebas end-to-end.
+- Proteccion economica transaccional.
+
+Incremento 02.7 completo.
+
+Pendiente CI y Pull Request.
+
+Proximo incremento:
+02.8 - Conversation Engine.

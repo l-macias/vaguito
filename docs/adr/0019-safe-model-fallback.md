@@ -73,3 +73,19 @@ Initial routing decision and attempt history
 are preserved.
 
 Operational composition remains pending.
+
+## Operational fallback integration
+
+Fallback composition integrates the router,
+observed execution gateway and fallback policy.
+
+VAGUITO_AI_FALLBACK_MAX_ATTEMPTS controls
+the total attempt limit.
+
+Default: 3.
+Supported range: 1 to 256.
+
+Existing gateway factories remain compatible.
+
+Integration tests verify ledger consistency,
+safe recovery and terminal failure handling.

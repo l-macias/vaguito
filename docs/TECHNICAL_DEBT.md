@@ -1644,3 +1644,17 @@ Prioridad: baja.
 
 Unificar validacion de resultados entre
 RoutedInferenceGateway y FallbackEngine.
+
+## Actualizacion TD-084 y TD-085
+
+Fallback integrado con composicion operativa.
+
+## TD-089: Shared gateway composition
+
+Prioridad: baja.
+
+Unificar construccion de dependencias entre
+las composiciones routed y fallback.
+
+Mantener compatibilidad con las interfaces
+existentes.
