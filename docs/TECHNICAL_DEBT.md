@@ -1598,3 +1598,27 @@ Evitar ejecuciones duplicadas y reintentos
 ante resultados economicos inciertos.
 
 Implementar durante 02.7.
+
+## TD-085: Fallback execution phase reporting
+
+Prioridad: alta.
+
+El gateway debe comunicar fases de fallo
+confirmadas, sin inferirlas del tipo de error.
+
+Resolver durante 02.7B.
+
+## TD-086: Persistent logical execution identity
+
+Prioridad: media.
+
+Fallback posterior a una reserva cancelada
+requiere proteccion persistente contra
+ejecuciones logicas duplicadas.
+
+## TD-087: Economic denial classification
+
+Prioridad: media.
+
+Diferenciar rechazos economicos locales
+de fallos globales de coordinacion.

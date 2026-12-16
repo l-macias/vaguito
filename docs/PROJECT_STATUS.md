@@ -1212,3 +1212,13 @@ Pendiente CI y Pull Request.
 
 Proximo incremento:
 02.7 - Model Fallback.
+
+## Incremento 02.7A: Fallback Domain
+
+Estado: validado localmente.
+
+Contratos, limites de intentos y clasificacion
+conservadora de errores implementados.
+
+Proximo incremento:
+02.7B - Fallback Engine.
