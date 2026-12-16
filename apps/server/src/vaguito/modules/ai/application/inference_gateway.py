@@ -5,6 +5,10 @@ from uuid import UUID
 from vaguito.modules.ai.application.execution_registry import (
     ExecutionRegistry,
 )
+from vaguito.modules.ai.application.execution_validation import (
+    prepare_text_execution,
+    validate_execution_estimate,
+)
 from vaguito.modules.ai.domain.authorized_execution import (
     AuthorizedExecution,
     AuthorizedExecutionRepository,
@@ -38,6 +42,8 @@ from vaguito.modules.ai.domain.inference import (
     build_usage_request,
 )
 from vaguito.modules.ai.domain.provider_errors import ProviderError
+from vaguito.modules.ai.domain.routing import CandidateAssessment, RoutingRequest
+from vaguito.modules.ai.domain.routing_authorization import RoutingAuthorization
 
 
 def validate_execution_response(
@@ -77,6 +83,25 @@ class InferenceGateway:
         return await self._execute(
             command,
             ExecutionMode.INFERENCE,
+        )
+
+    async def generate_selected_text(
+        self,
+        *,
+        request_id: UUID,
+        request: RoutingRequest,
+        assessment: CandidateAssessment,
+    ) -> TextExecutionResult:
+        routing = RoutingAuthorization.from_assessment(request, assessment)
+        return await self._execute(
+            TextExecutionCommand(
+                request_id=request_id,
+                provider_slug=routing.candidate.provider_slug,
+                external_id=routing.candidate.external_id,
+                request=request.request,
+            ),
+            ExecutionMode.INFERENCE,
+            routing=routing,
         )
 
     async def probe_text(
@@ -128,17 +153,7 @@ class InferenceGateway:
         request: TextGenerationRequest,
         estimate: TokenEstimate,
     ) -> None:
-        if estimate.output_tokens < request.max_output_tokens:
-            raise ExecutionConfigurationError("Token estimate does not cover the output budget.")
-
-        input_limit = target.model.input_token_limit
-        output_limit = target.model.output_token_limit
-
-        if input_limit is not None and estimate.input_tokens > input_limit:
-            raise ExecutionAuthorizationError("Estimated input exceeds the model token limit.")
-
-        if output_limit is not None and request.max_output_tokens > output_limit:
-            raise ExecutionAuthorizationError("Requested output exceeds the model token limit.")
+        validate_execution_estimate(target, request, estimate)
 
     def _validate_reservation(
         self,
@@ -202,11 +217,18 @@ class InferenceGateway:
         self,
         command: TextExecutionCommand,
         mode: ExecutionMode,
+        *,
+        routing: RoutingAuthorization | None = None,
     ) -> TextExecutionResult:
         target = await self._targets.resolve(
             command.provider_slug,
             command.external_id,
         )
+
+        if routing is not None:
+            routing.validate_target(target)
+            if not self._registry.has_text_preflight(target.provider.adapter):
+                raise ExecutionConfigurationError("Routed execution requires explicit preflight.")
 
         # Fail immediately if no adapter is registered.
         self._registry.get_text(
@@ -229,27 +251,21 @@ class InferenceGateway:
             estimate,
         )
 
+        if routing is not None:
+            routing.validate_estimate(estimate)
+
         # Preparation is local and occurs before
         # any economic reservation is created.
-        try:
-            prepared = self._registry.prepare_text(
-                target.provider.adapter,
-                target,
-                command.request,
-            )
-
-        except (
-            ExecutionConfigurationError,
-            ProviderError,
-        ):
-            raise
-
-        except Exception:
-            raise ExecutionConfigurationError("Text execution preparation failed.") from None
+        prepared = prepare_text_execution(
+            self._registry,
+            target,
+            command.request,
+        )
 
         execution = AuthorizedExecution(
             request_id=command.request_id,
             target=target,
+            routing=routing,
             usage=build_usage_request(
                 estimate,
                 mode,

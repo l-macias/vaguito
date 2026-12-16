@@ -989,3 +989,226 @@ Pendiente validacion integral mediante CI.
 
 Proximo incremento:
 02.6 - Dynamic Model Router.
+
+## Incremento 02.6A: Routing Domain
+
+Estado: validado localmente.
+
+Branch: feat/model-routing.
+
+Base commit: 90146fd.
+
+Componentes implementados:
+
+- RoutingRequest.
+- RoutingCandidate.
+- RoutingRejectionReason.
+- CandidateAssessment.
+- RoutingDecision.
+- RoutingCandidateSource.
+- CandidateEligibilityEvaluator.
+- ModelRouter protocol.
+- RoutingContractError.
+
+Contratos de dominio inmutables.
+
+Identidades persistentes y revision
+del catalogo representadas explicitamente.
+
+Motivos de exclusion estructurados.
+
+Seleccion y autorizacion separadas.
+
+Pruebas unitarias especificas.
+
+Sin modificaciones del inference gateway.
+Sin nuevas dependencias.
+Sin migraciones.
+Sin solicitudes externas.
+
+ADR:
+0018-dynamic-model-routing.md
+
+Proximo incremento:
+02.6B - Candidate Discovery & Eligibility.
+
+## Incremento 02.6B.1: Candidate Discovery
+
+Estado: validado localmente.
+
+SQLAlchemyRoutingCandidateSource implementado.
+
+Caracteristicas:
+
+- Consulta agrupada mediante JOIN.
+- Proyeccion de columnas necesarias.
+- Filtrado por proposito.
+- Prioridad ascendente.
+- Orden determinista.
+- Soporte multiproveedor.
+- Candidatos deshabilitados incluidos.
+- Limite explicito de candidatos.
+- Deteccion de desbordamiento.
+- Revision del catalogo preservada.
+
+Pruebas de integracion con SQLite aislado.
+
+Sin mutaciones del catalogo.
+Sin reservas economicas.
+Sin solicitudes externas.
+Sin dependencias nuevas.
+Sin migraciones.
+
+Proximo incremento:
+02.6B.2 - Technical Eligibility.
+
+## Incremento 02.6B.2: Technical Eligibility
+
+Estado: validado localmente.
+
+Componentes:
+
+- RoutingSnapshot.
+- TechnicalAssessment.
+- RoutingSnapshotReader.
+- TechnicalEligibilityEvaluator.
+- TechnicalEligibilityService.
+- SQLAlchemyRoutingSnapshotRepository.
+- Shared execution validation.
+
+Caracteristicas:
+
+- Lectura agrupada de candidatos.
+- Evidencia tecnica mas reciente.
+- Deteccion de cambios de catalogo.
+- Validacion independiente de rutas.
+- Comprobacion de capacidades vigentes.
+- Validacion de operaciones soportadas.
+- Comprobacion de adaptadores.
+- Preflight local obligatorio.
+- Validacion compartida de tokens.
+- Motivos de rechazo estructurados.
+
+Evaluacion tecnica independiente
+de la autorizacion economica.
+
+Inference Gateway conserva sus
+controles transaccionales.
+
+Sin nuevas dependencias.
+Sin migraciones.
+Sin solicitudes externas.
+Sin reservas economicas.
+
+Proximo incremento:
+02.6B.3 - Economic Eligibility.
+
+## Incremento 02.6B.3: Economic Eligibility
+
+Estado: validado localmente.
+
+Componentes:
+
+- EconomicSnapshot.
+- RoutingEconomicReader.
+- EconomicEligibilityEvaluator.
+- EconomicEligibilityService.
+- CandidateEligibilityService.
+- SQLAlchemyRoutingEconomicRepository.
+- Shared economic query expressions.
+
+Caracteristicas:
+
+- Evaluacion economica agrupada.
+- Autorizacion gratuita obligatoria.
+- Validacion de vencimientos.
+- Permisos de inferencia ordinaria.
+- Consumo por grupos compartidos.
+- Comprobacion de RPM, TPM y RPD.
+- Deteccion de despachos pendientes.
+- Validacion del reloj economico.
+- Revalidacion del estado del catalogo.
+- Preservacion de restricciones tecnicas.
+
+Reglas economicas compartidas con
+el repositorio transaccional.
+
+La elegibilidad no constituye
+autorizacion de ejecucion.
+
+Sin nuevas dependencias.
+Sin migraciones.
+Sin solicitudes externas.
+Sin reservas economicas.
+
+Proximo incremento:
+02.6C - Ranking & Selection Engine.
+
+## Incremento 02.6C: Ranking & Selection Engine
+
+Estado: validado localmente.
+
+Componentes:
+
+- BatchedCandidateEligibilityEvaluator.
+- RankingStrategy.
+- PriorityRankingStrategy.
+- DynamicModelRouter.
+- RoutingSettings.
+- Routing composition.
+
+Caracteristicas:
+
+- Seleccion automatica determinista.
+- Prioridades administrativas.
+- Ranking reemplazable.
+- Evaluacion agrupada.
+- Preservacion de motivos de rechazo.
+- Validacion de contratos de ranking.
+- Configuracion centralizada.
+- Limites operativos de candidatos.
+- Pruebas de integracion del router.
+
+El router puede seleccionar modelos
+tecnica y economicamente elegibles.
+
+La seleccion no autoriza ejecuciones.
+
+Sin nuevas dependencias.
+Sin migraciones.
+Sin solicitudes externas.
+Sin reservas economicas.
+
+Proximo incremento:
+02.6D - Gateway Integration.
+
+## Incremento 02.6D.1: Transactional Routing Authorization
+
+Estado: validado localmente.
+
+- RoutingAuthorization implementado.
+- generate_selected_text disponible.
+- Revalidacion transaccional de rutas y capacidades.
+- Consistencia de estimaciones.
+- Compatibilidad con ejecucion directa.
+
+Proximo incremento:
+02.6D.2 - RoutedInferenceGateway.
+
+## Incremento 02.6D.2: RoutedInferenceGateway
+
+Estado: validado localmente.
+
+- Ejecucion independiente del proveedor.
+- Seleccion automatica integrada.
+- Autorizacion transaccional.
+- Diagnostico de ausencia de candidatos.
+- Composicion operativa.
+- Integracion end-to-end con adaptador simulado.
+
+Incremento 02.6: implementacion completa.
+
+Pendiente CI y Pull Request.
+
+Proximo incremento:
+02.7 - Model Fallback.

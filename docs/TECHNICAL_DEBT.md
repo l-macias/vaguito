@@ -1267,3 +1267,334 @@ para decisiones del Dynamic Model Router.
 
 No establecer conclusiones estadisticas
 a partir de una unica ejecucion.
+
+## TD-072: Routing snapshot consistency
+
+Prioridad: alta.
+
+Las decisiones de routing representan
+observaciones temporales del catalogo,
+capacidades y estado economico.
+
+La seleccion no garantiza que las condiciones
+permanezcan vigentes hasta la ejecucion.
+
+Implementar deteccion de cambios entre
+descubrimiento, evaluacion y despacho.
+
+Mantener las garantias transaccionales
+del inference gateway.
+
+Resolver durante 02.6B y 02.6D.
+
+## TD-073: Routing candidate evaluation scalability
+
+Prioridad: media.
+
+Evitar consultas N+1 durante el descubrimiento
+y evaluacion de candidatos.
+
+Evaluar consultas agrupadas, limites
+de candidatos y snapshots de lectura.
+
+No realizar solicitudes externas durante
+la seleccion.
+
+Resolver progresivamente durante 02.6B.
+
+## TD-074: Routing decision persistence
+
+Prioridad: media.
+
+Los contratos iniciales representan decisiones
+de routing en memoria.
+
+Evaluar persistencia de decisiones,
+motivos de exclusion y politica de ranking.
+
+Evitar almacenar contenido de usuario
+o informacion sensible innecesaria.
+
+Relacionar decisiones con solicitudes
+y reservas economicas futuras.
+
+## TD-075: Adaptive model ranking
+
+Prioridad: baja.
+
+El ranking inicial sera determinista
+y basado en configuracion explicita.
+
+Incorporar posteriormente:
+
+- Latencia historica.
+- Consumo real de tokens.
+- Tasa de errores.
+- Disponibilidad observada.
+- Calidad por tipo de tarea.
+
+Requiere instrumentacion y suficientes
+muestras representativas.
+
+Dependencia: TD-071.
+
+No implementar durante 02.6A.
+
+## Actualizacion TD-072
+
+El repositorio existente de rutas permite
+modificar prioridad y estado de habilitacion
+sin incrementar la revision del proveedor.
+
+La revision del catalogo no constituye
+una version completa de una ruta.
+
+La elegibilidad debe comprobar nuevamente:
+
+- Identidad de la ruta.
+- Proposito.
+- Modelo asociado.
+- Prioridad.
+- Estado de habilitacion.
+
+La integracion con el gateway debera
+resolver cambios concurrentes de rutas.
+
+## Actualizacion TD-073
+
+Descubrimiento agrupado implementado.
+
+Una consulta JOIN con proyeccion de columnas.
+
+Limite de candidatos obligatorio.
+
+Desbordamiento explicito sin truncamiento.
+
+Pendiente evaluacion agrupada de elegibilidad
+y medicion del numero total de consultas.
+
+## Actualizacion TD-072
+
+Implementada revalidacion de identidad
+durante la elegibilidad tecnica.
+
+Snapshot agrupado de rutas, modelos,
+proveedores y evidencia reciente.
+
+Cambios de prioridad detectados
+independientemente de catalog_revision.
+
+Pendiente revalidacion definitiva
+durante la integracion con el gateway.
+
+## Actualizacion TD-073
+
+Lectura agrupada de snapshots implementada.
+
+Consulta limitada por cantidad de candidatos.
+
+No se recupera el historial completo
+de evidencia tecnica.
+
+Prueba instrumental del numero de consultas.
+
+Pendiente lectura economica agrupada.
+
+## TD-076: Typed preflight rejection reasons
+
+Prioridad: media.
+
+Los errores especificos de preparacion
+pueden compartir ExecutionConfigurationError.
+
+Introducir categorias tipadas para:
+
+- Perfil inexistente.
+- Credencial no disponible.
+- Configuracion de generacion incompatible.
+- Configuracion del adaptador invalida.
+
+No interpretar mensajes de excepciones
+para determinar motivos de rechazo.
+
+## TD-077: Routing preflight overhead
+
+Prioridad: media.
+
+La elegibilidad tecnica puede construir
+un callback de ejecucion por candidato.
+
+El callback nunca se ejecuta.
+
+La preparacion se repite posteriormente
+en el inference gateway.
+
+Evaluar una interfaz de validacion local
+sin retencion innecesaria de credenciales
+ni construccion repetida de payloads.
+
+Preservar las garantias del preflight
+antes de cualquier reserva economica.
+
+Los preparadores registrados deben
+respetar el contrato de operacion local.
+
+## Actualizacion TD-072
+
+Implementada revalidacion del estado
+del catalogo durante la evaluacion economica.
+
+La evaluacion tecnica y economica
+utilizan snapshots separados.
+
+La seleccion no representa una
+autorizacion transaccional.
+
+Pendiente revalidacion de ruta y
+capacidades requeridas durante 02.6D.
+
+## Actualizacion TD-073
+
+Implementada lectura economica agrupada.
+
+Agregaciones limitadas a grupos asociados
+con los candidatos solicitados.
+
+Expresiones SQL de consumo compartidas
+con el repositorio economico transaccional.
+
+Pendiente instrumentacion adicional
+del numero de consultas y query plans.
+
+## TD-078: Routing economic observation freshness
+
+Prioridad: alta.
+
+El consumo economico puede cambiar
+despues de evaluar un candidato.
+
+Las politicas y capacidades pueden vencer
+entre evaluacion y ejecucion.
+
+La autorizacion transaccional debe
+revalidar todas las condiciones requeridas.
+
+No reutilizar snapshots de routing
+como autorizaciones de ejecucion.
+
+Resolver durante 02.6D.
+
+## TD-079: Economic rejection granularity
+
+Prioridad: media.
+
+Los motivos economicos actuales utilizan
+categorias generales para:
+
+- Cuotas insuficientes.
+- Coordinacion no disponible.
+- Retroceso del reloj.
+- Grupos pendientes de conciliacion.
+
+Evaluar motivos tipados mas especificos
+para diagnosticos administrativos.
+
+Evitar interpretar mensajes de excepciones.
+
+## TD-080: Routing economic query performance
+
+Prioridad: media.
+
+Medir consultas agrupadas con volumenes
+representativos del usage ledger.
+
+Evaluar indices para despachos antiguos
+y agregaciones por grupo economico.
+
+Comprobar query plans antes de introducir
+nuevas migraciones.
+
+No optimizar prematuramente.
+
+## Actualizacion TD-073
+
+Composicion completa del router implementada.
+
+Limite compartido entre descubrimiento,
+snapshots tecnicos y snapshots economicos.
+
+Prueba instrumental del flujo completo.
+
+Pendiente benchmarking con volumenes
+representativos y analisis de query plans.
+
+## Actualizacion TD-075
+
+RankingStrategy implementado.
+
+PriorityRankingStrategy disponible
+como estrategia inicial determinista.
+
+Ranking adaptativo permanece pendiente
+hasta disponer de metricas confiables.
+
+Las restricciones tecnicas y economicas
+no pueden ser compensadas mediante scoring.
+
+## TD-081: Routing candidate limit portability
+
+Prioridad: baja.
+
+RoutingSettings establece un limite
+operativo conservador de 256 candidatos.
+
+El limite considera la cantidad de
+parametros SQL de las consultas agrupadas.
+
+Evaluar mecanismos de batching o tablas
+temporales si el catalogo futuro requiere
+evaluaciones superiores a este limite.
+
+## TD-082: Ranking observation metadata
+
+Prioridad: media.
+
+RoutingDecision conserva el timestamp
+de finalizacion de la seleccion.
+
+Las observaciones tecnicas y economicas
+pueden corresponder a momentos diferentes.
+
+Evaluar timestamps individuales,
+duraciones y trazabilidad de snapshots
+para diagnostico avanzado.
+
+La decision no constituye una garantia
+de disponibilidad futura.
+
+## Actualizacion TD-072 y TD-078
+
+Revalidacion transaccional implementada
+para ejecuciones vinculadas al router.
+
+## TD-083: Persistent routing authorization binding
+
+Prioridad: media.
+
+El contexto de routing se conserva en memoria
+durante la ejecucion autorizada.
+
+Pendiente persistir su fingerprint para impedir
+sustituciones entre reserva y despacho por
+consumidores internos y facilitar auditoria.
+
+## TD-084: Routed execution fallback
+
+Prioridad: alta.
+
+Definir errores recuperables y no recuperables.
+
+Evitar ejecuciones duplicadas y reintentos
+ante resultados economicos inciertos.
+
+Implementar durante 02.7.
