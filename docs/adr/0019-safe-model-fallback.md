@@ -52,3 +52,24 @@ Existing execution methods remain compatible.
 
 Recoverable reservation errors require confirmed
 transactional rollback.
+
+## Fallback orchestration
+
+FallbackEngine consumes a single routing decision.
+
+Only eligible, previously unattempted models
+can participate in fallback.
+
+Observed failures must match the attempted
+candidate and original request UUID.
+
+FallbackPolicy determines continuation.
+
+Unobserved failures and cancellation propagate.
+
+Successful execution requires result validation.
+
+Initial routing decision and attempt history
+are preserved.
+
+Operational composition remains pending.

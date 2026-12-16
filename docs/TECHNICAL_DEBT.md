@@ -1631,3 +1631,16 @@ Pendiente integracion con el motor de fallback.
 
 Los repositorios deben garantizar rollback confirmado
 antes de propagar errores recuperables de reserva.
+
+## Actualizacion TD-084 y TD-085
+
+Motor de fallback y reporte de fases integrados.
+
+Pendiente composicion operativa y pruebas end-to-end.
+
+## TD-088: Shared execution result validation
+
+Prioridad: baja.
+
+Unificar validacion de resultados entre
+RoutedInferenceGateway y FallbackEngine.
