@@ -852,3 +852,73 @@ Pendiente validacion integral mediante CI.
 
 Proximo incremento:
 02.5 - Technical Capability Verification.
+
+## Incremento 02.5A: Technical Capability Verification
+
+Estado: en validacion.
+
+Punto de partida:
+517 pruebas automatizadas recolectadas.
+
+### Implementado
+
+- Contratos de verificaciones tecnicas.
+- Desafios de texto asociados a UUID.
+- Evaluacion de respuestas.
+- Validacion de consumo conciliado.
+- TechnicalVerificationService.
+- TechnicalEvidenceRepository.
+- Persistencia condicionada a revision.
+- Proteccion contra evidencias obsoletas.
+- Proteccion contra evidencias duplicadas.
+- Vinculacion con reservas economicas.
+- Vencimiento configurable de evidencias.
+- Auditoria de verificaciones.
+- Composition Root de verificaciones.
+- CLI administrativa de probes.
+- Pruebas unitarias y de integracion.
+
+### Pendiente
+
+- Validacion local.
+- Confirmacion economica del proyecto Google.
+- Verificacion de restricciones del modelo.
+- Configuracion de perfiles reales.
+- Primera solicitud externa autorizada.
+- Calibracion del estimador.
+- Primera evidencia tecnica real.
+
+No se incorporaron dependencias.
+No se realizaron migraciones.
+No se habilito inferencia externa.
+
+Proximo incremento:
+02.5B - Economic Confirmation and Model Configuration.
+
+## Cierre del incremento 02.5A
+
+Estado: validado localmente.
+
+- 553 pruebas automatizadas recolectadas.
+- 36 nuevas pruebas automatizadas.
+- Ruff y Pyright aprobados.
+- TechnicalVerificationService validado.
+- Desafios de texto asociados a UUID validados.
+- Evaluacion de respuestas validada.
+- Vinculacion con reservas economicas validada.
+- Persistencia transaccional de evidencias validada.
+- Proteccion contra evidencias duplicadas.
+- Proteccion contra evidencias obsoletas.
+- Revocaciones concurrentes preservadas.
+- Vencimiento de evidencias validado.
+- Rollback de escrituras incompatibles validado.
+- CLI administrativa validada.
+
+No se incorporaron dependencias.
+No se realizaron migraciones.
+No se habilito inferencia externa.
+
+Pendiente validacion integral mediante CI.
+
+Proximo incremento:
+02.5B - Economic Confirmation and Model Configuration.

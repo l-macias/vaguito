@@ -1095,3 +1095,105 @@ TD-058 a TD-064 permanecen abiertos.
 
 Pendiente verificar comportamiento real
 del proveedor y calibrar el consumo.
+
+## Seguimiento del incremento 02.5A
+
+TD-014: incorporado servicio de verificaciones
+tecnicas para capacidad TEXT.
+
+Pendiente primera verificacion externa.
+
+TD-030: implementada persistencia automatizada
+de evidencia tecnica.
+
+Pendiente validacion local y real.
+
+TD-034: vencimiento configurable de evidencias.
+
+Pendiente politica de renovacion automatica.
+
+TD-053 y TD-054:
+prioridad inmediata para 02.5B.
+
+## TD-065: Persistencia de resultados de probes
+
+Prioridad: media.
+
+Las evidencias positivas referencian una
+reserva economica persistente.
+
+Los resultados semanticos completos
+no se almacenan actualmente.
+
+Evaluar persistencia estructurada de resultados,
+versiones de pruebas y causas de rechazo.
+
+## TD-066: Recuperacion de evidencias tecnicas
+
+Prioridad: alta.
+
+La ejecucion economica y el registro
+de evidencia son transacciones independientes.
+
+Un fallo posterior a la conciliacion
+puede impedir el registro de evidencia.
+
+No repetir automaticamente la inferencia.
+
+Evaluar persistencia de resultados intermedios
+y recuperacion idempotente de evidencias.
+
+## TD-067: Estrategias de verificacion
+
+Prioridad: media.
+
+La primera estrategia verifica capacidad TEXT
+mediante un desafio de coincidencia exacta.
+
+Incorporar estrategias independientes para
+vision, audio, embeddings, structured output
+y tool calling.
+
+## TD-068: Renovacion de capacidades
+
+Prioridad: media.
+
+Las evidencias tienen vencimiento explicito.
+
+Pendiente programacion de nuevas verificaciones
+segun vigencia, disponibilidad y presupuesto.
+
+No renovar capacidades revocadas
+sin autorizacion correspondiente.
+
+## TD-069: Vigencia de perfiles de ejecucion
+
+Prioridad: alta.
+
+Las evidencias actuales se vinculan al modelo
+y a la reserva economica.
+
+Pendiente vincularlas a una huella persistente
+de configuracion de ejecucion, estimacion
+y revision de credenciales.
+
+Evaluar invalidacion de evidencias
+ante cambios incompatibles de configuracion.
+
+## Cierre del incremento 02.5A
+
+TD-014: servicio de verificacion tecnica
+implementado y validado para capacidad TEXT.
+
+TD-030: persistencia automatizada de evidencias
+validada mediante ejecuciones simuladas.
+
+TD-034: vencimiento de evidencias validado.
+
+TD-053 y TD-054:
+prioridad inmediata para 02.5B.
+
+TD-065 a TD-069 permanecen abiertos.
+
+Pendiente primera verificacion real
+contra un proveedor externo.
