@@ -989,3 +989,45 @@ Pendiente validacion integral mediante CI.
 
 Proximo incremento:
 02.6 - Dynamic Model Router.
+
+## Incremento 02.6A: Routing Domain
+
+Estado: validado localmente.
+
+Branch: feat/model-routing.
+
+Base commit: 90146fd.
+
+Componentes implementados:
+
+- RoutingRequest.
+- RoutingCandidate.
+- RoutingRejectionReason.
+- CandidateAssessment.
+- RoutingDecision.
+- RoutingCandidateSource.
+- CandidateEligibilityEvaluator.
+- ModelRouter protocol.
+- RoutingContractError.
+
+Contratos de dominio inmutables.
+
+Identidades persistentes y revision
+del catalogo representadas explicitamente.
+
+Motivos de exclusion estructurados.
+
+Seleccion y autorizacion separadas.
+
+Pruebas unitarias especificas.
+
+Sin modificaciones del inference gateway.
+Sin nuevas dependencias.
+Sin migraciones.
+Sin solicitudes externas.
+
+ADR:
+0018-dynamic-model-routing.md
+
+Proximo incremento:
+02.6B - Candidate Discovery & Eligibility.

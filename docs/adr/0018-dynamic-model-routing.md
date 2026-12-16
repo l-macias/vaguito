@@ -1,0 +1,229 @@
+# ADR 0018: Dynamic Model Routing
+
+## Status
+
+Accepted for implementation.
+
+## Date
+
+2026-12-16.
+
+## Context
+
+Vaguito has an operational inference gateway,
+economic authorization, token estimation,
+provider adapters and technical capability
+verification.
+
+The execution target is currently selected
+explicitly by the caller.
+
+Automatic model selection is required to support
+future conversational and autonomous workflows.
+
+The selection process must remain independent
+of individual AI providers.
+
+## Decision
+
+Introduce a dedicated routing domain within
+the existing AI module.
+
+Separate routing into four components:
+
+1. Routing domain and selection contracts.
+2. Candidate discovery and eligibility.
+3. Deterministic ranking and selection.
+4. Inference gateway integration.
+
+## Routing request
+
+A routing request contains:
+
+- Route purpose.
+- Existing text generation request.
+- Required technical capabilities.
+
+The initial implementation supports text generation.
+
+Additional required capabilities can be represented
+without implying operational support.
+
+## Candidate identity
+
+Each candidate contains:
+
+- Route identifier.
+- Provider identifier.
+- Model identifier.
+- Provider slug.
+- External model identifier.
+- Configured priority.
+- Provider catalog revision.
+
+Candidate identity does not contain credentials,
+provider clients or executable callbacks.
+
+## Candidate discovery
+
+Candidate discovery operates against the local
+model catalog.
+
+No provider requests are permitted during discovery.
+
+Disabled routes may be represented for diagnostic
+purposes.
+
+Candidate discovery must not perform economic
+reservations or mutate catalog state.
+
+## Eligibility
+
+Eligibility must account for:
+
+- Route availability.
+- Provider availability.
+- Model availability.
+- Required technical capability evidence.
+- Supported operations.
+- Registered execution adapter.
+- Explicit execution and estimation profiles.
+- Request and model token limits.
+- Current economic authorization.
+- Quota group state.
+- Remaining economic quota.
+
+Eligible candidates require a valid token estimate.
+
+Rejected candidates expose stable machine-readable
+rejection reasons.
+
+Evaluation must not reserve economic quota.
+
+## Ranking
+
+Ranking must operate exclusively on eligible
+candidates.
+
+Selection must be deterministic.
+
+The initial ranking policy will use explicitly
+configured priorities and deterministic tie-breaking.
+
+Priority semantics must remain compatible with
+the existing route configuration.
+
+Historical latency and token usage are not
+initial ranking inputs.
+
+Future ranking policies may incorporate measured
+performance after sufficient observations.
+
+No model identifier may be hardcoded.
+
+## Routing decision
+
+The decision contains:
+
+- Evaluation timestamp.
+- Candidate assessments.
+- Selected route identifier, when available.
+
+A selected route must exist in the assessments
+and must be eligible.
+
+An empty selection is valid only when no
+eligible candidates exist.
+
+A routing decision is not an execution
+authorization.
+
+## Execution boundary
+
+The inference gateway remains responsible for:
+
+- Resolving the execution target.
+- Revalidating technical evidence.
+- Estimating and validating token usage.
+- Economic authorization.
+- Economic reservation.
+- Atomic dispatch.
+- External execution.
+- Usage reconciliation.
+
+A routing decision cannot bypass these controls.
+
+Catalog changes between selection and execution
+must be handled explicitly during gateway integration.
+
+## Economic safety
+
+Routing must not enable paid execution.
+
+No implicit paid fallback is permitted.
+
+Expired evidence or economic authorization
+must prevent model eligibility.
+
+Economic quota observations are advisory until
+the transactional execution authorization succeeds.
+
+## Security
+
+Routing contracts must not expose credentials.
+
+Rejection reasons must not contain secrets,
+raw provider responses or user content.
+
+Provider-specific validation belongs to the
+appropriate execution adapter.
+
+## Testing
+
+Domain contracts are tested without a database,
+network access or AI provider credentials.
+
+Candidate discovery and eligibility will receive
+integration tests.
+
+Ranking will receive deterministic selection tests.
+
+Gateway integration will validate state changes
+between selection and execution.
+
+## Consequences
+
+Benefits:
+
+- Provider-independent model selection.
+- Explainable eligibility decisions.
+- Explicit economic and technical constraints.
+- Separation of selection and authorization.
+- Extensible routing architecture.
+
+Trade-offs:
+
+- Additional domain contracts.
+- Potentially stale candidate snapshots.
+- Additional catalog and policy reads.
+- Need for bounded candidate evaluation.
+
+## Deferred work
+
+- Automatic fallback.
+- Persistent routing decisions.
+- Historical performance ranking.
+- Adaptive model selection.
+- Routing administration API.
+- Non-text execution routing.
+- Automatic capability evidence renewal.
+
+## Implementation stages
+
+02.6A: Routing domain and selection contracts.
+
+02.6B: Candidate discovery and eligibility.
+
+02.6C: Ranking and selection engine.
+
+02.6D: Inference gateway integration.

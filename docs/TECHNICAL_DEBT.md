@@ -1267,3 +1267,75 @@ para decisiones del Dynamic Model Router.
 
 No establecer conclusiones estadisticas
 a partir de una unica ejecucion.
+
+## TD-072: Routing snapshot consistency
+
+Prioridad: alta.
+
+Las decisiones de routing representan
+observaciones temporales del catalogo,
+capacidades y estado economico.
+
+La seleccion no garantiza que las condiciones
+permanezcan vigentes hasta la ejecucion.
+
+Implementar deteccion de cambios entre
+descubrimiento, evaluacion y despacho.
+
+Mantener las garantias transaccionales
+del inference gateway.
+
+Resolver durante 02.6B y 02.6D.
+
+## TD-073: Routing candidate evaluation scalability
+
+Prioridad: media.
+
+Evitar consultas N+1 durante el descubrimiento
+y evaluacion de candidatos.
+
+Evaluar consultas agrupadas, limites
+de candidatos y snapshots de lectura.
+
+No realizar solicitudes externas durante
+la seleccion.
+
+Resolver progresivamente durante 02.6B.
+
+## TD-074: Routing decision persistence
+
+Prioridad: media.
+
+Los contratos iniciales representan decisiones
+de routing en memoria.
+
+Evaluar persistencia de decisiones,
+motivos de exclusion y politica de ranking.
+
+Evitar almacenar contenido de usuario
+o informacion sensible innecesaria.
+
+Relacionar decisiones con solicitudes
+y reservas economicas futuras.
+
+## TD-075: Adaptive model ranking
+
+Prioridad: baja.
+
+El ranking inicial sera determinista
+y basado en configuracion explicita.
+
+Incorporar posteriormente:
+
+- Latencia historica.
+- Consumo real de tokens.
+- Tasa de errores.
+- Disponibilidad observada.
+- Calidad por tipo de tarea.
+
+Requiere instrumentacion y suficientes
+muestras representativas.
+
+Dependencia: TD-071.
+
+No implementar durante 02.6A.
