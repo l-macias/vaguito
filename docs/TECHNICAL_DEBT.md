@@ -1696,3 +1696,17 @@ y rendimiento sobre PostgreSQL antes de
 habilitar motores alternativos.
 
 SQLite permanece como motor principal.
+
+## Actualizacion TD-091
+
+Limites de contexto implementados.
+
+Pendiente integracion con configuracion operativa,
+estimacion de tokens y limites de almacenamiento.
+
+## TD-093: Historical context compression
+
+Prioridad: baja.
+
+Evaluar resumen y recuperacion de historial omitido
+durante la etapa 03 - Memory & Intelligence.

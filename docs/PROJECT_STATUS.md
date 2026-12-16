@@ -1301,3 +1301,15 @@ Incremento 02.8B completo.
 
 Proximo incremento:
 02.8C - Context Window & Token Budget.
+
+## Incremento 02.8C.1: Context Window Selection
+
+Estado: validado localmente.
+
+- Seleccion de historial acotado.
+- Limites configurables de contenido.
+- Preservacion de turnos completos.
+- Lectura consistente por revision.
+
+Proximo incremento:
+02.8C.2 - Token Budget Integration.

@@ -49,3 +49,19 @@ and a single revision-checked SQL statement.
 Maximum page size is explicitly configurable.
 
 Archived conversations remain readable.
+
+## Context window selection
+
+Context selection uses explicit content limits.
+
+System instructions and the latest user message
+must always fit within the configured bounds.
+
+Historical turns are included as complete pairs,
+prioritizing the most recent contiguous suffix.
+
+Repository reads are bounded and revision-checked.
+
+UTF-8 byte limits do not replace token estimation.
+
+Original messages remain persisted.
