@@ -115,3 +115,33 @@ No se habilita inferencia ordinaria.
 Pruebas selectivas aprobadas localmente.
 
 Pendiente validacion integral mediante CI.
+
+## Confirmacion del usage ledger
+
+Reservation status: finalized.
+Execution mode: probe.
+Economic operation: generate_content.
+
+Reserved tokens: 1466.
+Accounted tokens: 1466.
+Actual tokens: 59.
+
+Policy revision: 4.
+Quota group revision: 3.
+Quota group blocked: false.
+
+## Primera medicion de rendimiento
+
+Reservation to dispatch: 15.663 ms.
+Dispatch to finalization: 16.928738 s.
+Finalization to evidence timestamp: 10.533 ms.
+Total recorded duration: 16.954934 s.
+
+La latencia posterior al despacho incluye
+transporte, proveedor y conciliacion.
+
+No constituye una medicion aislada
+de la latencia de Gemini.
+
+Pendiente instrumentacion detallada
+y recopilacion de multiples muestras.

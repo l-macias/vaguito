@@ -1241,3 +1241,29 @@ No constituye garantia absoluta de
 consumo maximo de razonamiento.
 
 TD-065 a TD-070 permanecen abiertos.
+
+## TD-071: Instrumentacion de latencia de inferencia
+
+Prioridad: media.
+
+Primera ejecucion real:
+16.95 segundos de duracion registrada.
+
+Instrumentar tiempos independientes de:
+
+- Resolucion de destino.
+- Estimacion de tokens.
+- Adapter preflight.
+- Reserva economica.
+- Despacho autorizado.
+- Transporte HTTP.
+- Respuesta del proveedor.
+- Interpretacion de respuesta.
+- Conciliacion economica.
+- Persistencia de evidencia.
+
+Utilizar posteriormente las metricas
+para decisiones del Dynamic Model Router.
+
+No establecer conclusiones estadisticas
+a partir de una unica ejecucion.
