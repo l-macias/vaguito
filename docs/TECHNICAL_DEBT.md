@@ -1438,3 +1438,80 @@ antes de cualquier reserva economica.
 
 Los preparadores registrados deben
 respetar el contrato de operacion local.
+
+## Actualizacion TD-072
+
+Implementada revalidacion del estado
+del catalogo durante la evaluacion economica.
+
+La evaluacion tecnica y economica
+utilizan snapshots separados.
+
+La seleccion no representa una
+autorizacion transaccional.
+
+Pendiente revalidacion de ruta y
+capacidades requeridas durante 02.6D.
+
+## Actualizacion TD-073
+
+Implementada lectura economica agrupada.
+
+Agregaciones limitadas a grupos asociados
+con los candidatos solicitados.
+
+Expresiones SQL de consumo compartidas
+con el repositorio economico transaccional.
+
+Pendiente instrumentacion adicional
+del numero de consultas y query plans.
+
+## TD-078: Routing economic observation freshness
+
+Prioridad: alta.
+
+El consumo economico puede cambiar
+despues de evaluar un candidato.
+
+Las politicas y capacidades pueden vencer
+entre evaluacion y ejecucion.
+
+La autorizacion transaccional debe
+revalidar todas las condiciones requeridas.
+
+No reutilizar snapshots de routing
+como autorizaciones de ejecucion.
+
+Resolver durante 02.6D.
+
+## TD-079: Economic rejection granularity
+
+Prioridad: media.
+
+Los motivos economicos actuales utilizan
+categorias generales para:
+
+- Cuotas insuficientes.
+- Coordinacion no disponible.
+- Retroceso del reloj.
+- Grupos pendientes de conciliacion.
+
+Evaluar motivos tipados mas especificos
+para diagnosticos administrativos.
+
+Evitar interpretar mensajes de excepciones.
+
+## TD-080: Routing economic query performance
+
+Prioridad: media.
+
+Medir consultas agrupadas con volumenes
+representativos del usage ledger.
+
+Evaluar indices para despachos antiguos
+y agregaciones por grupo economico.
+
+Comprobar query plans antes de introducir
+nuevas migraciones.
+
+No optimizar prematuramente.

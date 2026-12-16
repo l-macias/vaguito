@@ -1102,3 +1102,44 @@ Sin reservas economicas.
 
 Proximo incremento:
 02.6B.3 - Economic Eligibility.
+
+## Incremento 02.6B.3: Economic Eligibility
+
+Estado: validado localmente.
+
+Componentes:
+
+- EconomicSnapshot.
+- RoutingEconomicReader.
+- EconomicEligibilityEvaluator.
+- EconomicEligibilityService.
+- CandidateEligibilityService.
+- SQLAlchemyRoutingEconomicRepository.
+- Shared economic query expressions.
+
+Caracteristicas:
+
+- Evaluacion economica agrupada.
+- Autorizacion gratuita obligatoria.
+- Validacion de vencimientos.
+- Permisos de inferencia ordinaria.
+- Consumo por grupos compartidos.
+- Comprobacion de RPM, TPM y RPD.
+- Deteccion de despachos pendientes.
+- Validacion del reloj economico.
+- Revalidacion del estado del catalogo.
+- Preservacion de restricciones tecnicas.
+
+Reglas economicas compartidas con
+el repositorio transaccional.
+
+La elegibilidad no constituye
+autorizacion de ejecucion.
+
+Sin nuevas dependencias.
+Sin migraciones.
+Sin solicitudes externas.
+Sin reservas economicas.
+
+Proximo incremento:
+02.6C - Ranking & Selection Engine.

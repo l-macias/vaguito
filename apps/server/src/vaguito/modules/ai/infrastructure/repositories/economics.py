@@ -1,9 +1,9 @@
 from collections.abc import AsyncGenerator, Callable
 from contextlib import asynccontextmanager
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from uuid import UUID
 
-from sqlalchemy import case, func, select, update
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -51,9 +51,17 @@ from vaguito.modules.ai.infrastructure.models.economics import (
     AIQuotaGroup,
     AIUsageReservation,
 )
-
-MINUTE_WINDOW = timedelta(minutes=1)
-DAILY_WINDOW = timedelta(hours=24)
+from vaguito.modules.ai.infrastructure.repositories.economic_queries import (
+    DAILY_WINDOW as DAILY_WINDOW,
+)
+from vaguito.modules.ai.infrastructure.repositories.economic_queries import (
+    MINUTE_WINDOW as MINUTE_WINDOW,
+)
+from vaguito.modules.ai.infrastructure.repositories.economic_queries import (
+    consumption_columns,
+    consumption_filters,
+    stale_dispatch_filters,
+)
 
 
 def group_to_domain(record: AIQuotaGroup) -> QuotaGroup:
@@ -491,30 +499,9 @@ class SQLAlchemyEconomicRepository:
         now: datetime,
         exclude_id: UUID | None = None,
     ) -> QuotaConsumption:
-        minute_start = now - MINUTE_WINDOW
-        day_start = now - DAILY_WINDOW
-
-        recent = AIUsageReservation.accounted_at > minute_start
-
-        statement = select(
-            func.coalesce(
-                func.sum(case((recent, 1), else_=0)),
-                0,
-            ),
-            func.coalesce(
-                func.sum(
-                    case(
-                        (recent, AIUsageReservation.accounted_tokens),
-                        else_=0,
-                    )
-                ),
-                0,
-            ),
-            func.count(AIUsageReservation.id),
-        ).where(
+        statement = select(*consumption_columns(now)).where(
             AIUsageReservation.group_id == group_id,
-            AIUsageReservation.status != ReservationStatus.CANCELLED.value,
-            AIUsageReservation.accounted_at > day_start,
+            *consumption_filters(now),
         )
 
         if exclude_id is not None:
@@ -546,8 +533,7 @@ class SQLAlchemyEconomicRepository:
             )
             .where(
                 AIUsageReservation.group_id == group.id,
-                AIUsageReservation.status == ReservationStatus.DISPATCHED.value,
-                AIUsageReservation.dispatched_at <= now - MINUTE_WINDOW,
+                *stale_dispatch_filters(now),
             )
             .limit(1)
         )

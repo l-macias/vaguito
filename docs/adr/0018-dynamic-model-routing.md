@@ -342,3 +342,66 @@ Snapshot observations remain advisory.
 
 The inference gateway remains responsible
 for final transactional authorization.
+
+## Economic eligibility implementation
+
+Economic eligibility is evaluated after
+technical eligibility.
+
+Introduced contracts:
+
+- EconomicSnapshot.
+- RoutingEconomicReader.
+- EconomicEligibilityEvaluator.
+
+Economic snapshots include current catalog
+identity, policy, quota group, consumption
+and economic coordination state.
+
+Snapshot retrieval is bounded and grouped.
+
+Shared economic query expressions preserve
+the same accounting semantics used by the
+transactional economic repository.
+
+Quota consumption uses accounted tokens.
+
+Cancelled reservations are excluded.
+
+Rolling windows:
+
+- 60 seconds for RPM and TPM.
+- 24 hours for RPD.
+
+Old dispatched reservations prevent
+economic eligibility.
+
+Missing coordination or clock rollback
+prevents economic eligibility.
+
+Economic authorization reuses
+ensure_policy_allows.
+
+Quota evaluation reuses
+ensure_quota_available.
+
+Ordinary inference authorization is required.
+
+Probe-only policies cannot authorize
+ordinary model routing.
+
+Technical estimates are preserved.
+
+Technical rejections cannot be removed
+during economic evaluation.
+
+CandidateEligibilityService combines
+technical and economic assessments.
+
+Eligibility observations do not reserve quota.
+
+No external execution is permitted during
+candidate evaluation.
+
+Final authorization remains transactional
+and belongs to the inference gateway.
