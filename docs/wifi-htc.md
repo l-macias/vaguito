@@ -13,7 +13,7 @@ el paso Prepare unsigned terminal. Conservar el APK firmado anterior.
 ```bash
 (
   set -e
-  carpeta=$(mktemp -d /d/Descargas/vaguito-03-XXXXXXXX)
+  carpeta=$(mktemp -d /d/Descargas/vaguito-04-XXXXXXXX)
   echo "$carpeta"
   unzip -q /d/Descargas/vaguito-android-unsigned.zip -d "$carpeta"
   export VAGUITO_JAVA="/c/Program Files/Java/jdk-26/bin/java.exe"
@@ -23,7 +23,7 @@ el paso Prepare unsigned terminal. Conservar el APK firmado anterior.
 )
 ```
 
-Verificar TERMINAL / 03. Si hay un conflicto de firma detenerse y
+Verificar TERMINAL / 04. Si hay un conflicto de firma detenerse y
 comprobar el certificado. No desinstalar para resolverlo.
 
 ## Vincular

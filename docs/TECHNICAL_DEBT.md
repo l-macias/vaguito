@@ -1917,3 +1917,11 @@ Pendientes validación física por WiFi, persistencia de identidad protegida,
 rotación explícita, resistencia a saturación antes de TLS, diagnóstico
 de desconexión, audio y reposo. No asumir que un dispositivo rooteado
 es confiable para perfiles privados. Ver ADR 0037.
+
+### Avance 06.4 · TD-104
+
+La prueba física 0009 confirmó recuperación WiFi y continuidad con pantalla
+apagada durante un intervalo breve. Pendientes reposo prolongado y audio en
+el HTC. El WAV del ADR 0038 prueba una reproducción en curso. La activación
+desde reposo, el comportamiento sin USB y la persistencia después de reiniciar
+requieren evidencia separada. No mantener despierto el equipo para simularla.

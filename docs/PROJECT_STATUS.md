@@ -24,8 +24,14 @@ Usar scrcpy por USB. Seguir en la misma rama.
 **06.3 · Primer enlace de prueba.** Ver [ADR 0037](adr/0037-wifi-guest-probe.md).
 El cliente Java y el servidor Python intercambiaron dos eventos TLS en
 loopback con SQLite temporal. Pasaron el rechazo de certificado incorrecto,
-credenciales inválidas, repetición y revocación. Falta CI del APK 03 y
-[ensayo WiFi en el HTC](wifi-htc.md) con interrupción y reconexión.
+credenciales inválidas, repetición y revocación. El [HTC físico](milestones/0009-htc-wifi.md)
+completó el enlace, recuperó la sesión tras cortar WiFi y mantuvo el
+intercambio durante una prueba breve de pantalla apagada con USB.
+
+**06.4 · Salida de audio local.** Seguir [ADR 0038](adr/0038-local-audio.md).
+Pendientes compilación de Terminal 04 y escucha en el HTC. Después
+comprobar reposo prolongado, revocación y recuperación antes de cerrar
+la etapa. Mantener la rama actual y el esquema vigente.
 Sin migraciones nuevas. Sin permisos de audio o cámara. No cerrar la etapa.
 
 | Pregunta | Referencia vigente |

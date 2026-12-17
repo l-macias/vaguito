@@ -13,12 +13,14 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 final class LinkPanel {
+    private final SoundCheck sound = new SoundCheck();
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile GuestLink current;
 
     void install(Activity activity) {
         LinearLayout container = activity.findViewById(R.id.content);
         activity.getLayoutInflater().inflate(R.layout.link, container, true);
+        sound.install(activity);
         EditText address = activity.findViewById(R.id.endpoint);
         EditText pin = activity.findViewById(R.id.code);
         Button button = activity.findViewById(R.id.connect);
@@ -95,6 +97,7 @@ final class LinkPanel {
     }
 
     void close() {
+        sound.close();
         stop();
         worker.shutdown();
     }
