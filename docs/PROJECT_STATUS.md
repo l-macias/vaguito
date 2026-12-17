@@ -2,10 +2,9 @@
 
 ## Punto de reanudación · 17 de diciembre de 2026
 
-**Etapa 04 validada localmente por el operador. Próxima etapa funcional
-05, hogar, identidad y permisos.** El PR de la 04 y su CI se comprueban
-en GitHub. Si ya se integró, partir del main sincronizado. Si sigue abierto,
-completar su revisión antes de iniciar la rama siguiente.
+**Etapa 05 activa · Hogar, identidad y permisos.** El operador confirmó
+CI y la integración del PR #10 en main (`712937b`). La etapa 04 queda
+cerrada. Rama del primer bloque: `feat/household-foundation`.
 
 | Pregunta | Referencia vigente |
 |---|---|
@@ -16,17 +15,15 @@ completar su revisión antes de iniciar la rama siguiente.
 | ¿Cómo se entrega y se reanuda? | [Metodología](CONTRIBUTING.md) |
 | ¿Qué se difirió? | [Riesgos y deuda](TECHNICAL_DEBT.md) |
 
-**Primera entrega prevista.** Contratos de hogar, integrante, invitado,
-terminal y sesión con pruebas de aislamiento. La memoria actual usa claves
-globales. No asignar recuerdos históricos a una persona por deducción.
-Mantener escucha en localhost. No conectar todavía un cliente doméstico
-a la base real.
+**05.1 — Contratos y autorización.** Se incorpora el módulo household
+con identidades, ámbitos y política de acceso. Se prueba con metadatos en
+memoria. Ver [ADR-0029](adr/0029-household-authorization.md). La consola
+actual sigue siendo para un operador de confianza. No exponerla a la red.
 
-**Base de partida.** Revisión Alembic esperada de la 04
-`81d4b76c02fa`. Esta actualización es documental y no migra datos.
-[Hito de aprendizaje revisado](milestones/0005-reviewed-learning.md).
-Las pruebas informadas no acreditan precisión semántica general,
-autenticación multiusuario ni integración física de voz.
+**Siguiente entrega, 05.2.** Persistir identidades y propiedad, ensayar la
+migración sobre una copia del esquema `81d4b76c02fa` y demostrar que no se
+mezclan claves homónimas. Los datos históricos quedan sin asignación
+automática. La entrega 05.1 no ejecuta migraciones ni altera el esquema.
 
 ## Registro histórico hasta la etapa 04
 

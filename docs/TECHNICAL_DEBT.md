@@ -1866,3 +1866,11 @@ reinicio. Diferenciar un fallo de consulta de un resultado sin novedades.
 
 Validar alta voluntaria, detección incierta, invitados, retiro de datos y
 silencio local. Registrar métricas sin conservar audio o imágenes de rutina.
+
+## TD-109 — Propagación y revocación de acceso
+
+La política de 05.1 se prueba fuera de las rutas activas. Faltan un lector
+persistente consistente, credenciales verificables, versiones transaccionales
+y auditoría de decisiones sin contenido privado. Los bloques 05.2 a 05.5
+deben integrar y probar denegaciones por UUID, listado y cambio de sesión
+en los repositorios y antes de toda inferencia. Ver ADR-0029 y TD-103.
