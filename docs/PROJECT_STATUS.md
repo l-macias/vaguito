@@ -20,10 +20,17 @@ con identidades, ámbitos y política de acceso. Se prueba con metadatos en
 memoria. Ver [ADR-0029](adr/0029-household-authorization.md). La consola
 actual sigue siendo para un operador de confianza. No exponerla a la red.
 
-**Siguiente entrega, 05.2.** Persistir identidades y propiedad, ensayar la
-migración sobre una copia del esquema `81d4b76c02fa` y demostrar que no se
-mezclan claves homónimas. Los datos históricos quedan sin asignación
-automática. La entrega 05.1 no ejecuta migraciones ni altera el esquema.
+El operador validó 05.1 con 25 pruebas locales, Ruff y Pyright.
+
+**05.2 — Persistencia del hogar.** La revisión `b649e1af308d` agrega hogares,
+personas, pertenencias y claves por ámbito. El histórico permanece sin dueño.
+Ver [ADR-0030](adr/0030-household-storage.md). Se ensayó la reversión y la
+restauración sobre SQLite sintético. Falta validar en Windows y ensayar en
+una copia local antes de actualizar la base de uso diario. Mantener la rama.
+
+**Siguiente entrega, 05.3.** Aplicar autorización al acceso a memoria,
+historial, selección, aprendizaje y recuperación. Probar que una denegación
+no despacha inferencia ni reserva cuota. El filtro SQL por sí solo no autentica.
 
 ## Registro histórico hasta la etapa 04
 

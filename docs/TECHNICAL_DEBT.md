@@ -1874,3 +1874,11 @@ persistente consistente, credenciales verificables, versiones transaccionales
 y auditoría de decisiones sin contenido privado. Los bloques 05.2 a 05.5
 deben integrar y probar denegaciones por UUID, listado y cambio de sesión
 en los repositorios y antes de toda inferencia. Ver ADR-0029 y TD-103.
+
+### Avance 05.2 · TD-103 y TD-109
+
+Resueltas las claves homónimas en el repositorio de memoria y ensayada
+la recuperación en SQLite sintético. Falta ensayar sobre una copia local,
+asignar el histórico con revisión explícita e idempotente y vincular
+autorización, historial y procedencia. El adaptador de aprendizaje de la
+04 continúa escribiendo solo en el histórico. Ver ADR-0030.

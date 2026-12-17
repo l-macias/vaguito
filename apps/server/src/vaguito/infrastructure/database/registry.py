@@ -21,6 +21,11 @@ from vaguito.modules.conversation.infrastructure.turn_models import (
     ConversationTurnRecord,
     TurnResolutionRecord,
 )
+from vaguito.modules.household.infrastructure.models import (
+    HouseholdRecord,
+    MembershipRecord,
+    PersonRecord,
+)
 from vaguito.modules.memory.infrastructure.learning import MemoryOrigin
 from vaguito.modules.memory.infrastructure.repository import MemoryRecord
 
@@ -37,7 +42,10 @@ __all__ = [
     "ConversationMessageRecord",
     "ConversationRecord",
     "ConversationTurnRecord",
+    "HouseholdRecord",
+    "MembershipRecord",
     "MemoryOrigin",
     "MemoryRecord",
+    "PersonRecord",
     "TurnResolutionRecord",
 ]
