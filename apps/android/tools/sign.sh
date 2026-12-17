@@ -15,7 +15,7 @@ fail() { echo "$1" >&2; exit 1; }
 [[ ! -e "$out" ]] || fail 'Ya existe el APK de salida.'
 head=$(git rev-parse --verify HEAD)
 [[ $(cat "$dir/COMMIT") == "$head" ]] || fail 'El artefacto corresponde a otro commit.'
-(cd "$dir" && sha256sum --check SHA256SUMS) || fail 'Hash incorrecto.'
+(cd "$dir" && grep -Ex '[a-f0-9]{64} [ *]vaguito-terminal-unsigned[.]apk' SHA256SUMS | sha256sum --check -) || fail 'Hash incorrecto.'
 tmp=$(mktemp -d "$dir/.sign.XXXXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 "$tools/zipalign" -c 4 "$apk"
@@ -24,7 +24,7 @@ grep -F "package: name='dev.vaguito.terminal'" "$tmp/info"
 grep -F "sdkVersion:'23'" "$tmp/info"
 if grep -q '^application-debuggable' "$tmp/info"; then fail 'APK depurable.'; fi
 "$tools/aapt" dump permissions "$apk" > "$tmp/permissions"
-if grep -q 'uses-permission' "$tmp/permissions"; then fail 'Permisos inesperados.'; fi
+[[ $(grep 'uses-permission' "$tmp/permissions" | tr -d '\r' | sed 's/[[:space:]]*$//') == "uses-permission: name='android.permission.INTERNET'" ]] || fail 'Permisos inesperados.'
 signer=("$java" -jar "$tools/lib/apksigner.jar")
 if "${signer[@]}" verify "$apk" >/dev/null 2>&1; then fail 'El APK ya está firmado.'; fi
 IFS= read -rs -p 'Contraseña local de terminal.p12: ' pass

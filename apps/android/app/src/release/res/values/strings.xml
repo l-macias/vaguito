@@ -1,4 +1,17 @@
 <resources>
     <string name="app_name">Vaguito Terminal</string>
-    <string name="label">TERMINAL  /  02</string>
+    <string name="label">TERMINAL  /  03</string>
+    <string name="status">Diagnóstico local</string>
+    <string name="description">Deslizá hacia abajo para vincular con la PC.</string>
+    <string name="network_title">WiFi · Invitado temporal</string>
+    <string name="endpoint">Dirección y huella de la PC</string>
+    <string name="code">Código de 12 dígitos</string>
+    <string name="connect">Vincular y probar</string>
+    <string name="disconnect">Desconectar</string>
+    <string name="stopped">Sin conexión · Iniciá una sesión en la PC</string>
+    <string name="pairing">Verificando la PC…</string>
+    <string name="invalid_link">Revisá la dirección, la huella y el código.</string>
+    <string name="declined">Enlace fallido o rechazado. Revisá la PC, la red y la hora.</string>
+    <string name="authenticated">PC verificada · pong %1$d</string>
+    <string name="reconnecting">Sin respuesta · Reintentando por WiFi…</string>
 </resources>

@@ -17,10 +17,16 @@ El diagnóstico detectó javac 26 en Windows. La compilación del APK se delega
 al flujo Android Lab. Prueba Java del contrato verificada en desarrollo.
 El APK Lab arrancó en el HTC y pasó la [prueba local](milestones/0007-first-android-terminal.md).
 
-**06.2b en curso · Firma estable.** El operador generó la clave local.
-Pendientes CI de release, firma e instalación según [ADR-0036](adr/0036-android-signing.md).
-Después siguen emparejamiento, custodia de credenciales y transporte autenticado.
-Mantener la LAN cerrada hasta verificar ambas identidades. Seguir en la misma rama.
+**06.2b · Firma verificada en el [HTC físico](milestones/0008-signed-htc.md).**
+La firma y el control local pasaron. El táctil y el botón de encendido fallan.
+Usar scrcpy por USB. Seguir en la misma rama.
+
+**06.3 · Primer enlace de prueba.** Ver [ADR 0037](adr/0037-wifi-guest-probe.md).
+El cliente Java y el servidor Python intercambiaron dos eventos TLS en
+loopback con SQLite temporal. Pasaron el rechazo de certificado incorrecto,
+credenciales inválidas, repetición y revocación. Falta CI del APK 03 y
+[ensayo WiFi en el HTC](wifi-htc.md) con interrupción y reconexión.
+Sin migraciones nuevas. Sin permisos de audio o cámara. No cerrar la etapa.
 
 | Pregunta | Referencia vigente |
 |---|---|

@@ -6,6 +6,12 @@ import android.os.Build;
 import android.widget.TextView;
 
 public final class MainActivity extends Activity {
+    private final LinkPanel panel = new LinkPanel();
+
+    @Override protected void onDestroy() {
+        panel.close();
+        super.onDestroy();
+    }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -16,5 +22,6 @@ public final class MainActivity extends Activity {
         TextView result = findViewById(R.id.result);
         findViewById(R.id.check).setOnClickListener(view ->
                 result.setText(Probe.selfTest() ? R.string.success : R.string.failure));
+        panel.install(this);
     }
 }

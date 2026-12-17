@@ -1908,3 +1908,12 @@ credenciales en destino, protección de transporte, límites de intentos y
 revalidación de cada intento interno de proveedor. Antes de ofrecer revisión
 en varias peticiones hay que vincular y descartar las propuestas por sesión
 sin prolongar la autoridad del perfil. Ver ADR-0033.
+
+### Avance 06.3 · TD-104 y TD-109
+
+Invitado temporal, sin persistir secretos en el teléfono. El contador
+refleja pongs recibidos y puede diferir de la PC si se perdió una respuesta.
+Pendientes validación física por WiFi, persistencia de identidad protegida,
+rotación explícita, resistencia a saturación antes de TLS, diagnóstico
+de desconexión, audio y reposo. No asumir que un dispositivo rooteado
+es confiable para perfiles privados. Ver ADR 0037.
