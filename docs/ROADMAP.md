@@ -49,10 +49,10 @@ después.
 | 15 | Eventos ambientales, rutinas e iniciativa | Validar un sonido elegido y una rutina propuesta. Medir falsas alarmas, respetar silencios y comprobar que desactivar la rutina impide nuevos avisos. |
 | 16 | Personalidad, ojos, expresividad y ajustes de experiencia | Evaluar conversaciones espontáneas, cambios de tema, interrupciones y despedidas con varios usuarios sin regresiones de privacidad ni control. |
 
-## Primer bloque de la etapa 05
+## Etapa 05 · Secuencia y cierre
 
-Rama sugerida `feat/household-foundation`, creada desde main tras integrar
-la 04. Trabajar en este orden dentro de la misma etapa.
+Rama `feat/household-foundation`. Ver [evidencia de 05.5](milestones/0006-household-isolation.md).
+Antes de iniciar la 06, comprobar CI e integración del PR de hogar en main.
 
 1. Modelar hogar, persona, pertenencia y visitante. Definir ámbito personal,
    compartido y anterior sin propietario. Probar la matriz del

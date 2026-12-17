@@ -44,13 +44,17 @@ y la migración de 05.3b.
 **05.4 — Sesiones locales.** Ver [ADR-0033](adr/0033-local-sessions.md).
 Alta manual de terminal, rotación, caducidad, revocación, rechazo de peticiones
 repetidas, auditoría y entrada local al motor. La migración d71f39c284ae
-se ensayó sobre SQLite temporal. Pendientes las pruebas y actualización
-en Windows. Continuar en `feat/household-foundation`.
+se ensayó en SQLite temporal. El operador confirmó en Windows la actualización
+desde b649e1af308d pasando por c78f104a9de2 hasta d71f39c284ae. No repetirla.
 
-**Siguiente entrega, 05.5.** Escenario offline con dos integrantes e invitado,
-misma terminal, memoria, historiales y permisos. Verificar denegación antes
-de consultar IA, registrar evidencia y preparar el PR de la 05. La consola
-histórica continúa reservada al operador. No abrir la red.
+**05.5 — Validación integral sin red.** Ver [hito 0006](milestones/0006-household-isolation.md).
+Tres escenarios aprobados en desarrollo. La entrega añade pruebas y documentación
+sin cambios de esquema. Mantener la rama `feat/household-foundation` hasta el PR.
+
+**Punto de control.** Comprobar la validación local, el PR y la CI completa.
+Si el PR ya está integrado, verificar el historial y sincronizar main antes
+de iniciar la 06. Conservar la consola histórica fuera de la red. El próximo
+objetivo es emparejar el HTC y verificar el transporte local autenticado.
 
 ## Registro histórico hasta la etapa 04
 
