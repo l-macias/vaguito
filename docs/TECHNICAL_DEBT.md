@@ -1,5 +1,26 @@
 # Deuda tecnica y riesgos abiertos
 
+## Índice operativo para el paso a la 05
+
+El registro histórico conserva observaciones de implementaciones anteriores.
+Por ejemplo, TD-001 describe una carencia inicial. El motor de la etapa 04
+ya aplica controles económicos. Los riesgos de permisos y salida de datos
+siguen abiertos. Ver [arquitectura](ARCHITECTURE.md).
+
+| Revisión | Riesgos que condicionan la salida |
+|---|---|
+| 05 | TD-002, TD-097 y TD-103. Identidad y aislamiento antes de exponer la red |
+| 06–07 | TD-104. Comportamiento real de la terminal y reposo |
+| 08 | TD-099 y TD-105. Procesamiento local y destino permitido por clase de dato |
+| 09–10 | TD-106. Ejecución autorizada, duplicados y compatibilidad |
+| 11–12 | TD-100 y TD-107. Actualidad, caducidad y avisos |
+| 13–15 | TD-108. Consentimiento, incertidumbre y retención de señales |
+| 16 | Repeticiones, humor y ajustes de estilo sin impacto funcional |
+
+TD-098, TD-101 y TD-102 siguen abiertos. Revisar en la 05 el acceso a sus
+datos y diferir el ajuste de precisión. El orden oficial está en el
+[roadmap](ROADMAP.md).
+
 ## TD-001: Politica de costos de inteligencia artificial
 
 Prioridad: critica.
@@ -1794,3 +1815,54 @@ correcciones, vencimientos y olvido antes de promover sugerencias. Evaluar
 inferencias falsas y preferencias contradictorias. Un aviso proactivo debe
 tener suscripción independiente, fuente verificable y control de duplicados.
 Ver ADR-0025.
+
+## TD-101 — Calidad de la extracción y retención del origen
+
+La revisión exige alta explícita. Una clave nueva podría duplicar un
+concepto existente. Los filtros de riesgo y retractación pueden excluir
+declaraciones válidas o dejar pasar comentarios pasajeros. No hay revisión
+de historial antiguo ni promoción automática. Medir errores con frases
+inéditas y diseñar equivalencias, edición trazable y retención conjunta
+de memory_origins, mensajes y turnos técnicos antes de ampliar el alcance.
+
+## TD-102 — Selección semántica por turno
+
+Medir omisiones y selecciones irrelevantes, exposición de nombres de claves,
+latencia y consumo. El historial puede contener datos mencionados antes.
+Evaluar cómo tratar referencias indirectas sin reenviar historial al selector.
+Separar el acceso a datos actuales de la recuperación de preferencias. Una
+respuesta personalizada no verifica fechas deportivas ni habilita avisos.
+
+## TD-103 — Datos históricos y acceso por ámbito
+
+Resolver claves homónimas y registros sin dueño. Cerrar con pruebas de
+aislamiento del ADR-0028, migración en copia y verificación de recuperación.
+
+## TD-104 — HTC en reposo
+
+Medir detecciones omitidas, activaciones por TV, latencia, temperatura,
+desconexiones y retorno al reposo. Registrar modelo y versión del sistema.
+No depender de root para el protocolo de confianza.
+
+## TD-105 — Privacidad y capacidad local
+
+Probar denegación de destinos no permitidos antes de cualquier envío de
+datos, incluidas claves. Medir degradación sin Internet en la PC disponible.
+Sustituir permisos compartidos de los lanzadores de ensayo antes del uso
+concurrente en el hogar.
+
+## TD-106 — Dispositivos y efectos externos
+
+Verificar cada capacidad real por equipo y agente. Ensayar órdenes
+duplicadas, estado incierto, revocación y pérdida de conexión. Inventariar
+por separado cada decodificador Flow.
+
+## TD-107 — Actualidad de fuentes y avisos
+
+Comprobar fecha, fuente, zona horaria, noticias repetidas, cancelación y
+reinicio. Diferenciar un fallo de consulta de un resultado sin novedades.
+
+## TD-108 — Biometría y eventos ambientales
+
+Validar alta voluntaria, detección incierta, invitados, retiro de datos y
+silencio local. Registrar métricas sin conservar audio o imágenes de rutina.

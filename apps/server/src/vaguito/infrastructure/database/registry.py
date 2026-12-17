@@ -21,6 +21,7 @@ from vaguito.modules.conversation.infrastructure.turn_models import (
     ConversationTurnRecord,
     TurnResolutionRecord,
 )
+from vaguito.modules.memory.infrastructure.learning import MemoryOrigin
 from vaguito.modules.memory.infrastructure.repository import MemoryRecord
 
 __all__ = [
@@ -36,6 +37,7 @@ __all__ = [
     "ConversationMessageRecord",
     "ConversationRecord",
     "ConversationTurnRecord",
+    "MemoryOrigin",
     "MemoryRecord",
     "TurnResolutionRecord",
 ]

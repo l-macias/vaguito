@@ -38,3 +38,20 @@ autoriza temporalmente inferencia para el modelo en la base compartida
 durante cada turno y verifica la restauración antes de mostrar la respuesta.
 Un cierre forzoso puede dejar la política temporal hasta su vencimiento
 y exigir reponer la política original. No editar políticas en paralelo.
+
+## Selección automática opcional
+
+Con el proveedor autorizado, ejecutar desde la raíz del repositorio
+
+```bash
+uv run python -X utf8 -m vaguito.cli.natural --auto --aprender
+```
+
+Revisar la lista antes de autorizar CHARLAR. Para limitar el catálogo repetir
+--recuerdo con cada clave permitida. Si la lista está vacía, se omite la
+selección. Usar /sinmemoria para iniciar una conversación sin el selector.
+Con el catálogo habilitado, la consulta adicional comparte la frase y los
+nombres de las claves. El indicador de memoria adjunta muestra la selección
+del mensaje actual. Probar una consulta indirecta sobre un gusto personal,
+otra sobre un tema distinto y una pregunta general sin datos personales.
+Ver [ADR-0027](adr/0027-contextual-retrieval.md).

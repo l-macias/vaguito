@@ -1,5 +1,39 @@
 # Estado del proyecto
 
+## Punto de reanudación · 17 de diciembre de 2026
+
+**Etapa 04 validada localmente por el operador. Próxima etapa funcional
+05, hogar, identidad y permisos.** El PR de la 04 y su CI se comprueban
+en GitHub. Si ya se integró, partir del main sincronizado. Si sigue abierto,
+completar su revisión antes de iniciar la rama siguiente.
+
+| Pregunta | Referencia vigente |
+|---|---|
+| ¿Qué estamos construyendo? | [Visión del producto](PROJECT_VISION.md) |
+| ¿Qué sigue y cuándo termina? | [Roadmap](ROADMAP.md) |
+| ¿Cómo encajan los componentes? | [Arquitectura](ARCHITECTURE.md) |
+| ¿Qué hay que probar primero? | [Matriz de aislamiento de la 05](adr/0028-household-boundaries.md) |
+| ¿Cómo se entrega y se reanuda? | [Metodología](CONTRIBUTING.md) |
+| ¿Qué se difirió? | [Riesgos y deuda](TECHNICAL_DEBT.md) |
+
+**Primera entrega prevista.** Contratos de hogar, integrante, invitado,
+terminal y sesión con pruebas de aislamiento. La memoria actual usa claves
+globales. No asignar recuerdos históricos a una persona por deducción.
+Mantener escucha en localhost. No conectar todavía un cliente doméstico
+a la base real.
+
+**Base de partida.** Revisión Alembic esperada de la 04
+`81d4b76c02fa`. Esta actualización es documental y no migra datos.
+[Hito de aprendizaje revisado](milestones/0005-reviewed-learning.md).
+Las pruebas informadas no acreditan precisión semántica general,
+autenticación multiusuario ni integración física de voz.
+
+## Registro histórico hasta la etapa 04
+
+Las versiones, cifras, pendientes y próximos incrementos de las entradas
+anteriores describen su momento. Para planificar prevalecen el punto de
+reanudación superior y el roadmap. Actualizar ese punto al cerrar cada etapa.
+
 ## Version objetivo
 
 0.1.0 - Foundation
@@ -1388,9 +1422,28 @@ En Linux pasaron 114 pruebas selectivas con proveedor simulado y SQLite.
 Pendientes de validación quedan la charla natural real en Windows y CI.
 Sin migraciones. El aprendizaje persistente y los avisos son trabajo futuro.
 
-## Validación de conversación natural en Windows
+## Aprendizaje revisado — feat/intelligent-memory
 
-El [hito 0004](milestones/0004-first-natural-dialogue.md) registra nueve
-turnos reales con perfil autorizado. Se ajustaron las instrucciones sobre
-relevancia, cambios de tema y capacidades. Pendientes de validación quedan
-el comportamiento del ajuste con el proveedor real y la suite completa en CI.
+La charla natural con perfil autorizado se probó durante nueve turnos en
+Windows. La deducción contextual de una afición no se guardó como hecho.
+
+El nuevo modo opcional permite revisar declaraciones de la sesión y aceptar
+altas con evidencia por versión. Ver [guía](learning.md) y
+[ADR-0026](adr/0026-reviewed-learning.md). La revisión de base pasa de
+5b91ce703af2 a 81d4b76c02fa. En Linux pasaron 45 pruebas selectivas.
+Se verificaron migración, conservación de una entrada previa y reversión
+en SQLite temporal. Pendientes de validación quedan Windows, respuesta
+real del extractor, uso del dato en una sesión nueva y CI.
+
+## Recuperación contextual en feat/intelligent-memory
+
+Prueba real en Windows de alta revisada en una categoría nueva y posterior
+uso en una charla separada con la clave explícita. La respuesta mostró una
+referencia coherente con ese recuerdo. La conjetura sobre el calendario
+deportivo carecía de verificación externa. Esta prueba no demuestra
+selección automática ni acceso a eventos actuales.
+
+Se incorpora el modo opcional --auto de [ADR-0027](adr/0027-contextual-retrieval.md).
+Se verificaron 63 pruebas selectivas en Linux con SQLite y proveedor simulado.
+Pendientes de validación quedan el selector real y CI. La revisión de la
+base se mantiene en 81d4b76c02fa.
