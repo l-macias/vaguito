@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">Vaguito Terminal</string>
-    <string name="label">TERMINAL  /  05</string>
+    <string name="label">TERMINAL  /  06</string>
     <string name="status">Diagnóstico local</string>
     <string name="description">Más abajo podés probar el micrófono, el audio o la conexión.</string>
     <string name="network_title">WiFi · Invitado temporal</string>
@@ -21,13 +21,17 @@
     <string name="sound_done">Reproducción finalizada · Comprobá si oíste ambos grupos.</string>
     <string name="sound_failed">No se pudo reproducir el audio local.</string>
     <string name="sound_stopped">Prueba de audio cancelada.</string>
-    <string name="mic_start">Probar micrófono · 20 s</string>
+    <string name="mic_start">Detectar sonidos · 20 s</string>
     <string name="mic_stop">Detener micrófono</string>
-    <string name="mic_idle">Medición local. No se guarda ni se envía audio.</string>
+    <string name="mic_idle">Dejá 3 segundos de silencio al empezar. Sin guardar ni enviar audio.</string>
     <string name="mic_ready">Permiso concedido. Tocá de nuevo para iniciar.</string>
     <string name="mic_denied">Sin permiso. Podés habilitar el micrófono en Ajustes de la app.</string>
     <string name="mic_running">Micrófono activo · Esperando señal</string>
-    <string name="mic_level">Activo · %1$d dBFS · Máximo %2$d dBFS</string>
-    <string name="mic_end">Detenido · Mínimo %1$d dBFS · Máximo %2$d dBFS</string>
+    <string name="mic_calibration">Midiendo el ambiente · %1$d s</string>
+    <string name="mic_waiting">Ambiente</string>
+    <string name="mic_detected">Sonido detectado</string>
+    <string name="mic_level">%1$s · Eventos %2$d\nNivel %3$d dBFS · Fondo %4$d dBFS</string>
+    <string name="mic_short">Prueba interrumpida antes de medir el ambiente.</string>
+    <string name="mic_end">Detenido · Eventos %1$d · Fondo %2$d dBFS\nMínimo %3$d dBFS · Máximo %4$d dBFS</string>
     <string name="mic_error">No se pudo leer el micrófono. Revisá el permiso y las otras apps.</string>
 </resources>

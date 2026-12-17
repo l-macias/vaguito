@@ -73,7 +73,7 @@ permanece desactivada. Mantener los datos históricos y las consolas fuera de la
    Medir nivel de voz y silencio en el HTC con inicio y parada visibles,
    sin guardar ni transmitir audio. Verificar denegación, liberación y
    recuperación. Mantener disponible el control por scrcpy.
-2. **07.2 · Activación.** Evaluar detección local de «Vaguito», consumo,
+2. **07.2 · Activación.** Probar [actividad sonora local](adr/0040-adaptive-sound.md) y evaluar detección local de «Vaguito», consumo,
    falsas activaciones con TV y comportamiento con pantalla apagada.
    Medir reposo y recuperación sin depender de USB.
 3. **07.3 · Conversación.** Integrar transcripción y respuesta hablada

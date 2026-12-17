@@ -45,6 +45,11 @@ jobs:
           javac --release 17 -d "$RUNNER_TEMP/classes" app/src/release/java/dev/vaguito/terminal/SignalLevel.java checks/SignalLevelCheck.java
           java -cp "$RUNNER_TEMP/classes" dev.vaguito.terminal.SignalLevelCheck
 
+      - name: Test adaptive sound detection
+        run: |
+          javac --release 17 -d "$RUNNER_TEMP/classes" app/src/release/java/dev/vaguito/terminal/SoundActivity.java checks/SoundActivityCheck.java
+          java -cp "$RUNNER_TEMP/classes" dev.vaguito.terminal.SoundActivityCheck
+
       - name: Verify Gradle distribution
         run: |
           curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-redir '=https' \

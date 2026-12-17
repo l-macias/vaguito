@@ -64,7 +64,9 @@ final class MicCheck {
 
     private void measure(Activity activity) {
         Thread owner = Thread.currentThread();
-        short[] samples = new short[1600];
+        SoundActivity detector = new SoundActivity();
+        short[] samples = new short[SoundActivity.FRAME];
+        int used = 0;
         AudioRecord recorder = null;
         int low = 1;
         int high = -91;
@@ -79,7 +81,7 @@ final class MicCheck {
             if (activity.checkSelfPermission(Manifest.permission.RECORD_AUDIO)
                     != PackageManager.PERMISSION_GRANTED) throw new SecurityException();
             recorder = new AudioRecord(MediaRecorder.AudioSource.MIC, rate, mono, pcm,
-                    Math.max(min, samples.length * 4));
+                    Math.max(min, samples.length * 8));
             if (recorder.getState() != AudioRecord.STATE_INITIALIZED) throw new IllegalStateException();
             if (owner.isInterrupted()) return;
             recorder.startRecording();
@@ -88,19 +90,31 @@ final class MicCheck {
             }
             long end = SystemClock.elapsedRealtime() + 20000L;
             while (!owner.isInterrupted() && SystemClock.elapsedRealtime() < end) {
-                Thread.sleep(100);
-                int n = recorder.read(samples, 0, samples.length, AudioRecord.READ_NON_BLOCKING);
+                int n = recorder.read(samples, used, samples.length - used,
+                        AudioRecord.READ_NON_BLOCKING);
                 if (n < 0) throw new IllegalStateException();
-                if (n == 0) continue;
-                int level = SignalLevel.rms(samples, n);
+                if (n == 0) {
+                    Thread.sleep(15);
+                    continue;
+                }
+                used += n;
+                if (used < samples.length) continue;
+                int level = SignalLevel.rms(samples, used);
                 Arrays.fill(samples, (short) 0);
+                used = 0;
                 low = Math.min(level, low);
                 high = Math.max(level, high);
-                int peak = high;
+                detector.update(level);
+                String label = detector.ready()
+                        ? activity.getString(R.string.mic_level,
+                                activity.getString(detector.active()
+                                        ? R.string.mic_detected : R.string.mic_waiting),
+                                detector.events(), level, detector.floor())
+                        : activity.getString(R.string.mic_calibration, detector.secondsLeft());
                 activity.runOnUiThread(() -> {
                     if (worker != owner || owner.isInterrupted()) return;
                     meter.setProgress(level + 90);
-                    state.setText(activity.getString(R.string.mic_level, level, peak));
+                    state.setText(label);
                 });
             }
         } catch (InterruptedException stopped) {
@@ -113,7 +127,9 @@ final class MicCheck {
             String message = failed ? activity.getString(R.string.mic_error)
                     : high < -90 ? activity.getString(owner.isInterrupted()
                             ? R.string.mic_idle : R.string.mic_error)
-                    : activity.getString(R.string.mic_end, low, high);
+                    : !detector.ready() ? activity.getString(R.string.mic_short)
+                    : activity.getString(R.string.mic_end, detector.events(), detector.floor(),
+                            low, high);
             activity.runOnUiThread(() -> {
                 if (worker != owner) return;
                 worker = null;

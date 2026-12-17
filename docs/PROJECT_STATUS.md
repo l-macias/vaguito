@@ -2,14 +2,16 @@
 
 ## Punto de reanudación · 17 de diciembre de 2026
 
-**Etapa 07.1 · Medidor local de micrófono.** Aplicar en `feat/voice`
-desde main actualizado tras integrar la etapa 06. El operador informó
-el PR y una prueba satisfactoria de diez minutos con pantalla apagada.
-No se registró el estado interno de Doze. Ver TD-104.
+**Etapa 07.2a · Detección de actividad sonora.** Rama `feat/voice`.
+El [medidor 07.1](adr/0039-local-microphone.md) funcionó en el HTC M8.
+Una lectura terminó con extremos de −78 y −56 dBFS. El operador ya ensayó
+distancias. No se atribuyen esos extremos a distancias ni se fija un
+umbral absoluto a partir de ellos.
 
-El paquete prepara Terminal 05. Pendientes Android Lab, firma, instalación
-y [ensayo físico del micrófono](adr/0039-local-microphone.md).
-Sin cambios en el servidor ni el esquema `d71f39c284ae`.
+Terminal 06 incorpora la [prueba de actividad sonora](adr/0040-adaptive-sound.md).
+Pendientes compilación Android Lab, firma y ensayo físico de dos eventos.
+La palabra de activación sigue pendiente en 07.2. Mantener la etapa activa.
+Sin cambios en el servidor, los permisos o el esquema `d71f39c284ae`.
 
 ## Evidencia anterior · Etapa 06
 

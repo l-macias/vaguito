@@ -1934,3 +1934,10 @@ HTC. La continuidad observada con pantalla apagada y USB conectado cubre
 diez minutos según el operador. En 07 medir reposo profundo, batería, temperatura
 y recuperación sin USB. Quedan abiertas la identidad persistente, la
 custodia tras reinicio y la resistencia a saturación antes de TLS.
+
+### 07.2a · TD-104
+
+La energía relativa distingue cambios del ambiente. Puede incluir TV
+y música o perder voz débil. Revisar esos casos en el HTC y evaluar el
+motor de activación por separado. No usar el contador para identificar
+al hablante ni para habilitar envíos. Ver ADR 0040.
