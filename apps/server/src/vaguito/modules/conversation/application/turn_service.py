@@ -1,6 +1,6 @@
 from collections.abc import Callable
 from datetime import UTC, datetime
-from uuid import UUID
+from uuid import UUID, uuid5
 
 from vaguito.modules.conversation.application.context_builder import ContextBuilder
 from vaguito.modules.conversation.domain.entities import Conversation
@@ -51,8 +51,26 @@ class ConversationService:
         with self._turns.ownership(command.request_id):
             return await self._submit_owned(command)
 
-    async def _submit_owned(self, command: TurnCommand) -> TurnResult:
-        previous = await self._conversations.get(command.conversation_id)
+    async def submit_isolated(
+        self, *, request_id: UUID, content: str, system_instruction: str
+    ) -> TurnResult:
+        """Claim against the exact empty revision. Never reuse chat history or memories."""
+        now = self._clock()
+        previous = Conversation(
+            id=uuid5(request_id, "vaguito-isolated-v1"),
+            created_at=now,
+            updated_at=now,
+            system_instruction=system_instruction,
+        )
+        command = TurnCommand(request_id=request_id, conversation_id=previous.id, content=content)
+        with self._turns.ownership(request_id):
+            await self._conversations.create(previous)
+            return await self._submit_owned(command, initial=previous)
+
+    async def _submit_owned(
+        self, command: TurnCommand, *, initial: Conversation | None = None
+    ) -> TurnResult:
+        previous = initial or await self._conversations.get(command.conversation_id)
         current, user = previous.append(
             role=ConversationRole.USER, content=command.content, now=self._clock()
         )
