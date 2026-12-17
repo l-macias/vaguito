@@ -13,6 +13,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 final class LinkPanel {
+    private final MicCheck mic = new MicCheck();
     private final SoundCheck sound = new SoundCheck();
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile GuestLink current;
@@ -21,6 +22,7 @@ final class LinkPanel {
         LinearLayout container = activity.findViewById(R.id.content);
         activity.getLayoutInflater().inflate(R.layout.link, container, true);
         sound.install(activity);
+        mic.install(activity, sound);
         EditText address = activity.findViewById(R.id.endpoint);
         EditText pin = activity.findViewById(R.id.code);
         Button button = activity.findViewById(R.id.connect);
@@ -96,7 +98,12 @@ final class LinkPanel {
         if (old != null) worker.execute(old::close);
     }
 
+    void pause() { mic.stop(); }
+
+    void permissionResult(int request, int[] grants) { mic.permissionResult(request, grants); }
+
     void close() {
+        mic.stop();
         sound.close();
         stop();
         worker.shutdown();

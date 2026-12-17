@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">Vaguito Terminal</string>
-    <string name="label">TERMINAL  /  04</string>
+    <string name="label">TERMINAL  /  05</string>
     <string name="status">Diagnóstico local</string>
-    <string name="description">Más abajo podés probar el audio o vincular la PC.</string>
+    <string name="description">Más abajo podés probar el micrófono, el audio o la conexión.</string>
     <string name="network_title">WiFi · Invitado temporal</string>
     <string name="endpoint">Dirección y huella de la PC</string>
     <string name="code">Código de 12 dígitos</string>
@@ -21,4 +21,13 @@
     <string name="sound_done">Reproducción finalizada · Comprobá si oíste ambos grupos.</string>
     <string name="sound_failed">No se pudo reproducir el audio local.</string>
     <string name="sound_stopped">Prueba de audio cancelada.</string>
+    <string name="mic_start">Probar micrófono · 20 s</string>
+    <string name="mic_stop">Detener micrófono</string>
+    <string name="mic_idle">Medición local. No se guarda ni se envía audio.</string>
+    <string name="mic_ready">Permiso concedido. Tocá de nuevo para iniciar.</string>
+    <string name="mic_denied">Sin permiso. Podés habilitar el micrófono en Ajustes de la app.</string>
+    <string name="mic_running">Micrófono activo · Esperando señal</string>
+    <string name="mic_level">Activo · %1$d dBFS · Máximo %2$d dBFS</string>
+    <string name="mic_end">Detenido · Mínimo %1$d dBFS · Máximo %2$d dBFS</string>
+    <string name="mic_error">No se pudo leer el micrófono. Revisá el permiso y las otras apps.</string>
 </resources>

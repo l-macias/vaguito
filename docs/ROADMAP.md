@@ -52,7 +52,7 @@ después.
 ## Etapa 06 · Orden de implementación
 
 Rama `feat/android-terminal` desde main en `f6dc8fc`.
-[Validación física completada](milestones/0010-terminal-validation.md). Pendiente integrar el PR.
+[Validación física completada](milestones/0010-terminal-validation.md). El inicio de 07 requiere el PR de 06 integrado en main.
 
 1. Verificar herramientas de Windows, API y ABI del HTC por USB. Probar
    [el contrato de diagnóstico](adr/0034-terminal-probe.md) dentro del proceso.
@@ -69,7 +69,7 @@ permanece desactivada. Mantener los datos históricos y las consolas fuera de la
 
 ## Etapa 07 · Orden propuesto tras integrar la 06
 
-1. **07.1 · Micrófono local.** Solicitar permiso al iniciar la prueba.
+1. **[07.1 · Micrófono local](adr/0039-local-microphone.md).** Solicitar permiso al iniciar la prueba.
    Medir nivel de voz y silencio en el HTC con inicio y parada visibles,
    sin guardar ni transmitir audio. Verificar denegación, liberación y
    recuperación. Mantener disponible el control por scrcpy.

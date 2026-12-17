@@ -8,7 +8,7 @@ controló el HTC mediante scrcpy por USB. El intercambio de la app usó WiFi.
 | Ensayo físico | Resultado observado |
 |---|---|
 | [Audio local](../adr/0038-local-audio.md) | Se oyeron dos notas y luego tres. Al apagar la pantalla entre los grupos se oyó el final. |
-| Pantalla apagada con USB | La PC siguió recibiendo pings durante al menos cinco minutos. |
+| Pantalla apagada con USB | La PC siguió recibiendo pings durante diez minutos según el operador. No se obtuvo una lectura de Doze. |
 | Cierre del servidor | El HTC pasó al estado de reintento. |
 | Revocación con servidor activo | Tras dos pings aceptados, el servidor revocó la primera terminal y rechazó una solicitud nueva de esa identidad. |
 | Recuperación | Con la misma huella TLS y un segundo código de un uso, la nueva terminal obtuvo dos pings autenticados. |

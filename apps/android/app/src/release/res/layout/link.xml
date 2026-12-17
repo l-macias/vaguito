@@ -1,4 +1,14 @@
 <merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <Button android:id="@+id/mic" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="18dp"
+        android:text="@string/mic_start" android:background="@drawable/action"
+        android:textColor="#092338" android:textAllCaps="false"/>
+    <ProgressBar android:id="@+id/meter" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="12dp"
+        android:layout_marginTop="10dp" android:max="90" android:saveEnabled="false"/>
+    <TextView android:id="@+id/mic_state" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:gravity="center" android:saveEnabled="false"
+        android:text="@string/mic_idle" android:textColor="#FFD393"/>
     <Button android:id="@+id/sound" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="18dp"
         android:text="@string/sound_start" android:background="@drawable/action"

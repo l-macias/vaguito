@@ -2,10 +2,16 @@
 
 ## Punto de reanudación · 17 de diciembre de 2026
 
-**Etapa 06 · Validación funcional completada. Integración pendiente.**
-El PR #11 integró la etapa 05 en `f6dc8fc`. El operador mostró main y
-origin/main sincronizadas y sin cambios. Rama activa para la 06
-`feat/android-terminal`. Esquema vigente `d71f39c284ae`.
+**Etapa 07.1 · Medidor local de micrófono.** Aplicar en `feat/voice`
+desde main actualizado tras integrar la etapa 06. El operador informó
+el PR y una prueba satisfactoria de diez minutos con pantalla apagada.
+No se registró el estado interno de Doze. Ver TD-104.
+
+El paquete prepara Terminal 05. Pendientes Android Lab, firma, instalación
+y [ensayo físico del micrófono](adr/0039-local-microphone.md).
+Sin cambios en el servidor ni el esquema `d71f39c284ae`.
+
+## Evidencia anterior · Etapa 06
 
 **06.1 — Contrato e inventario.** Ver [ADR-0034](adr/0034-terminal-probe.md).
 Intercambio ping/pong de invitado probado dentro del servidor. Sin cambios
@@ -32,12 +38,6 @@ intercambio durante una prueba breve de pantalla apagada con USB.
 El HTC reprodujo el audio y mantuvo los pings con la pantalla apagada.
 El servidor activo rechazó la identidad revocada y admitió la segunda alta.
 Sin migraciones nuevas. El ensayo mantiene aislados los datos personales.
-
-**Próximo paso.** Revisar el PR de feat/android-terminal hacia main.
-Comprobar Android Lab y Continuous Integration antes del merge.
-Después de integrar y sincronizar main, iniciar 07.1 según el
-[roadmap](ROADMAP.md). Conservar como pendientes las pruebas de reposo
-profundo y operación sin USB. Ver TD-104 y TD-109.
 
 | Pregunta | Referencia vigente |
 |---|---|

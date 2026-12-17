@@ -1931,6 +1931,6 @@ requieren evidencia separada. No mantener despierto el equipo para simularla.
 [Hito 0010](milestones/0010-terminal-validation.md). Validados audio local
 en curso, rechazo tras revocación con servidor activo y nueva alta en el
 HTC. La continuidad observada con pantalla apagada y USB conectado cubre
-al menos cinco minutos. En 07 medir reposo profundo, batería, temperatura
+diez minutos según el operador. En 07 medir reposo profundo, batería, temperatura
 y recuperación sin USB. Quedan abiertas la identidad persistente, la
 custodia tras reinicio y la resistencia a saturación antes de TLS.

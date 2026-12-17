@@ -24,7 +24,10 @@ grep -F "package: name='dev.vaguito.terminal'" "$tmp/info"
 grep -F "sdkVersion:'23'" "$tmp/info"
 if grep -q '^application-debuggable' "$tmp/info"; then fail 'APK depurable.'; fi
 "$tools/aapt" dump permissions "$apk" > "$tmp/permissions"
-[[ $(grep 'uses-permission' "$tmp/permissions" | tr -d '\r' | sed 's/[[:space:]]*$//') == "uses-permission: name='android.permission.INTERNET'" ]] || fail 'Permisos inesperados.'
+actual=$(grep 'uses-permission' "$tmp/permissions" | tr -d '\r' | sed 's/[[:space:]]*$//' | LC_ALL=C sort)
+expected="uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.RECORD_AUDIO'"
+[[ "$actual" == "$expected" ]] || fail 'Permisos inesperados.'
 signer=("$java" -jar "$tools/lib/apksigner.jar")
 if "${signer[@]}" verify "$apk" >/dev/null 2>&1; then fail 'El APK ya está firmado.'; fi
 IFS= read -rs -p 'Contraseña local de terminal.p12: ' pass

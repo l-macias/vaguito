@@ -2,7 +2,7 @@ name: Android Lab
 
 on:
   push:
-    branches: [feat/android-terminal, main]
+    branches: [feat/android-terminal, feat/voice, main]
     paths: ['apps/android/**', '.github/workflows/android.yml']
   pull_request:
     branches: [main]
@@ -42,6 +42,8 @@ jobs:
         run: |
           javac --release 17 -d "$RUNNER_TEMP/classes" app/src/main/java/dev/vaguito/terminal/Probe.java checks/ProbeCheck.java
           java -cp "$RUNNER_TEMP/classes" ProbeCheck
+          javac --release 17 -d "$RUNNER_TEMP/classes" app/src/release/java/dev/vaguito/terminal/SignalLevel.java checks/SignalLevelCheck.java
+          java -cp "$RUNNER_TEMP/classes" dev.vaguito.terminal.SignalLevelCheck
 
       - name: Verify Gradle distribution
         run: |

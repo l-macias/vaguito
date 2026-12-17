@@ -8,6 +8,16 @@ import android.widget.TextView;
 public final class MainActivity extends Activity {
     private final LinkPanel panel = new LinkPanel();
 
+    @Override protected void onPause() {
+        panel.pause();
+        super.onPause();
+    }
+
+    @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] grants) {
+        super.onRequestPermissionsResult(request, permissions, grants);
+        panel.permissionResult(request, grants);
+    }
+
     @Override protected void onDestroy() {
         panel.close();
         super.onDestroy();
