@@ -18,6 +18,7 @@ anotan en [deuda técnica](TECHNICAL_DEBT.md) con la etapa de revisión.
 | 02 | Historial acotado, turnos durables y recuperación | [Conversación real](milestones/0002-first-real-conversation.md) |
 | 03 | Memoria explícita y conversación natural con perfil elegido | [Memoria persistente](milestones/0003-first-real-persistent-memory.md) y [charla natural](milestones/0004-first-natural-dialogue.md) |
 | 04 | Aprendizaje revisado y selección contextual opcional | [Evidencia y límites](milestones/0005-reviewed-learning.md) |
+| 05 | Hogar, sesiones y aislamiento por integrante | [Validación offline](milestones/0006-household-isolation.md) · PR #11 |
 
 No reabrir estas etapas para pulir el tono. Los defectos que vulneren
 privacidad, estabilidad, integridad o coste se corrigen al detectarlos.
@@ -26,7 +27,6 @@ privacidad, estabilidad, integridad o coste se corrigen al detectarlos.
 
 | Etapa | Entrega | Prueba de salida |
 |---|---|---|
-| 05 | Hogar, integrantes, invitado, dispositivos, sesiones y permisos | Dos personas usan la misma clave sin filtraciones. Un invitado, una terminal revocada y una petición sin permiso quedan fuera de los datos privados. Los datos antiguos se conservan sin asignación implícita. |
 | 06 | Terminal Android y transporte local autenticado | El HTC se vincula y reconecta por WiFi, intercambia un evento y reproduce audio de prueba. Una terminal no vinculada queda bloqueada. Se registra una prueba con pantalla apagada. |
 | 07 | Activación, escucha, transcripción, respuesta hablada y vuelta al reposo | Con pantalla apagada, «Vaguito» inicia un diálogo de dos turnos. Probar una orden sin pausa, interrupción, silencio, ruido de TV y corte de red. La cámara permanece apagada. |
 | 08 | Ejecución local y degradación sin proveedor externo | Medir latencia, memoria y CPU en el equipo disponible. Demostrar una interacción local sin Internet y bloquear un destino externo prohibido. Documentar límites reales. |
@@ -49,23 +49,19 @@ después.
 | 15 | Eventos ambientales, rutinas e iniciativa | Validar un sonido elegido y una rutina propuesta. Medir falsas alarmas, respetar silencios y comprobar que desactivar la rutina impide nuevos avisos. |
 | 16 | Personalidad, ojos, expresividad y ajustes de experiencia | Evaluar conversaciones espontáneas, cambios de tema, interrupciones y despedidas con varios usuarios sin regresiones de privacidad ni control. |
 
-## Etapa 05 · Secuencia y cierre
+## Etapa 06 · Orden de implementación
 
-Rama `feat/household-foundation`. Ver [evidencia de 05.5](milestones/0006-household-isolation.md).
-Antes de iniciar la 06, comprobar CI e integración del PR de hogar en main.
+Rama propuesta `feat/android-terminal` desde main en `f6dc8fc`.
 
-1. Modelar hogar, persona, pertenencia y visitante. Definir ámbito personal,
-   compartido y anterior sin propietario. Probar la matriz del
-   [ADR-0028](adr/0028-household-boundaries.md) con casos permitidos y denegados.
-2. Persistir identidades y propiedad. Ensayar en una copia con datos de la
-   04. Resolver claves homónimas, conservar versiones, turnos y procedencia.
-   Verificar reversión antes de tocar datos reales.
-3. Propagar el contexto de acceso por memoria, conversación, selección,
-   aprendizaje y recuperación. Probar aislamiento antes de consultar IA.
-4. Registrar terminales y sesiones revocables. Definir cómo se autentica
-   una petición local, cómo caduca y cómo se audita una denegación.
-5. Ejecutar el escenario completo con dos usuarios y un invitado, sin red
-   externa. Cerrar el PR y registrar la evidencia antes de abrir la 06.
+1. Verificar herramientas de Windows, API y ABI del HTC por USB. Probar
+   [el contrato de diagnóstico](adr/0034-terminal-probe.md) dentro del proceso.
+2. Confirmar compilación compatible y definir la confianza inicial, el canal
+   cifrado, la custodia de secretos y los límites de intentos. Probar rechazo
+   de servidor y terminal no autorizados antes de abrir la LAN.
+3. Instalar la app mínima por USB. Vincular una terminal de prueba, intercambiar
+   el evento por WiFi, cortar la conexión y verificar reconexión sin duplicados.
+4. Reproducir audio local de prueba y comprobar pantalla apagada, reposo,
+   revocación y recuperación con el HTC real. Registrar evidencia y cerrar el PR.
 
-Fuera de esta etapa quedan una app Android completa, biometría, modelos
-nuevos, automatizaciones, noticias, estética y ajuste de personalidad.
+La palabra de activación y la captura de voz corresponden a 07. La cámara
+permanece desactivada. Mantener los datos históricos y las consolas fuera de la LAN.

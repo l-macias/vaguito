@@ -2,18 +2,30 @@
 
 ## Punto de reanudación · 17 de diciembre de 2026
 
-**Etapa 05 activa · Hogar, identidad y permisos.** El operador confirmó
-CI y la integración del PR #10 en main (`712937b`). La etapa 04 queda
-cerrada. Rama del primer bloque: `feat/household-foundation`.
+**Etapa 06 activa · Terminal Android y transporte local autenticado.**
+El PR #11 integró la etapa 05 en `f6dc8fc`. El operador mostró main y
+origin/main sincronizadas y sin cambios. Rama propuesta para la 06
+`feat/android-terminal`. Esquema vigente `d71f39c284ae`.
+
+**06.1 — Contrato e inventario.** Ver [ADR-0034](adr/0034-terminal-probe.md).
+Intercambio ping/pong de invitado probado dentro del servidor. Sin cambios
+de esquema ni puertos expuestos. Pendiente verificar el HTC por USB, SDK
+y JDK disponibles en Windows. El diagnóstico se entrega fuera del repositorio.
+
+**Próximo bloque, 06.2.** Resolver la cadena de compilación y el mecanismo
+de emparejamiento y transporte autenticado para Android según el inventario.
+No habilitar tráfico LAN sin verificar la identidad del servidor y del equipo.
 
 | Pregunta | Referencia vigente |
 |---|---|
 | ¿Qué estamos construyendo? | [Visión del producto](PROJECT_VISION.md) |
 | ¿Qué sigue y cuándo termina? | [Roadmap](ROADMAP.md) |
 | ¿Cómo encajan los componentes? | [Arquitectura](ARCHITECTURE.md) |
-| ¿Qué hay que probar primero? | [Matriz de aislamiento de la 05](adr/0028-household-boundaries.md) |
+| ¿Qué hay que probar primero? | [Contrato de la terminal](adr/0034-terminal-probe.md) |
 | ¿Cómo se entrega y se reanuda? | [Metodología](CONTRIBUTING.md) |
 | ¿Qué se difirió? | [Riesgos y deuda](TECHNICAL_DEBT.md) |
+
+## Registro de la etapa 05 integrada
 
 **05.1 — Contratos y autorización.** Se incorpora el módulo household
 con identidades, ámbitos y política de acceso. Se prueba con metadatos en
@@ -48,13 +60,8 @@ se ensayó en SQLite temporal. El operador confirmó en Windows la actualizació
 desde b649e1af308d pasando por c78f104a9de2 hasta d71f39c284ae. No repetirla.
 
 **05.5 — Validación integral sin red.** Ver [hito 0006](milestones/0006-household-isolation.md).
-Tres escenarios aprobados en desarrollo. La entrega añade pruebas y documentación
-sin cambios de esquema. Mantener la rama `feat/household-foundation` hasta el PR.
-
-**Punto de control.** Comprobar la validación local, el PR y la CI completa.
-Si el PR ya está integrado, verificar el historial y sincronizar main antes
-de iniciar la 06. Conservar la consola histórica fuera de la red. El próximo
-objetivo es emparejar el HTC y verificar el transporte local autenticado.
+Tres escenarios aprobados en desarrollo e integración confirmada por Git.
+La consola histórica continúa reservada al operador local.
 
 ## Registro histórico hasta la etapa 04
 
