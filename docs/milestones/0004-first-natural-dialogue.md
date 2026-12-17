@@ -14,7 +14,7 @@ no disponibles y retomó un tema tras un cambio explícito. Interpretó un
 pedido de moderación como una prohibición absoluta. Las afirmaciones sobre
 el mercado de pases no contaban con una consulta de actualidad.
 
-Se ajustó la instrucción de conversación sin añadir reglas sobre temas
+Se preparó un ajuste de la instrucción de conversación sin añadir reglas sobre temas
 concretos ni cambiar los recuerdos. La prueba simulada comprueba el envío
 de la corrección como historial, sin edición del perfil. Falta medir con el
 proveedor real si el estilo mejora. La charla no prueba aprendizaje entre
