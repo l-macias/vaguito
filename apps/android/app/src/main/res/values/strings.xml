@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Vaguito Lab</string>
+    <string name="brand">Vaguito</string>
+    <string name="label">TERMINAL  /  01</string>
+    <string name="device_info">%1$s · Android %2$s · API %3$d</string>
+    <string name="status">Sin conexión a la PC</string>
+    <string name="description">Verificá el formato de los mensajes de prueba en este teléfono.</string>
+    <string name="check">Probar en el teléfono</string>
+    <string name="pending">Prueba local pendiente</string>
+    <string name="success">Prueba local correcta · ping / pong</string>
+    <string name="failure">Falló la prueba local</string>
+    <style name="VaguitoTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B1524</item>
+        <item name="android:colorAccent">#74E5CA</item>
+        <item name="android:statusBarColor">#0B1524</item>
+        <item name="android:navigationBarColor">#0B1524</item>
+    </style>
+</resources>

@@ -1908,3 +1908,29 @@ credenciales en destino, protección de transporte, límites de intentos y
 revalidación de cada intento interno de proveedor. Antes de ofrecer revisión
 en varias peticiones hay que vincular y descartar las propuestas por sesión
 sin prolongar la autoridad del perfil. Ver ADR-0033.
+
+### Avance 06.3 · TD-104 y TD-109
+
+Invitado temporal, sin persistir secretos en el teléfono. El contador
+refleja pongs recibidos y puede diferir de la PC si se perdió una respuesta.
+Pendientes validación física por WiFi, persistencia de identidad protegida,
+rotación explícita, resistencia a saturación antes de TLS, diagnóstico
+de desconexión, audio y reposo. No asumir que un dispositivo rooteado
+es confiable para perfiles privados. Ver ADR 0037.
+
+### Avance 06.4 · TD-104
+
+La prueba física 0009 confirmó recuperación WiFi y continuidad con pantalla
+apagada durante un intervalo breve. Pendientes reposo prolongado y audio en
+el HTC. El WAV del ADR 0038 prueba una reproducción en curso. La activación
+desde reposo, el comportamiento sin USB y la persistencia después de reiniciar
+requieren evidencia separada. No mantener despierto el equipo para simularla.
+
+### Cierre funcional 06 · TD-104 y TD-109
+
+[Hito 0010](milestones/0010-terminal-validation.md). Validados audio local
+en curso, rechazo tras revocación con servidor activo y nueva alta en el
+HTC. La continuidad observada con pantalla apagada y USB conectado cubre
+al menos cinco minutos. En 07 medir reposo profundo, batería, temperatura
+y recuperación sin USB. Quedan abiertas la identidad persistente, la
+custodia tras reinicio y la resistencia a saturación antes de TLS.

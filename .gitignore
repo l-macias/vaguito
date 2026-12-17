@@ -49,3 +49,8 @@ Desktop.ini
 # Allow public secrets template
 !.env.secrets.example
 *.turn-lock
+*.p12
+*.pfx
+*.idsig
+*.key
+/apps/android/unsigned/

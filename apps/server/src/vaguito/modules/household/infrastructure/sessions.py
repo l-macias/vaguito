@@ -194,7 +194,9 @@ class LocalSessions:
                 update(SessionRecord).where(SessionRecord.id == session_id).values(revoked=True)
             )
 
-    async def _admit(self, request: LocalRequest, source: _RequestIdentity) -> UUID:
+    async def _admit(
+        self, request: LocalRequest, source: _RequestIdentity, *, probe: bool
+    ) -> Identity:
         async with self._write() as session:
             now = utc(self._clock())
             device = await session.get(TerminalRecord, request.terminal.id)
@@ -210,8 +212,11 @@ class LocalSessions:
             identity = await source.current(session, source.binding)
             if identity is None or not identity.active_at(now):
                 raise AccessDenied()
-            if identity.membership is None or identity.terminal.channel is not Channel.PRIVATE:
-                raise _NotPrivate()
+            if probe:
+                if identity.membership is not None:
+                    raise _WrongScope()
+            elif identity.membership is None or identity.terminal.channel is not Channel.PRIVATE:
+                raise _WrongScope()
             # Expired credentials stay retired even after a backwards wall-clock adjustment.
             await session.execute(
                 update(SessionRecord)
@@ -224,26 +229,23 @@ class LocalSessions:
             if await session.get(AdmissionRecord, digest) is not None:
                 raise _Replay()
             session.add(AdmissionRecord(digest=digest, expires_at=identity.session.expires_at))
-            return identity.membership.id
+            return identity
 
     @asynccontextmanager
-    async def private_request(self, request: LocalRequest) -> AsyncGenerator[PrivateProfile]:
-        """Consume one request before any business effect, including failed or unknown turns."""
+    async def _authorized(
+        self, request: LocalRequest, *, probe: bool
+    ) -> AsyncGenerator[tuple[_RequestIdentity, Identity]]:
         binding = Binding(terminal_id=request.terminal.id, session_id=request.session.id)
         source = _RequestIdentity(binding)
         stage = "authentication"
         try:
-            member = await self._admit(request, source)
+            identity = await self._admit(request, source, probe=probe)
             stage = "permission"
-            profile = await PrivateProfile.open(
-                self._db, source=source, binding=binding, membership_id=member, clock=self._clock
-            )
-            yield profile
-            await profile.check(Operation.OUTPUT)
+            yield source, identity
         except AccessDenied as error:
             if isinstance(error, _Replay):
                 stage = "replay"
-            elif isinstance(error, _NotPrivate):
+            elif isinstance(error, _WrongScope):
                 stage = "permission"
             async with self._write() as session:
                 session.add(
@@ -258,10 +260,30 @@ class LocalSessions:
         finally:
             source.closed = True
 
+    async def admit_probe(self, request: LocalRequest) -> None:
+        """Consume a guest ping. Never expose a binding, profile or session secret."""
+        async with self._authorized(request, probe=True):
+            pass
+
+    @asynccontextmanager
+    async def private_request(self, request: LocalRequest) -> AsyncGenerator[PrivateProfile]:
+        async with self._authorized(request, probe=False) as (source, identity):
+            if identity.membership is None:
+                raise AccessDenied()
+            profile = await PrivateProfile.open(
+                self._db,
+                source=source,
+                binding=source.binding,
+                membership_id=identity.membership.id,
+                clock=self._clock,
+            )
+            yield profile
+            await profile.check(Operation.OUTPUT)
+
 
 class _Replay(AccessDenied):
     pass
 
 
-class _NotPrivate(AccessDenied):
+class _WrongScope(AccessDenied):
     pass

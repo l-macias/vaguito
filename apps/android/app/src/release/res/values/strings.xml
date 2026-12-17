@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Vaguito Terminal</string>
+    <string name="label">TERMINAL  /  04</string>
+    <string name="status">Diagnóstico local</string>
+    <string name="description">Más abajo podés probar el audio o vincular la PC.</string>
+    <string name="network_title">WiFi · Invitado temporal</string>
+    <string name="endpoint">Dirección y huella de la PC</string>
+    <string name="code">Código de 12 dígitos</string>
+    <string name="connect">Vincular y probar</string>
+    <string name="disconnect">Desconectar</string>
+    <string name="stopped">Sin conexión · Iniciá una sesión en la PC</string>
+    <string name="pairing">Verificando la PC…</string>
+    <string name="invalid_link">Revisá la dirección, la huella y el código.</string>
+    <string name="declined">Enlace fallido o rechazado. Revisá la PC, la red y la hora.</string>
+    <string name="authenticated">PC verificada · pong %1$d</string>
+    <string name="reconnecting">Sin respuesta · Reintentando por WiFi…</string>
+    <string name="sound_start">Probar audio</string>
+    <string name="sound_stop">Detener audio</string>
+    <string name="sound_help">Dos notas ahora y tres a los 10 segundos. Usá un volumen multimedia moderado.</string>
+    <string name="sound_playing">Prueba en curso · Esperá las tres notas finales.</string>
+    <string name="sound_done">Reproducción finalizada · Comprobá si oíste ambos grupos.</string>
+    <string name="sound_failed">No se pudo reproducir el audio local.</string>
+    <string name="sound_stopped">Prueba de audio cancelada.</string>
+</resources>

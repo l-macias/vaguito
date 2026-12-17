@@ -1,0 +1,29 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <Button android:id="@+id/sound" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="18dp"
+        android:text="@string/sound_start" android:background="@drawable/action"
+        android:textColor="#092338" android:textAllCaps="false"/>
+    <TextView android:id="@+id/sound_state" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="10dp"
+        android:accessibilityLiveRegion="polite" android:text="@string/sound_help"
+        android:textColor="#D7E3F1" android:gravity="center"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/network_title" android:textColor="#74E5CA" android:gravity="center"
+        android:layout_marginTop="20dp" android:textSize="16sp" android:textStyle="bold"/>
+    <EditText android:id="@+id/endpoint" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp" android:saveEnabled="false"
+        android:inputType="textVisiblePassword|textNoSuggestions" android:maxLength="80"
+        android:hint="@string/endpoint" android:textColor="#FAFCFF" android:textColorHint="#B6C6DA"/>
+    <EditText android:id="@+id/code" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp" android:saveEnabled="false"
+        android:inputType="numberPassword" android:maxLength="12"
+        android:hint="@string/code" android:textColor="#FAFCFF" android:textColorHint="#B6C6DA"/>
+    <Button android:id="@+id/connect" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="52dp" android:layout_marginTop="8dp"
+        android:text="@string/connect" android:background="@drawable/action"
+        android:textColor="#092338" android:textAllCaps="false"/>
+    <TextView android:id="@+id/link_state" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="12dp"
+        android:accessibilityLiveRegion="polite" android:text="@string/stopped"
+        android:textColor="#FFD393" android:gravity="center"/>
+</merge>
