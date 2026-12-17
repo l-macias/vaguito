@@ -15,7 +15,7 @@ fail() { echo "$1" >&2; exit 1; }
 [[ ! -e "$out" ]] || fail 'Ya existe el APK de salida.'
 head=$(git rev-parse --verify HEAD)
 [[ $(cat "$dir/COMMIT") == "$head" ]] || fail 'El artefacto corresponde a otro commit.'
-(cd "$dir" && sha256sum vaguito-terminal-unsigned.apk | diff - SHA256SUMS) || fail 'Hash incorrecto.'
+(cd "$dir" && sha256sum --check SHA256SUMS) || fail 'Hash incorrecto.'
 tmp=$(mktemp -d "$dir/.sign.XXXXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 "$tools/zipalign" -c 4 "$apk"
