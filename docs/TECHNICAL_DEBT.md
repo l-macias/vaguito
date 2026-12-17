@@ -1898,3 +1898,13 @@ el descarte automático de objetos de sesión al rotar la identidad siguen
 pendientes. Revalidar también cerca del envío de cada intento al proveedor.
 El control actual es previo al generador y posterior a la conciliación.
 No reutilizar el servidor anterior sobre una base con historiales privados.
+
+### Avance 05.4 · TD-109
+
+Terminales y sesiones persistentes con rotación, vencimiento y revocación.
+El perfil caduca al terminar cada petición. La auditoría cubre denegaciones
+de la entrada privada local. Pendientes retención de eventos, custodia de
+credenciales en destino, protección de transporte, límites de intentos y
+revalidación de cada intento interno de proveedor. Antes de ofrecer revisión
+en varias peticiones hay que vincular y descartar las propuestas por sesión
+sin prolongar la autoridad del perfil. Ver ADR-0033.

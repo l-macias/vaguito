@@ -38,13 +38,19 @@ El operador confirmó las pruebas de 05.3a en Windows.
 **05.3b — Historial privado.** Ver [ADR-0032](adr/0032-private-conversations.md).
 El perfil se propaga a conversaciones, consultas técnicas, aprendizaje y
 recuperación. Migración aditiva de `b649e1af308d` a `c78f104a9de2`. Ensayo
-con SQLite sintético y proveedor simulado. Pendientes pruebas en destino y
-migración local con respaldo verificado. Continuar en `feat/household-foundation`.
+con SQLite sintético y proveedor simulado. El operador confirmó las pruebas
+y la migración de 05.3b.
 
-**Siguiente entrega, 05.4.** Registrar terminales y sesiones revocables,
-autenticar peticiones, caducar permisos y auditar denegaciones sin contenido.
-Reservar el escenario offline completo con dos personas e invitado para 05.5.
-La consola histórica sigue restringida al operador local.
+**05.4 — Sesiones locales.** Ver [ADR-0033](adr/0033-local-sessions.md).
+Alta manual de terminal, rotación, caducidad, revocación, rechazo de peticiones
+repetidas, auditoría y entrada local al motor. La migración d71f39c284ae
+se ensayó sobre SQLite temporal. Pendientes las pruebas y actualización
+en Windows. Continuar en `feat/household-foundation`.
+
+**Siguiente entrega, 05.5.** Escenario offline con dos integrantes e invitado,
+misma terminal, memoria, historiales y permisos. Verificar denegación antes
+de consultar IA, registrar evidencia y preparar el PR de la 05. La consola
+histórica continúa reservada al operador. No abrir la red.
 
 ## Registro histórico hasta la etapa 04
 

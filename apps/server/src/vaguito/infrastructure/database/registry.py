@@ -27,6 +27,12 @@ from vaguito.modules.household.infrastructure.models import (
     MembershipRecord,
     PersonRecord,
 )
+from vaguito.modules.household.infrastructure.session_models import (
+    AdmissionRecord,
+    DenialRecord,
+    SessionRecord,
+    TerminalRecord,
+)
 from vaguito.modules.memory.infrastructure.learning import MemoryOrigin
 from vaguito.modules.memory.infrastructure.repository import MemoryRecord
 
@@ -40,14 +46,18 @@ __all__ = [
     "AIQuotaGroup",
     "AIRoute",
     "AIUsageReservation",
+    "AdmissionRecord",
     "ConversationMessageRecord",
     "ConversationOwner",
     "ConversationRecord",
     "ConversationTurnRecord",
+    "DenialRecord",
     "HouseholdRecord",
     "MembershipRecord",
     "MemoryOrigin",
     "MemoryRecord",
     "PersonRecord",
+    "SessionRecord",
+    "TerminalRecord",
     "TurnResolutionRecord",
 ]
