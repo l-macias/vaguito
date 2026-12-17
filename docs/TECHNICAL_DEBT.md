@@ -1925,3 +1925,12 @@ apagada durante un intervalo breve. Pendientes reposo prolongado y audio en
 el HTC. El WAV del ADR 0038 prueba una reproducción en curso. La activación
 desde reposo, el comportamiento sin USB y la persistencia después de reiniciar
 requieren evidencia separada. No mantener despierto el equipo para simularla.
+
+### Cierre funcional 06 · TD-104 y TD-109
+
+[Hito 0010](milestones/0010-terminal-validation.md). Validados audio local
+en curso, rechazo tras revocación con servidor activo y nueva alta en el
+HTC. La continuidad observada con pantalla apagada y USB conectado cubre
+al menos cinco minutos. En 07 medir reposo profundo, batería, temperatura
+y recuperación sin USB. Quedan abiertas la identidad persistente, la
+custodia tras reinicio y la resistencia a saturación antes de TLS.

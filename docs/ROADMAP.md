@@ -51,7 +51,8 @@ después.
 
 ## Etapa 06 · Orden de implementación
 
-Rama propuesta `feat/android-terminal` desde main en `f6dc8fc`.
+Rama `feat/android-terminal` desde main en `f6dc8fc`.
+[Validación física completada](milestones/0010-terminal-validation.md). Pendiente integrar el PR.
 
 1. Verificar herramientas de Windows, API y ABI del HTC por USB. Probar
    [el contrato de diagnóstico](adr/0034-terminal-probe.md) dentro del proceso.
@@ -65,3 +66,19 @@ Rama propuesta `feat/android-terminal` desde main en `f6dc8fc`.
 
 La palabra de activación y la captura de voz corresponden a 07. La cámara
 permanece desactivada. Mantener los datos históricos y las consolas fuera de la LAN.
+
+## Etapa 07 · Orden propuesto tras integrar la 06
+
+1. **07.1 · Micrófono local.** Solicitar permiso al iniciar la prueba.
+   Medir nivel de voz y silencio en el HTC con inicio y parada visibles,
+   sin guardar ni transmitir audio. Verificar denegación, liberación y
+   recuperación. Mantener disponible el control por scrcpy.
+2. **07.2 · Activación.** Evaluar detección local de «Vaguito», consumo,
+   falsas activaciones con TV y comportamiento con pantalla apagada.
+   Medir reposo y recuperación sin depender de USB.
+3. **07.3 · Conversación.** Integrar transcripción y respuesta hablada
+   con la sesión y límites existentes. Probar interrupción, silencio,
+   cortes de red y retorno al reposo. Verificar los dos turnos de la fila 07.
+
+La identidad de invitado se conserva hasta contar con autorización explícita.
+La identificación por voz pertenece a la etapa 13.
