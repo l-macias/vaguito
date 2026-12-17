@@ -159,6 +159,24 @@ async def execute(
             raise ValueError
 
 
+def configured_service(
+    database: Database,
+    gemini: GeminiExecutionSettings,
+    tokens: TokenEstimationSettings,
+    limits: ConversationSettings,
+) -> ConversationService:
+    return build_operational_conversation_service(
+        database,
+        settings=get_settings(),
+        gemini_settings=gemini,
+        token_settings=tokens,
+        routing_settings=RoutingSettings(),
+        fallback_settings=FallbackSettings(),
+        conversation_settings=limits,
+        timeout_seconds=gemini.ai_gemini_text_timeout_seconds,
+    )
+
+
 async def run(args: argparse.Namespace) -> None:
     settings = get_settings()
     database = Database(settings.database_url)
@@ -170,16 +188,7 @@ async def run(args: argparse.Namespace) -> None:
             tokens = TokenEstimationSettings()
             limits = ConversationSettings()
             max_bytes = effective_context_limits(limits, tokens).max_message_bytes
-            service = build_operational_conversation_service(
-                database,
-                settings=settings,
-                gemini_settings=gemini,
-                token_settings=tokens,
-                routing_settings=RoutingSettings(),
-                fallback_settings=FallbackSettings(),
-                conversation_settings=limits,
-                timeout_seconds=gemini.ai_gemini_text_timeout_seconds,
-            )
+            service = configured_service(database, gemini, tokens, limits)
         await execute(
             args,
             recovery=SQLAlchemyTurnRecovery(database),

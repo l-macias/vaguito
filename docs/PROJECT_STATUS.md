@@ -1339,6 +1339,58 @@ antes del enrutamiento. La memoria empieza vacía.
 
 Validación en Linux con SQLite temporal, sin llamadas externas. La prueba
 entre conversaciones inspecciona la solicitud que recibió un adaptador local.
-Pendientes de validación en destino quedan Windows, CI, migración de la
-base real y una prueba autorizada con datos ficticios. Ver ADR-0022 y
-[guía de memoria](memory-cli.md).
+En Windows pasaron 45 pruebas selectivas y se comprobó el acceso a
+la memoria en la base local. El 16 de diciembre de 2026, una conversación
+nueva recuperó correctamente los tres datos elegidos. El turno terminó
+conciliado y se restauró la política original. Ver el [hito 0003](milestones/0003-first-real-persistent-memory.md),
+el ADR-0022 y la [guía de memoria](memory-cli.md).
+
+Queda confirmar el estado de CI e integración de la rama. El siguiente
+trabajo propuesto es la selección asistida con revisión del usuario (TD-096).
+
+## Etapa 03 — Selección asistida de recuerdos
+
+El PR 8 de memoria explícita pasó CI y quedó integrado en main en d412890.
+El hito 0003 documenta la validación real anterior con selección explícita.
+
+En feat/adaptive-memory se incorpora un [chat local](adaptive-memory.md)
+que reconoce siete temas en español, propone cambios y permite consultar
+u olvidar recuerdos sin copiar UUID. El modo opcional con proveedor usa la
+misma ejecución gobernada y requiere confirmación por turno. Ver ADR-0023.
+
+Validado en Linux con SQLite temporal en dos sesiones, pruebas selectivas y
+adaptador local. La revisión de base sigue en 5b91ce703af2. Pendientes de
+validación en destino quedan Windows, CI y la experiencia con proveedor real
+desde esta nueva consola.
+
+## Etapa 03 — Interpretación semántica opcional
+
+La consola local se probó en Windows con datos persistidos. Se incorporaron
+las variantes predilecto y predilecta y la confirmación local abreviada.
+El modo --semantic ofrece clasificación por IA para frases sin coincidencia
+local, sin adjuntar historial previo ni valores guardados. Ver
+[ADR-0024](adr/0024-semantic-memory.md) y [guía de uso](adaptive-memory.md).
+
+Validación selectiva en Linux con SQLite temporal y adaptador local.
+Sin migraciones ni cambios de permisos. Pendientes de validación en destino
+quedan Windows para este incremento, CI y precisión de la clasificación
+con el proveedor autorizado.
+
+## Conversación natural con perfil autorizado
+
+Se comprobaron en Windows dos consultas indirectas aisladas de comida y
+color con clasificación real y revisión local. También se observaron
+omisiones en preguntas compuestas del analizador local. Se conserva V6.
+
+La nueva [consola natural](natural-dialogue.md) usa el motor de turnos con
+una selección aprobada por sesión. Ver [ADR-0025](adr/0025-natural-dialogue.md).
+En Linux pasaron 114 pruebas selectivas con proveedor simulado y SQLite.
+Pendientes de validación quedan la charla natural real en Windows y CI.
+Sin migraciones. El aprendizaje persistente y los avisos son trabajo futuro.
+
+## Validación de conversación natural en Windows
+
+El [hito 0004](milestones/0004-first-natural-dialogue.md) registra nueve
+turnos reales con perfil autorizado. Se ajustaron las instrucciones sobre
+relevancia, cambios de tema y capacidades. Pendientes de validación quedan
+el comportamiento del ajuste con el proveedor real y la suite completa en CI.

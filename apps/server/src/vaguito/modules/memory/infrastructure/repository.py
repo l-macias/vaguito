@@ -82,6 +82,11 @@ class SQLAlchemyMemoryRepository:
         async with self._database.session() as session:
             return tuple(_entry(r) for r in await session.scalars(stmt))
 
+    async def find_keys(self, keys: tuple[str, ...]) -> tuple[Entry, ...]:
+        stmt = select(MemoryRecord).where(MemoryRecord.key.in_(keys))
+        async with self._database.session() as session:
+            return tuple(_entry(r) for r in await session.scalars(stmt))
+
     async def read(self, versions: tuple[UUID, ...]) -> tuple[Entry, ...]:
         stmt = select(MemoryRecord).where(MemoryRecord.version.in_(versions))
         async with self._database.session() as session:

@@ -9,7 +9,9 @@ from uuid import UUID, uuid4
 import pytest
 from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
+from vaguito.cli.chat import Chat
 from vaguito.cli.conversation import build_parser, execute
+from vaguito.cli.natural import console
 from vaguito.core.config import get_settings
 from vaguito.infrastructure.database.engine import Database
 from vaguito.modules.ai.application.execution_registry import (
@@ -73,8 +75,13 @@ from vaguito.modules.conversation.infrastructure.turn_composition import build_c
 from vaguito.modules.conversation.infrastructure.turn_models import TurnResolutionRecord
 from vaguito.modules.conversation.infrastructure.turn_repository import SQLAlchemyTurnRepository
 from vaguito.modules.conversation.infrastructure.turn_settings import ConversationSettings
+from vaguito.modules.memory.application.adaptive import AdaptiveMemory
+from vaguito.modules.memory.application.dialogue import GUIDANCE
+from vaguito.modules.memory.application.semantic import SemanticMemory
 from vaguito.modules.memory.application.service import MemoryService
-from vaguito.modules.memory.domain.entry import MemoryConflict
+from vaguito.modules.memory.domain.entry import MemoryConflict, MemoryProblem
+from vaguito.modules.memory.domain.semantic import INSTRUCTION
+from vaguito.modules.memory.infrastructure.interpreter import GovernedInterpreter
 from vaguito.modules.memory.infrastructure.repository import SQLAlchemyMemoryRepository
 
 NOW = datetime(2026, 12, 16, 12, tzinfo=UTC)
@@ -99,6 +106,7 @@ class LocalAdapter:
 
     def __init__(self, scenario: str) -> None:
         self.scenario = scenario
+        self.answer = "respuesta"
         self.preparations: dict[str, int] = {}
         self.requests: list[TextGenerationRequest] = []
         self.models: list[str] = []
@@ -125,7 +133,7 @@ class LocalAdapter:
         if self.scenario == "timeout":
             raise TimeoutError("simulated timeout")
         return TextGenerationResponse(
-            text="respuesta", finish_reason=FinishReason.STOP, usage=TokenUsage(total_tokens=5)
+            text=self.answer, finish_reason=FinishReason.STOP, usage=TokenUsage(total_tokens=5)
         )
 
 
@@ -710,3 +718,292 @@ async def test_explicit_memory_across_conversations(
         await SQLAlchemyConversationRepository(db, max_page_size=10).get(b.id)
     ).message_count == 4
     assert not await SQLAlchemyTurnRecovery(db).pending(10)
+
+
+async def test_chat_gated_memory_goes_through_governed_turn(turn_database: Database) -> None:
+    service, adapter = await local_service(turn_database, "success")
+    memory = MemoryService(SQLAlchemyMemoryRepository(turn_database), clock=lambda: NOW)
+    await memory.remember("nombre", "Lucas")
+    await memory.remember("color_favorito", "verde")
+    await memory.remember("nombre_asistente", "Vaguito")
+    await memory.remember("privado", "otro dato")
+    output: list[str] = []
+    answers = iter(["no", "ENVIAR", "sí", "ENVIAR"])
+    chat = Chat(
+        memory=AdaptiveMemory(memory),
+        service=service,
+        max_content_bytes=8192,
+        ask=lambda _: next(answers),
+        write=output.append,
+    )
+    question = "¿Cómo me llamo, cuál es mi color favorito y cómo te llamás vos?"
+    await chat.process(question)
+    assert chat.conversation_id is None and not adapter.requests
+    await chat.process(question)
+    first = chat.conversation_id
+    assert first is not None
+    (request,) = adapter.requests
+    assert request.system_instruction is None
+    text_sent = request.messages[0].content
+    assert all(v in text_sent for v in ("Lucas", "verde", "Vaguito"))
+    assert "otro dato" not in text_sent and text_sent.endswith(question)
+    await chat.process("Olvidá mi color favorito")
+    assert chat.conversation_id is None and len(adapter.requests) == 1
+    await chat.process("¿Cómo me llamo?")
+    assert len(adapter.requests) == 2 and len(adapter.requests[-1].messages) == 1
+    assert "verde" not in adapter.requests[-1].messages[0].content
+    assert "Vaguito" not in adapter.requests[-1].messages[0].content
+
+
+async def test_chat_budget_declines_external_send(turn_database: Database) -> None:
+    service, adapter = await local_service(turn_database, "success")
+    memory = MemoryService(SQLAlchemyMemoryRepository(turn_database), clock=lambda: NOW)
+    await memory.remember("nombre", "Ana")
+    output: list[str] = []
+    chat = Chat(
+        memory=AdaptiveMemory(memory),
+        service=service,
+        max_content_bytes=40,
+        ask=lambda _: pytest.fail("unexpected prompt"),
+        write=output.append,
+    )
+    await chat.process("¿Cómo me llamo?")
+    assert not adapter.requests and chat.conversation_id is None
+    assert any("presupuesto" in line for line in output)
+
+
+async def test_semantic_hybrid_privacy_and_ledger(turn_database: Database) -> None:
+    service, adapter = await local_service(turn_database, "success")
+    memory = MemoryService(SQLAlchemyMemoryRepository(turn_database), clock=lambda: NOW)
+    await memory.remember("comida_favorita", "pizza")
+    await memory.remember("ciudad", "dato privado")
+    outputs: list[str] = []
+    answers = iter(["no", "INTERPRETAR", "no", "INTERPRETAR", "VER"])
+    chat = Chat(
+        memory=AdaptiveMemory(memory),
+        service=None,
+        max_content_bytes=8192,
+        semantic=SemanticMemory(GovernedInterpreter(service)),
+        ask=lambda _: next(answers),
+        write=outputs.append,
+    )
+    await chat.process("¿Qué cocino?")
+    assert "pizza" in outputs[-1]
+    outputs.clear()
+    question = "¿Qué plato elegiría siempre?"
+    await chat.process(question)
+    assert not adapter.requests
+    adapter.answer = "LEER comida_favorita"
+    await chat.process(question)
+    assert not any("pizza" in line for line in outputs)
+    await chat.process(question)
+    assert "pizza" in outputs[-1]
+    assert len(adapter.requests) == 2 and chat.conversation_id is None
+    ids = [UUID(s.rsplit(" ", 1)[1]) for s in outputs if s.startswith("Turno de interpretación")]
+    assert len(set(ids)) == 2
+    conversations: set[UUID] = set()
+    for request, identity in zip(adapter.requests, ids, strict=True):
+        assert request.system_instruction == INSTRUCTION
+        assert [m.content for m in request.messages] == [question]
+        assert "pizza" not in INSTRUCTION and "dato privado" not in INSTRUCTION
+        item = await SQLAlchemyTurnRecovery(turn_database).inspect(identity)
+        assert item.turn.status == TurnStatus.COMPLETED and item.evidence == Evidence.KNOWN
+        conversations.add(item.turn.conversation_id)
+    assert len(conversations) == 2
+
+
+async def test_semantic_double_consent_and_invalid_output(turn_database: Database) -> None:
+    service, adapter = await local_service(turn_database, "success")
+    memory = MemoryService(SQLAlchemyMemoryRepository(turn_database), clock=lambda: NOW)
+    old = await memory.remember("comida_favorita", "pizza")
+    answers = iter(["INTERPRETAR", "VER", "no", "INTERPRETAR", "VER", "sí", "INTERPRETAR"])
+    outputs: list[str] = []
+    chat = Chat(
+        memory=AdaptiveMemory(memory),
+        service=None,
+        max_content_bytes=8192,
+        semantic=SemanticMemory(GovernedInterpreter(service)),
+        ask=lambda _: next(answers),
+        write=outputs.append,
+    )
+    message = "Si me das a elegir, prefiero las empanadas"
+    adapter.answer = "PROPONER comida_favorita empanadas"
+    await chat.process(message)
+    assert await memory.show(old.version) == old
+    await chat.process(message)
+    (new,) = await memory.page()
+    assert new.version != old.version and new.value == "empanadas"
+    adapter.answer = "BORRAR comida_favorita"
+    with pytest.raises(MemoryProblem):
+        await chat.process("¿Qué plato elegiría siempre?")
+    assert await memory.show(new.version) == new
+    assert not any("BORRAR" in s for s in outputs)
+    assert len(adapter.requests) == 3
+
+
+async def test_semantic_timeout_is_not_replayed(turn_database: Database) -> None:
+    service, adapter = await local_service(turn_database, "timeout")
+    identity = uuid4()
+    with pytest.raises(FallbackStoppedError):
+        await SemanticMemory(GovernedInterpreter(service)).interpret(
+            "¿Qué plato elegiría siempre?", request_id=identity, approved=True
+        )
+    assert len(adapter.requests) == 1
+    assert (await service.get_turn(identity)).status == TurnStatus.PENDING
+
+
+async def test_semantic_duplicate_uuid_blocks_before_second_dispatch(
+    turn_database: Database,
+) -> None:
+    service, adapter = await local_service(turn_database, "success")
+    adapter.answer = "NINGUNA"
+    semantic = SemanticMemory(GovernedInterpreter(service))
+    identity = uuid4()
+    await semantic.interpret("¿Qué plato elegiría siempre?", request_id=identity, approved=True)
+    with pytest.raises(ConversationConflictError):
+        await semantic.interpret("¿Qué otro plato elegiría?", request_id=identity, approved=True)
+    assert len(adapter.requests) == 1
+    assert (await service.get_turn(identity)).status == TurnStatus.COMPLETED
+
+
+async def test_natural_history_and_profile_boundaries(turn_database: Database) -> None:
+    service, adapter = await local_service(turn_database, "success")
+    memory = MemoryService(SQLAlchemyMemoryRepository(turn_database), clock=lambda: NOW)
+    original = await memory.remember("comida_favorita", "tarta")
+    await memory.remember("privado", "oculto")
+    replies = iter(
+        [
+            "CHARLAR",
+            "¿Qué preparo?",
+            "No quiero eso, ¿alguna otra idea?",
+            "/nuevo",
+            "¿Y mañana?",
+            "/sinmemoria",
+            "Hola",
+            "/salir",
+        ]
+    )
+    output: list[str] = []
+    await console(
+        service,
+        memory,
+        keys=("comida_favorita",),
+        max_bytes=4096,
+        ask=lambda _: next(replies),
+        write=output.append,
+    )
+    first, second, fresh, cleared = adapter.requests
+    assert [len(x.messages) for x in adapter.requests] == [1, 3, 1, 1]
+    assert second.messages[0].content == "¿Qué preparo?"
+    assert second.messages[1].content == adapter.answer
+    assert all("tarta" in x.messages[-1].content for x in (first, second, fresh))
+    assert cleared.messages[0].content == "Hola"
+    assert all("oculto" not in msg.content for req in adapter.requests for msg in req.messages)
+    assert all(req.system_instruction for req in adapter.requests)
+    assert await memory.show(original.version) == original
+    assert len(await memory.page()) == 2
+    assert not await SQLAlchemyTurnRecovery(turn_database).pending(10)
+
+
+async def test_natural_cancellation_and_private_input(turn_database: Database) -> None:
+    service, adapter = await local_service(turn_database, "success")
+    memory = MemoryService(SQLAlchemyMemoryRepository(turn_database), clock=lambda: NOW)
+    for inputs in [
+        ["no"],
+        [
+            "CHARLAR",
+            "/bad",
+            "Mi contraseña es privada",
+            "No compartas esto",
+            "Olvidá mi ciudad",
+            "/salir",
+        ],
+    ]:
+        replies = iter(inputs)
+        await console(
+            service,
+            memory,
+            keys=(),
+            max_bytes=4096,
+            ask=lambda _, it=replies: next(it),
+            write=lambda _: None,
+        )
+    assert not adapter.requests
+
+
+async def test_natural_expired_selection_and_budget(turn_database: Database) -> None:
+    service, adapter = await local_service(turn_database, "success")
+    memory = MemoryService(SQLAlchemyMemoryRepository(turn_database), clock=lambda: NOW)
+    original = await memory.remember("club", "equipo")
+
+    async def stale_create(*, system_instruction: str | None = None) -> Conversation:
+        await memory.change(original.version, "otro")
+        return await service.create(system_instruction=system_instruction)
+
+    class Changed:
+        create = staticmethod(stale_create)
+        submit = staticmethod(service.submit)
+
+    replies = iter(["CHARLAR", "Hola"])
+    out: list[str] = []
+    await console(
+        Changed(),
+        memory,
+        keys=("club",),
+        max_bytes=4096,
+        ask=lambda _: next(replies),
+        write=out.append,
+    )
+    assert "Cambió" in out[-1]
+    for keys in [("inexistente",), ("club", "club")]:
+        with pytest.raises(MemoryProblem):
+            await console(
+                service, memory, keys=keys, max_bytes=4096, ask=lambda _: "", write=out.append
+            )
+    replies = iter(["CHARLAR", "Hola", "/salir"])
+    await console(
+        service, memory, keys=("club",), max_bytes=4, ask=lambda _: next(replies), write=out.append
+    )
+    assert not adapter.requests
+
+
+async def test_natural_timeout_stops_session(turn_database: Database) -> None:
+    service, adapter = await local_service(turn_database, "timeout")
+    memory = MemoryService(SQLAlchemyMemoryRepository(turn_database), clock=lambda: NOW)
+    replies = iter(["CHARLAR", "Hola"])
+    with pytest.raises(FallbackStoppedError):
+        await console(
+            service,
+            memory,
+            keys=(),
+            max_bytes=4096,
+            ask=lambda _: next(replies),
+            write=lambda _: None,
+        )
+    assert len(adapter.requests) == 1
+    assert len(await SQLAlchemyTurnRecovery(turn_database).pending(10)) == 1
+
+
+async def test_natural_style_feedback_is_context_not_a_profile_edit(
+    turn_database: Database,
+) -> None:
+    service, adapter = await local_service(turn_database, "success")
+    memory = MemoryService(SQLAlchemyMemoryRepository(turn_database), clock=lambda: NOW)
+    item = await memory.remember("pasatiempo", "cerámica")
+    feedback = "No hace falta que me hables de eso todo el tiempo."
+    next_topic = "¿Cómo funciona un eclipse?"
+    replies = iter(["CHARLAR", feedback, next_topic, "/salir"])
+    await console(
+        service,
+        memory,
+        keys=("pasatiempo",),
+        max_bytes=4096,
+        ask=lambda _: next(replies),
+        write=lambda _: None,
+    )
+    first, second = adapter.requests
+    assert first.system_instruction == second.system_instruction == GUIDANCE
+    assert "cerámica" not in GUIDANCE
+    assert second.messages[0].content == feedback
+    assert second.messages[-1].content.endswith(next_topic)
+    assert await memory.page() == (item,)

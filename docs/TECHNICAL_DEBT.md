@@ -1745,3 +1745,52 @@ fila no garantiza eliminación física ni revocación de solicitudes en curso.
 Prioridad media. Evaluar sugerencias revisables, origen, relevancia y
 presupuesto por candidato. Mantener el consentimiento de escritura y envío.
 La selección actual por versión es deliberadamente manual. TD-093 sigue abierta.
+
+## Actualización TD-096
+
+Selección por temas, propuestas por frase, confirmación explícita,
+versiones y presupuesto en bytes implementados en la consola interactiva.
+Quedan pendientes el análisis semántico de expresiones libres, evaluación
+de precisión con ejemplos en español y ajuste del presupuesto por candidato.
+No hay procedencia persistente para propuestas ni gestión de varias personas.
+La fecha de actualización y la versión pertenecen al dato aceptado.
+
+## TD-097 — Alcance de las correcciones en otras sesiones
+
+Un cambio confirmado dentro del chat separa su historial posterior.
+Otra sesión abierta puede conservar texto previo en su propio historial.
+Evaluar invalidación entre procesos y avisos al operador antes de enviar
+un turno con datos corregidos o eliminados. El alcance del olvido y las
+restricciones de la instalación individual de TD-095 siguen vigentes.
+
+## TD-096 — Avance de interpretación semántica
+
+El clasificador incorporado cubre una sola intención entre siete temas
+con revisión humana. Quedan pendientes medir aciertos y abstenciones en
+paráfrasis inéditas y evaluar múltiples intenciones. Mantener pruebas de
+negaciones, terceros, inyección y valores literales.
+
+## TD-098 — Retención de interpretaciones
+
+Los turnos técnicos aislados se conservan como conversaciones ordinarias.
+Definir una política de retención y diferenciación de estos registros antes
+de exponer un listado general. Considerar conversaciones vacías por
+interrupciones anteriores al reclamo. Preservar UUID, trazabilidad económica
+y recuperación de pendientes al diseñar la purga.
+
+## TD-099 — Selección y consentimiento en charla natural
+
+Cada turno recibe todas las versiones aprobadas para la sesión. Evaluar
+selección mínima según el contexto, revocación, cambios concurrentes,
+historial sensible y políticas por usuario antes de ampliar el alcance.
+La CLI tiene un límite por turnos y requiere un operador de confianza.
+El lanzador externo de prueba depende de una política temporal compartida.
+Diseñar permisos de sesión con alcance atómico antes de uso concurrente.
+
+## TD-100 — Evaluación de memoria aprendida y avisos
+
+Diseñar evidencia por turno, tratamiento de datos sensibles y de terceros,
+correcciones, vencimientos y olvido antes de promover sugerencias. Evaluar
+inferencias falsas y preferencias contradictorias. Un aviso proactivo debe
+tener suscripción independiente, fuente verificable y control de duplicados.
+Ver ADR-0025.
