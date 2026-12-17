@@ -4,7 +4,7 @@
 
 **Etapa 06 activa · Terminal Android y transporte local autenticado.**
 El PR #11 integró la etapa 05 en `f6dc8fc`. El operador mostró main y
-origin/main sincronizadas y sin cambios. Rama propuesta para la 06
+origin/main sincronizadas y sin cambios. Rama activa para la 06
 `feat/android-terminal`. Esquema vigente `d71f39c284ae`.
 
 **06.1 — Contrato e inventario.** Ver [ADR-0034](adr/0034-terminal-probe.md).
@@ -15,11 +15,12 @@ Android 6.0.1, API 23, armeabi-v7a, WiFi activado y ADB 1.0.41.
 **06.2a — APK de laboratorio.** Ver [ADR-0035](adr/0035-android-lab.md).
 El diagnóstico detectó javac 26 en Windows. La compilación del APK se delega
 al flujo Android Lab. Prueba Java del contrato verificada en desarrollo.
-Pendientes la ejecución de CI Android y la prueba local en el teléfono.
+El APK Lab arrancó en el HTC y pasó la [prueba local](milestones/0007-first-android-terminal.md).
 
-**Próximo bloque, 06.2b.** Tras verificar el arranque, definir firma estable,
-emparejamiento, custodia de credenciales y transporte autenticado. No abrir la
-LAN hasta verificar identidad de servidor y terminal. Mantener la misma rama.
+**06.2b en curso · Firma estable.** El operador generó la clave local.
+Pendientes CI de release, firma e instalación según [ADR-0036](adr/0036-android-signing.md).
+Después siguen emparejamiento, custodia de credenciales y transporte autenticado.
+Mantener la LAN cerrada hasta verificar ambas identidades. Seguir en la misma rama.
 
 | Pregunta | Referencia vigente |
 |---|---|

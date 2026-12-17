@@ -51,7 +51,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
 
       - name: Build and lint
-        run: "$RUNNER_TEMP/gradle-8.13/bin/gradle --no-daemon :app:assembleDebug :app:lintDebug"
+        run: "$RUNNER_TEMP/gradle-8.13/bin/gradle --no-daemon :app:assembleDebug :app:lintDebug :app:assembleRelease :app:lintRelease"
 
       - name: Verify APK for Android 6
         run: |
@@ -72,5 +72,32 @@ jobs:
         with:
           name: vaguito-android-lab
           path: apps/android/out/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Prepare unsigned terminal
+        run: |
+          mkdir unsigned
+          cp app/build/outputs/apk/release/app-release-unsigned.apk unsigned/vaguito-terminal-unsigned.apk
+          cd unsigned
+          git rev-parse HEAD > COMMIT
+          sha256sum vaguito-terminal-unsigned.apk | tee SHA256SUMS
+
+      - name: Check local signing with disposable credentials
+        run: |
+          export HOME="$(mktemp -d "$RUNNER_TEMP/sign.XXXXXXXX")"
+          export VAGUITO_ANDROID_SDK="$ANDROID_HOME"
+          mkdir -p "$HOME/.vaguito/signing"
+          cp -r unsigned "$HOME/check"
+          export TEMP_PASS="$(openssl rand -hex 20)"
+          keytool -genkeypair -keystore "$HOME/.vaguito/signing/terminal.p12" -storetype PKCS12 \
+            -alias vaguito-terminal -keyalg RSA -keysize 3072 -sigalg SHA256withRSA \
+            -validity 1 -dname "CN=Disposable CI" -storepass:env TEMP_PASS
+          bash tools/sign.sh "$HOME/check" <<< "$TEMP_PASS"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: vaguito-android-unsigned
+          path: apps/android/unsigned/
           if-no-files-found: error
           retention-days: 7
