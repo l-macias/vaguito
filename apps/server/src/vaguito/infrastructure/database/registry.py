@@ -13,6 +13,7 @@ from vaguito.modules.ai.infrastructure.models.economics import (
     AIQuotaGroup,
     AIUsageReservation,
 )
+from vaguito.modules.conversation.infrastructure.history import ConversationOwner
 from vaguito.modules.conversation.infrastructure.models import (
     ConversationMessageRecord,
     ConversationRecord,
@@ -20,6 +21,17 @@ from vaguito.modules.conversation.infrastructure.models import (
 from vaguito.modules.conversation.infrastructure.turn_models import (
     ConversationTurnRecord,
     TurnResolutionRecord,
+)
+from vaguito.modules.household.infrastructure.models import (
+    HouseholdRecord,
+    MembershipRecord,
+    PersonRecord,
+)
+from vaguito.modules.household.infrastructure.session_models import (
+    AdmissionRecord,
+    DenialRecord,
+    SessionRecord,
+    TerminalRecord,
 )
 from vaguito.modules.memory.infrastructure.learning import MemoryOrigin
 from vaguito.modules.memory.infrastructure.repository import MemoryRecord
@@ -34,10 +46,18 @@ __all__ = [
     "AIQuotaGroup",
     "AIRoute",
     "AIUsageReservation",
+    "AdmissionRecord",
     "ConversationMessageRecord",
+    "ConversationOwner",
     "ConversationRecord",
     "ConversationTurnRecord",
+    "DenialRecord",
+    "HouseholdRecord",
+    "MembershipRecord",
     "MemoryOrigin",
     "MemoryRecord",
+    "PersonRecord",
+    "SessionRecord",
+    "TerminalRecord",
     "TurnResolutionRecord",
 ]

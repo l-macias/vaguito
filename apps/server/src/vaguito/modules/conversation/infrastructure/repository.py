@@ -20,6 +20,7 @@ from vaguito.modules.conversation.domain.validation import (
     validate_id,
     validate_integer,
 )
+from vaguito.modules.conversation.infrastructure.history import History
 from vaguito.modules.conversation.infrastructure.mappers import (
     conversation_to_domain,
     conversation_to_record,
@@ -31,6 +32,8 @@ from vaguito.modules.conversation.infrastructure.models import (
     ConversationRecord,
 )
 from vaguito.modules.conversation.infrastructure.turn_models import ConversationTurnRecord
+from vaguito.modules.household.domain.access import Operation
+from vaguito.modules.household.infrastructure.profile import PrivateProfile
 
 
 def _validate_creation(conversation: Conversation) -> None:
@@ -72,6 +75,7 @@ async def compare_and_update(
     previous: Conversation,
     updated: Conversation,
     *,
+    history: History,
     pending_turn_id: UUID | None = None,
 ) -> None:
     pending = exists().where(
@@ -87,6 +91,7 @@ async def compare_and_update(
         update(ConversationRecord)
         .where(
             guard,
+            history.includes(ConversationRecord.id),
             ConversationRecord.id == previous.id,
             ConversationRecord.revision == previous.revision,
             ConversationRecord.status == previous.status.value,
@@ -105,7 +110,11 @@ async def compare_and_update(
     )
     result = await session.execute(statement)
     if result.scalar_one_or_none() is None:
-        existing = await session.get(ConversationRecord, previous.id)
+        existing = await session.scalar(
+            select(ConversationRecord.id).where(
+                ConversationRecord.id == previous.id, history.includes(ConversationRecord.id)
+            )
+        )
         if existing is None:
             raise ConversationNotFoundError("Conversation does not exist.")
         raise ConversationConflictError("Conversation state has changed or a turn is pending.")
@@ -114,17 +123,20 @@ async def compare_and_update(
 class SQLAlchemyConversationRepository:
     """Atomic optimistic writes and single-statement revision-checked reads."""
 
-    def __init__(self, database: Database, *, max_page_size: int) -> None:
+    def __init__(
+        self, database: Database, *, max_page_size: int, profile: PrivateProfile | None = None
+    ) -> None:
         validate_integer(max_page_size, "maximum page size", minimum=1)
-        self._database = database
+        self._history = History(database, profile)
         self._max_page_size = max_page_size
 
     async def create(self, conversation: Conversation) -> None:
         _validate_creation(conversation)
         try:
-            async with self._database.session() as session, session.begin():
+            async with self._history.session(Operation.CHANGE) as session:
                 session.add(conversation_to_record(conversation))
                 await session.flush()
+                self._history.attach(session, conversation.id)
         except IntegrityError:
             raise ConversationConflictError(
                 "Conversation identity or integrity conflict."
@@ -132,8 +144,13 @@ class SQLAlchemyConversationRepository:
 
     async def get(self, conversation_id: UUID) -> Conversation:
         validate_id(conversation_id, "conversation id")
-        async with self._database.session() as session:
-            record = await session.get(ConversationRecord, conversation_id)
+        async with self._history.session() as session:
+            record = await session.scalar(
+                select(ConversationRecord).where(
+                    ConversationRecord.id == conversation_id,
+                    self._history.includes(ConversationRecord.id),
+                )
+            )
             if record is None:
                 raise ConversationNotFoundError("Conversation does not exist.")
             return conversation_to_domain(record)
@@ -143,8 +160,8 @@ class SQLAlchemyConversationRepository:
     ) -> None:
         validate_append(previous, updated, message)
         try:
-            async with self._database.session() as session, session.begin():
-                await compare_and_update(session, previous, updated)
+            async with self._history.session(Operation.CHANGE) as session:
+                await compare_and_update(session, previous, updated, history=self._history)
                 session.add(message_to_record(message))
                 await session.flush()
         except IntegrityError:
@@ -155,8 +172,8 @@ class SQLAlchemyConversationRepository:
         require_instance(updated, Conversation, "updated conversation")
         if updated != previous.archive(now=updated.updated_at):
             raise ConversationValidationError("Invalid archive transition.")
-        async with self._database.session() as session, session.begin():
-            await compare_and_update(session, previous, updated)
+        async with self._history.session(Operation.CHANGE) as session:
+            await compare_and_update(session, previous, updated, history=self._history)
 
     async def read_messages(
         self,
@@ -187,11 +204,14 @@ class SQLAlchemyConversationRepository:
             select(ConversationRecord.revision, ConversationMessageRecord)
             .select_from(ConversationRecord)
             .outerjoin(ConversationMessageRecord, join_condition)
-            .where(ConversationRecord.id == conversation_id)
+            .where(
+                ConversationRecord.id == conversation_id,
+                self._history.includes(ConversationRecord.id),
+            )
             .order_by(ConversationMessageRecord.sequence.desc())
             .limit(limit)
         )
-        async with self._database.session() as session:
+        async with self._history.session() as session:
             rows = (await session.execute(statement)).all()
             if not rows:
                 raise ConversationNotFoundError("Conversation does not exist.")

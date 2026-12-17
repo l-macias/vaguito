@@ -1866,3 +1866,45 @@ reinicio. Diferenciar un fallo de consulta de un resultado sin novedades.
 
 Validar alta voluntaria, detección incierta, invitados, retiro de datos y
 silencio local. Registrar métricas sin conservar audio o imágenes de rutina.
+
+## TD-109 — Propagación y revocación de acceso
+
+La política de 05.1 se prueba fuera de las rutas activas. Faltan un lector
+persistente consistente, credenciales verificables, versiones transaccionales
+y auditoría de decisiones sin contenido privado. Los bloques 05.2 a 05.5
+deben integrar y probar denegaciones por UUID, listado y cambio de sesión
+en los repositorios y antes de toda inferencia. Ver ADR-0029 y TD-103.
+
+### Avance 05.2 · TD-103 y TD-109
+
+Resueltas las claves homónimas en el repositorio de memoria y ensayada
+la recuperación en SQLite sintético. Falta ensayar sobre una copia local,
+asignar el histórico con revisión explícita e idempotente y vincular
+autorización, historial y procedencia. El adaptador de aprendizaje de la
+04 continúa escribiendo solo en el histórico. Ver ADR-0030.
+
+### Avance 05.3a · TD-109
+
+Perfil privado y selector con revalidación en pruebas. Pendientes el control
+en el límite de despacho del motor, la propiedad de conversaciones y orígenes,
+la recuperación por actor y la implementación persistente de IdentitySource.
+El recorrido del operador sigue limitado al histórico. Ver ADR-0031.
+
+### Avance 05.3b · TD-109
+
+Historial normal y técnico, procedencia de aprendizaje y recuperación
+filtrados por pertenencia. Ver ADR-0032. La sesión real, la auditoría y
+el descarte automático de objetos de sesión al rotar la identidad siguen
+pendientes. Revalidar también cerca del envío de cada intento al proveedor.
+El control actual es previo al generador y posterior a la conciliación.
+No reutilizar el servidor anterior sobre una base con historiales privados.
+
+### Avance 05.4 · TD-109
+
+Terminales y sesiones persistentes con rotación, vencimiento y revocación.
+El perfil caduca al terminar cada petición. La auditoría cubre denegaciones
+de la entrada privada local. Pendientes retención de eventos, custodia de
+credenciales en destino, protección de transporte, límites de intentos y
+revalidación de cada intento interno de proveedor. Antes de ofrecer revisión
+en varias peticiones hay que vincular y descartar las propuestas por sesión
+sin prolongar la autoridad del perfil. Ver ADR-0033.

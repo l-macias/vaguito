@@ -2,10 +2,9 @@
 
 ## Punto de reanudación · 17 de diciembre de 2026
 
-**Etapa 04 validada localmente por el operador. Próxima etapa funcional
-05, hogar, identidad y permisos.** El PR de la 04 y su CI se comprueban
-en GitHub. Si ya se integró, partir del main sincronizado. Si sigue abierto,
-completar su revisión antes de iniciar la rama siguiente.
+**Etapa 05 activa · Hogar, identidad y permisos.** El operador confirmó
+CI y la integración del PR #10 en main (`712937b`). La etapa 04 queda
+cerrada. Rama del primer bloque: `feat/household-foundation`.
 
 | Pregunta | Referencia vigente |
 |---|---|
@@ -16,17 +15,46 @@ completar su revisión antes de iniciar la rama siguiente.
 | ¿Cómo se entrega y se reanuda? | [Metodología](CONTRIBUTING.md) |
 | ¿Qué se difirió? | [Riesgos y deuda](TECHNICAL_DEBT.md) |
 
-**Primera entrega prevista.** Contratos de hogar, integrante, invitado,
-terminal y sesión con pruebas de aislamiento. La memoria actual usa claves
-globales. No asignar recuerdos históricos a una persona por deducción.
-Mantener escucha en localhost. No conectar todavía un cliente doméstico
-a la base real.
+**05.1 — Contratos y autorización.** Se incorpora el módulo household
+con identidades, ámbitos y política de acceso. Se prueba con metadatos en
+memoria. Ver [ADR-0029](adr/0029-household-authorization.md). La consola
+actual sigue siendo para un operador de confianza. No exponerla a la red.
 
-**Base de partida.** Revisión Alembic esperada de la 04
-`81d4b76c02fa`. Esta actualización es documental y no migra datos.
-[Hito de aprendizaje revisado](milestones/0005-reviewed-learning.md).
-Las pruebas informadas no acreditan precisión semántica general,
-autenticación multiusuario ni integración física de voz.
+El operador validó 05.1 con 25 pruebas locales, Ruff y Pyright.
+
+**05.2 — Persistencia del hogar.** La revisión `b649e1af308d` agrega hogares,
+personas, pertenencias y claves por ámbito. El histórico permanece sin dueño.
+Ver [ADR-0030](adr/0030-household-storage.md). Se ensayó la reversión y la
+restauración sobre SQLite sintético. El operador confirmó las pruebas locales,
+el ensayo y la migración verificada de la base original a `b649e1af308d`.
+
+**05.3a — Acceso a memoria y selección.** Perfil privado ligado a sesión,
+verificación de pertenencia en SQLite y controles del selector. Ver
+[ADR-0031](adr/0031-private-memory.md). La identidad de terminal sigue
+simulada en pruebas. Sin cambios de esquema ni activación en la CLI.
+
+El operador confirmó las pruebas de 05.3a en Windows.
+
+**05.3b — Historial privado.** Ver [ADR-0032](adr/0032-private-conversations.md).
+El perfil se propaga a conversaciones, consultas técnicas, aprendizaje y
+recuperación. Migración aditiva de `b649e1af308d` a `c78f104a9de2`. Ensayo
+con SQLite sintético y proveedor simulado. El operador confirmó las pruebas
+y la migración de 05.3b.
+
+**05.4 — Sesiones locales.** Ver [ADR-0033](adr/0033-local-sessions.md).
+Alta manual de terminal, rotación, caducidad, revocación, rechazo de peticiones
+repetidas, auditoría y entrada local al motor. La migración d71f39c284ae
+se ensayó en SQLite temporal. El operador confirmó en Windows la actualización
+desde b649e1af308d pasando por c78f104a9de2 hasta d71f39c284ae. No repetirla.
+
+**05.5 — Validación integral sin red.** Ver [hito 0006](milestones/0006-household-isolation.md).
+Tres escenarios aprobados en desarrollo. La entrega añade pruebas y documentación
+sin cambios de esquema. Mantener la rama `feat/household-foundation` hasta el PR.
+
+**Punto de control.** Comprobar la validación local, el PR y la CI completa.
+Si el PR ya está integrado, verificar el historial y sincronizar main antes
+de iniciar la 06. Conservar la consola histórica fuera de la red. El próximo
+objetivo es emparejar el HTC y verificar el transporte local autenticado.
 
 ## Registro histórico hasta la etapa 04
 

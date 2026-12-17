@@ -23,6 +23,7 @@ from vaguito.modules.conversation.domain.validation import (
     validate_id,
     validate_integer,
 )
+from vaguito.modules.conversation.infrastructure.history import History
 from vaguito.modules.conversation.infrastructure.mappers import message_to_record, read_utc
 from vaguito.modules.conversation.infrastructure.models import ConversationMessageRecord
 from vaguito.modules.conversation.infrastructure.repository import (
@@ -30,6 +31,8 @@ from vaguito.modules.conversation.infrastructure.repository import (
     validate_append,
 )
 from vaguito.modules.conversation.infrastructure.turn_models import ConversationTurnRecord
+from vaguito.modules.household.domain.access import Operation
+from vaguito.modules.household.infrastructure.profile import PrivateProfile
 
 
 def turn_to_domain(record: ConversationTurnRecord) -> Turn:
@@ -68,7 +71,8 @@ async def transition_pending(session: AsyncSession, before: Turn, after: Turn) -
 
 
 class SQLAlchemyTurnRepository:
-    def __init__(self, database: Database) -> None:
+    def __init__(self, database: Database, *, profile: PrivateProfile | None = None) -> None:
+        self._history = History(database, profile)
         self._database = database
 
     @contextmanager
@@ -98,8 +102,8 @@ class SQLAlchemyTurnRepository:
         ):
             raise ConversationValidationError("Invalid turn claim.")
         try:
-            async with self._database.session() as session, session.begin():
-                await compare_and_update(session, previous, updated)
+            async with self._history.session(Operation.CHANGE) as session:
+                await compare_and_update(session, previous, updated, history=self._history)
                 if await session.get(AIUsageReservation, turn.id) is not None:
                     raise ConversationConflictError("Execution identity already exists.")
                 used = await session.scalar(
@@ -151,7 +155,9 @@ class SQLAlchemyTurnRepository:
         )
         try:
             async with self._database.session() as session, session.begin():
-                await compare_and_update(session, previous, updated, pending_turn_id=turn.id)
+                await compare_and_update(
+                    session, previous, updated, pending_turn_id=turn.id, history=self._history
+                )
                 user = await session.get(ConversationMessageRecord, turn.user_message_id)
                 if (
                     user is None
@@ -192,6 +198,14 @@ class SQLAlchemyTurnRepository:
             raise ConversationValidationError("Only pending turns may fail.")
         failed = replace(turn, status=TurnStatus.FAILED, updated_at=normalize_datetime(now, "now"))
         async with self._database.session() as session, session.begin():
+            owned = await session.scalar(
+                select(ConversationTurnRecord.id).where(
+                    ConversationTurnRecord.id == turn.id,
+                    self._history.includes(ConversationTurnRecord.conversation_id),
+                )
+            )
+            if owned is None:
+                raise TurnNotFoundError("Turn does not exist.")
             # Fail closed even if a caller incorrectly asserts pre-dispatch rejection.
             if await session.get(AIUsageReservation, turn.id) is not None:
                 raise ConversationConflictError("Turn has an execution reservation.")
@@ -200,8 +214,13 @@ class SQLAlchemyTurnRepository:
 
     async def get(self, turn_id: UUID) -> Turn:
         validate_id(turn_id, "turn id")
-        async with self._database.session() as session:
-            record = await session.get(ConversationTurnRecord, turn_id)
+        async with self._history.session() as session:
+            record = await session.scalar(
+                select(ConversationTurnRecord).where(
+                    ConversationTurnRecord.id == turn_id,
+                    self._history.includes(ConversationTurnRecord.conversation_id),
+                )
+            )
             if record is None:
                 raise TurnNotFoundError("Turn does not exist.")
             return turn_to_domain(record)
