@@ -1882,3 +1882,19 @@ la recuperación en SQLite sintético. Falta ensayar sobre una copia local,
 asignar el histórico con revisión explícita e idempotente y vincular
 autorización, historial y procedencia. El adaptador de aprendizaje de la
 04 continúa escribiendo solo en el histórico. Ver ADR-0030.
+
+### Avance 05.3a · TD-109
+
+Perfil privado y selector con revalidación en pruebas. Pendientes el control
+en el límite de despacho del motor, la propiedad de conversaciones y orígenes,
+la recuperación por actor y la implementación persistente de IdentitySource.
+El recorrido del operador sigue limitado al histórico. Ver ADR-0031.
+
+### Avance 05.3b · TD-109
+
+Historial normal y técnico, procedencia de aprendizaje y recuperación
+filtrados por pertenencia. Ver ADR-0032. La sesión real, la auditoría y
+el descarte automático de objetos de sesión al rotar la identidad siguen
+pendientes. Revalidar también cerca del envío de cada intento al proveedor.
+El control actual es previo al generador y posterior a la conciliación.
+No reutilizar el servidor anterior sobre una base con historiales privados.

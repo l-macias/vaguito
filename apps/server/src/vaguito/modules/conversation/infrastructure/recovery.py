@@ -3,7 +3,7 @@ from dataclasses import replace
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import select, text
+from sqlalchemy import select
 
 from vaguito.infrastructure.database.engine import Database
 from vaguito.infrastructure.database.ownership import ExecutionBusyError
@@ -19,6 +19,7 @@ from vaguito.modules.conversation.domain.recovery import (
 )
 from vaguito.modules.conversation.domain.turns import Turn, TurnNotFoundError, TurnStatus
 from vaguito.modules.conversation.domain.validation import validate_id, validate_integer
+from vaguito.modules.conversation.infrastructure.history import History
 from vaguito.modules.conversation.infrastructure.mappers import read_utc
 from vaguito.modules.conversation.infrastructure.models import (
     ConversationMessageRecord,
@@ -30,6 +31,8 @@ from vaguito.modules.conversation.infrastructure.turn_repository import (
     transition_pending,
     turn_to_domain,
 )
+from vaguito.modules.household.domain.access import Operation
+from vaguito.modules.household.infrastructure.profile import PrivateProfile
 
 
 def _classify(turn: Turn, ledger: AIUsageReservation) -> tuple[Evidence, datetime]:
@@ -90,7 +93,15 @@ _QUERY = (
 
 
 class SQLAlchemyTurnRecovery:
-    def __init__(self, database: Database, *, clock: Callable[[], datetime] = utc_now) -> None:
+    def __init__(
+        self,
+        database: Database,
+        *,
+        profile: PrivateProfile | None = None,
+        clock: Callable[[], datetime] = utc_now,
+    ) -> None:
+        self._history = History(database, profile)
+        self._query = _QUERY.where(self._history.includes(Row.conversation_id, recovery=True))
         self._database = database
         self._clock = clock
 
@@ -98,25 +109,27 @@ class SQLAlchemyTurnRecovery:
         validate_integer(limit, "limit", minimum=1)
         if limit > 100:
             raise ConversationValidationError("Maximum page size is 100.")
-        query = _QUERY.where(Row.status == "pending").order_by(Row.created_at, Row.id).limit(limit)
-        async with self._database.session() as session:
+        query = (
+            self._query.where(Row.status == "pending").order_by(Row.created_at, Row.id).limit(limit)
+        )
+        async with self._history.session() as session:
             return [
                 _inspect(row[0], row[1], row[2], row[3]) for row in (await session.execute(query))
             ]
 
     async def inspect(self, turn_id: UUID) -> Inspection:
         validate_id(turn_id, "turn")
-        async with self._database.session() as session:
-            row = (await session.execute(_QUERY.where(Row.id == turn_id))).one_or_none()
+        async with self._history.session() as session:
+            row = (await session.execute(self._query.where(Row.id == turn_id))).one_or_none()
             if row is None:
                 raise TurnNotFoundError
             return _inspect(row[0], row[1], row[2], row[3])
 
     async def resolve(self, command: ResolveTurn) -> tuple[Inspection, bool]:
-        async with self._database.session() as session, session.begin():
-            # Serialize competing administrators and economic writes BEFORE reading.
-            await session.execute(text("BEGIN IMMEDIATE"))
-            row = (await session.execute(_QUERY.where(Row.id == command.turn_id))).one_or_none()
+        async with self._history.session(Operation.CHANGE) as session:
+            row = (
+                await session.execute(self._query.where(Row.id == command.turn_id))
+            ).one_or_none()
             if row is None:
                 raise TurnNotFoundError
             snapshot = _inspect(row[0], row[1], row[2], row[3])

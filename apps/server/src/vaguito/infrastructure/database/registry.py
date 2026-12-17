@@ -13,6 +13,7 @@ from vaguito.modules.ai.infrastructure.models.economics import (
     AIQuotaGroup,
     AIUsageReservation,
 )
+from vaguito.modules.conversation.infrastructure.history import ConversationOwner
 from vaguito.modules.conversation.infrastructure.models import (
     ConversationMessageRecord,
     ConversationRecord,
@@ -40,6 +41,7 @@ __all__ = [
     "AIRoute",
     "AIUsageReservation",
     "ConversationMessageRecord",
+    "ConversationOwner",
     "ConversationRecord",
     "ConversationTurnRecord",
     "HouseholdRecord",

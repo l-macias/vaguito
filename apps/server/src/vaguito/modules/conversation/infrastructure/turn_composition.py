@@ -23,6 +23,7 @@ from vaguito.modules.conversation.infrastructure.turn_settings import (
     effective_context_limits,
     effective_output_limit,
 )
+from vaguito.modules.household.infrastructure.profile import PrivateProfile
 from vaguito.modules.memory.application.service import MemoryService
 from vaguito.modules.memory.infrastructure.repository import SQLAlchemyMemoryRepository
 
@@ -33,17 +34,23 @@ def build_conversation_service(
     gateway: RoutedGenerator,
     conversation_settings: ConversationSettings,
     token_settings: TokenEstimationSettings,
+    profile: PrivateProfile | None = None,
     clock: Callable[[], datetime] = utc_now,
 ) -> ConversationService:
     limits = effective_context_limits(conversation_settings, token_settings)
-    conversations = SQLAlchemyConversationRepository(database, max_page_size=limits.max_messages)
+    conversations = SQLAlchemyConversationRepository(
+        database, max_page_size=limits.max_messages, profile=profile
+    )
     return ConversationService(
         conversations=conversations,
-        turns=SQLAlchemyTurnRepository(database),
+        turns=SQLAlchemyTurnRepository(database, profile=profile),
+        check_access=profile.check if profile else None,
         context_builder=ContextBuilder(
             repository=conversations,
             limits=limits,
-            memory=MemoryService(SQLAlchemyMemoryRepository(database), clock=clock),
+            memory=MemoryService(
+                SQLAlchemyMemoryRepository(database, profile=profile), clock=clock
+            ),
         ),
         generator=AIConversationGenerator(
             gateway, max_output_tokens=effective_output_limit(conversation_settings, token_settings)
@@ -62,6 +69,7 @@ def build_operational_conversation_service(
     fallback_settings: FallbackSettings,
     conversation_settings: ConversationSettings,
     timeout_seconds: float,
+    profile: PrivateProfile | None = None,
 ) -> ConversationService:
     gateway = build_operational_fallback_gateway(
         database,
@@ -75,6 +83,7 @@ def build_operational_conversation_service(
     return build_conversation_service(
         database,
         gateway=gateway,
+        profile=profile,
         conversation_settings=conversation_settings,
         token_settings=token_settings,
     )

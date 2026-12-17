@@ -6,6 +6,7 @@ from uuid import uuid5
 
 from vaguito.modules.conversation.domain.entities import Conversation
 from vaguito.modules.conversation.domain.turns import TurnCommand, TurnResult, TurnStatus
+from vaguito.modules.household.domain.access import Operation
 from vaguito.modules.memory.application.dialogue import Turns, select_profile
 from vaguito.modules.memory.application.learning import IsolatedTurns
 from vaguito.modules.memory.application.service import MemoryService, render_prefix
@@ -15,6 +16,7 @@ from vaguito.modules.memory.domain.spanish import check_privacy
 
 
 async def catalog(memory: MemoryService, keys: tuple[str, ...]) -> tuple[Entry, ...]:
+    await memory.check_access(Operation.READ)
     entries = (
         await select_profile(memory, keys) if keys else await memory.page(limit=MAX_CATALOG + 1)
     )
@@ -23,6 +25,7 @@ async def catalog(memory: MemoryService, keys: tuple[str, ...]) -> tuple[Entry, 
     for entry in entries:
         check_privacy(entry.key.replace("_", " "))
         check_privacy(entry.value)
+    await memory.check_access(Operation.OUTPUT)
     return entries
 
 
@@ -47,13 +50,18 @@ class SelectiveTurns:
         self._report = report
 
     async def create(self, *, system_instruction: str | None = None) -> Conversation:
+        await self._memory.check_access(Operation.CHANGE)
         return await self._turns.create(system_instruction=system_instruction)
 
     async def submit(self, command: TurnCommand) -> TurnResult:
+        await self._memory.check_access(Operation.READ)
+        await self._memory.check_target(command.conversation_id)
         if command.memory_versions:
             raise MemoryProblem("La selección automática no admite versiones precargadas.")
         if not self._entries:
-            return await self._turns.submit(command)
+            result = await self._turns.submit(command)
+            await self._memory.check_access(Operation.OUTPUT)
+            return result
         check_privacy(command.content, dialogue=True)
         keys = tuple(entry.key for entry in self._entries)
         body = query(keys, command.content)
@@ -61,15 +69,15 @@ class SelectiveTurns:
             raise MemoryProblem("El mensaje y las claves exceden el límite. Probá /sinmemoria.")
         for start in range(0, len(keys), MAX_SELECTION):
             current = await self._memory.find_keys(keys[start : start + MAX_SELECTION])
-            if {e.version for e in current} != {
-                e.version for e in self._entries[start : start + MAX_SELECTION]
-            }:
+            if set(current) != set(self._entries[start : start + MAX_SELECTION]):
                 raise MemoryConflict("Cambió el catálogo aprobado.")
         identity = uuid5(command.request_id, "vaguito-memory-selection-v1")
         self._report(f"Selección {identity}")
+        await self._memory.check_access(Operation.READ)
         result = await self._selector.submit_isolated(
             request_id=identity, content=body, system_instruction=INSTRUCTION
         )
+        await self._memory.check_access(Operation.READ)
         if result.turn.id != identity or result.turn.status != TurnStatus.COMPLETED:
             raise MemoryProblem("Selección incompleta. Sin respuesta de charla.")
         try:
@@ -81,8 +89,10 @@ class SelectiveTurns:
         if len((render_prefix(chosen) + command.content).encode()) > self._max_bytes:
             self._report("Selección demasiado grande. Respondo sin adjuntar recuerdos.")
             chosen = ()
+        await self._memory.check_access(Operation.READ)
         response = await self._turns.submit(
             replace(command, memory_versions=tuple(e.version for e in chosen))
         )
+        await self._memory.check_access(Operation.OUTPUT)
         self._report("Memoria adjunta: " + (", ".join(e.key for e in chosen) or "ninguna"))
         return response

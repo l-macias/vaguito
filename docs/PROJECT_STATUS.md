@@ -25,12 +25,26 @@ El operador validó 05.1 con 25 pruebas locales, Ruff y Pyright.
 **05.2 — Persistencia del hogar.** La revisión `b649e1af308d` agrega hogares,
 personas, pertenencias y claves por ámbito. El histórico permanece sin dueño.
 Ver [ADR-0030](adr/0030-household-storage.md). Se ensayó la reversión y la
-restauración sobre SQLite sintético. Falta validar en Windows y ensayar en
-una copia local antes de actualizar la base de uso diario. Mantener la rama.
+restauración sobre SQLite sintético. El operador confirmó las pruebas locales,
+el ensayo y la migración verificada de la base original a `b649e1af308d`.
 
-**Siguiente entrega, 05.3.** Aplicar autorización al acceso a memoria,
-historial, selección, aprendizaje y recuperación. Probar que una denegación
-no despacha inferencia ni reserva cuota. El filtro SQL por sí solo no autentica.
+**05.3a — Acceso a memoria y selección.** Perfil privado ligado a sesión,
+verificación de pertenencia en SQLite y controles del selector. Ver
+[ADR-0031](adr/0031-private-memory.md). La identidad de terminal sigue
+simulada en pruebas. Sin cambios de esquema ni activación en la CLI.
+
+El operador confirmó las pruebas de 05.3a en Windows.
+
+**05.3b — Historial privado.** Ver [ADR-0032](adr/0032-private-conversations.md).
+El perfil se propaga a conversaciones, consultas técnicas, aprendizaje y
+recuperación. Migración aditiva de `b649e1af308d` a `c78f104a9de2`. Ensayo
+con SQLite sintético y proveedor simulado. Pendientes pruebas en destino y
+migración local con respaldo verificado. Continuar en `feat/household-foundation`.
+
+**Siguiente entrega, 05.4.** Registrar terminales y sesiones revocables,
+autenticar peticiones, caducar permisos y auditar denegaciones sin contenido.
+Reservar el escenario offline completo con dos personas e invitado para 05.5.
+La consola histórica sigue restringida al operador local.
 
 ## Registro histórico hasta la etapa 04
 

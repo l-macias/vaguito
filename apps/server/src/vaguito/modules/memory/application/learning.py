@@ -26,6 +26,7 @@ class IsolatedTurns(Protocol):
 
 
 class LearnedStore(Protocol):
+    async def verify_sources(self, sources: tuple[Source, ...]) -> None: ...
     async def save_new(self, entry: Entry, source: Source, review: UUID) -> None: ...
 
 
@@ -71,11 +72,13 @@ class Learning:
         if len(body.encode()) > self._max_bytes:
             raise MemoryProblem("La selección supera el límite de revisión. Sin envío.")
         self.clear()
+        await self._store.verify_sources(sources)
         result = await self._turns.submit_isolated(
             request_id=request_id, content=body, system_instruction=INSTRUCTION
         )
         if result.turn.id != request_id or result.turn.status != TurnStatus.COMPLETED:
             raise MemoryProblem("Revisión incompleta.")
+        await self._store.verify_sources(sources)
         self._pending = decode_suggestions(sources, result.assistant.content)
         self._review = request_id
         return self._pending
@@ -87,5 +90,9 @@ class Learning:
         if confirmed is not True:
             return None
         entry = Entry(key=proposal.key, value=proposal.value, updated_at=self._clock())
-        await self._store.save_new(entry, proposal.source, self._review)
+        try:
+            await self._store.save_new(entry, proposal.source, self._review)
+        except Exception:
+            self.clear()
+            raise
         return entry

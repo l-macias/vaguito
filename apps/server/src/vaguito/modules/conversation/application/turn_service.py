@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from uuid import UUID, uuid5
 
@@ -15,6 +15,7 @@ from vaguito.modules.conversation.domain.turns import (
     TurnRepository,
     TurnResult,
 )
+from vaguito.modules.household.domain.access import Operation
 
 
 def utc_now() -> datetime:
@@ -31,6 +32,7 @@ class ConversationService:
         turns: TurnRepository,
         context_builder: ContextBuilder,
         generator: ConversationGenerator,
+        check_access: Callable[[Operation], Awaitable[None]] | None = None,
         clock: Callable[[], datetime] = utc_now,
     ) -> None:
         self._conversations = conversations
@@ -38,6 +40,7 @@ class ConversationService:
         self._context_builder = context_builder
         self._generator = generator
         self._clock = clock
+        self._check_access = check_access
 
     async def create(self, *, system_instruction: str | None = None) -> Conversation:
         value = Conversation.create(now=self._clock(), system_instruction=system_instruction)
@@ -90,6 +93,8 @@ class ConversationService:
             context = await self._context_builder.build(current, user_prefix=prefix)
             if context.messages[-1] != user:
                 raise ConversationConflictError("Context does not end in the claimed message.")
+            if self._check_access is not None:
+                await self._check_access(Operation.READ)
         except Exception:
             await self._turns.fail(turn=turn, now=self._clock())
             raise
@@ -115,6 +120,8 @@ class ConversationService:
             turn=turn,
             actual_tokens=reply.actual_tokens,
         )
+        if self._check_access is not None:
+            await self._check_access(Operation.OUTPUT)
         return TurnResult(
             turn=completed, assistant=assistant, omitted_messages=context.omitted_messages
         )

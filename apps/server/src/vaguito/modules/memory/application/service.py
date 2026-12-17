@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 from typing import Protocol
 from uuid import UUID
 
+from vaguito.modules.household.domain.access import Operation
 from vaguito.modules.memory.domain.entry import (
     MAX_SELECTION,
     Entry,
@@ -16,6 +17,8 @@ from vaguito.modules.memory.domain.entry import (
 
 
 class MemoryRepository(Protocol):
+    async def check_access(self, operation: Operation) -> None: ...
+    async def check_target(self, conversation_id: UUID) -> None: ...
     async def save(self, entry: Entry, *, expected: UUID | None) -> None: ...
     async def delete(self, version: UUID) -> None: ...
     async def page(self, after: str | None, limit: int) -> tuple[Entry, ...]: ...
@@ -31,6 +34,12 @@ class MemoryService:
     def __init__(self, repository: MemoryRepository, *, clock: Callable[[], datetime] = utc_now):
         self._repository = repository
         self._clock = clock
+
+    async def check_access(self, operation: Operation) -> None:
+        await self._repository.check_access(operation)
+
+    async def check_target(self, conversation_id: UUID) -> None:
+        await self._repository.check_target(conversation_id)
 
     async def remember(self, key: str, value: str) -> Entry:
         entry = Entry(key=key, value=value, updated_at=self._clock())
