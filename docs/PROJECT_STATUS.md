@@ -1339,6 +1339,11 @@ antes del enrutamiento. La memoria empieza vacía.
 
 Validación en Linux con SQLite temporal, sin llamadas externas. La prueba
 entre conversaciones inspecciona la solicitud que recibió un adaptador local.
-Pendientes de validación en destino quedan Windows, CI, migración de la
-base real y una prueba autorizada con datos ficticios. Ver ADR-0022 y
-[guía de memoria](memory-cli.md).
+En Windows pasaron 45 pruebas selectivas y se comprobó el acceso a
+la memoria en la base local. El 16 de diciembre de 2026, una conversación
+nueva recuperó correctamente los tres datos elegidos. El turno terminó
+conciliado y se restauró la política original. Ver el [hito 0003](milestones/0003-first-real-persistent-memory.md),
+el ADR-0022 y la [guía de memoria](memory-cli.md).
+
+Queda confirmar el estado de CI e integración de la rama. El siguiente
+trabajo propuesto es la selección asistida con revisión del usuario (TD-096).
