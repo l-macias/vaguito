@@ -9,12 +9,17 @@ origin/main sincronizadas y sin cambios. Rama propuesta para la 06
 
 **06.1 — Contrato e inventario.** Ver [ADR-0034](adr/0034-terminal-probe.md).
 Intercambio ping/pong de invitado probado dentro del servidor. Sin cambios
-de esquema ni puertos expuestos. Pendiente verificar el HTC por USB, SDK
-y JDK disponibles en Windows. El diagnóstico se entrega fuera del repositorio.
+de esquema ni puertos expuestos. El operador confirmó por USB un HTC M8,
+Android 6.0.1, API 23, armeabi-v7a, WiFi activado y ADB 1.0.41.
 
-**Próximo bloque, 06.2.** Resolver la cadena de compilación y el mecanismo
-de emparejamiento y transporte autenticado para Android según el inventario.
-No habilitar tráfico LAN sin verificar la identidad del servidor y del equipo.
+**06.2a — APK de laboratorio.** Ver [ADR-0035](adr/0035-android-lab.md).
+El diagnóstico detectó javac 26 en Windows. La compilación del APK se delega
+al flujo Android Lab. Prueba Java del contrato verificada en desarrollo.
+Pendientes la ejecución de CI Android y la prueba local en el teléfono.
+
+**Próximo bloque, 06.2b.** Tras verificar el arranque, definir firma estable,
+emparejamiento, custodia de credenciales y transporte autenticado. No abrir la
+LAN hasta verificar identidad de servidor y terminal. Mantener la misma rama.
 
 | Pregunta | Referencia vigente |
 |---|---|
